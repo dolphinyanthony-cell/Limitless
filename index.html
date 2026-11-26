@@ -556,6 +556,10 @@ body[data-view="games"]{height:100vh;overflow:hidden}
 body[data-theme="light"] .game-card,body[data-theme="light"] .game-play,body[data-theme="light"] .game-results{background:#fff}body[data-theme="light"] .game-stats div,body[data-theme="light"] .skill-row{background:#f3f7fc}body[data-theme="light"] .answer-form input{background:#fff;color:#182338}body[data-theme="light"] .games-level,body[data-theme="light"] .game-pill{background:#edf4fb;color:#45617f}
 @media(max-width:720px){.game-layout{grid-template-columns:1fr}.games-heading{align-items:flex-start;flex-direction:column}.games-screen{padding:18px 12px}.answer-form{flex-direction:column}.answer-form button{width:100%}.play-top{flex-wrap:wrap}.game-card p{min-height:0}}
 
+
+.game-setting-select{width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:10px;background:var(--panel);color:var(--text);font:inherit;font-weight:650;outline:none}
+.game-setting-select:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.game-settings label small{color:var(--muted);font-weight:800;letter-spacing:.08em}
 </style>
 </head>
 <body data-view="home">
@@ -614,8 +618,12 @@ body[data-theme="light"] .game-card,body[data-theme="light"] .game-play,body[dat
   <div class="game-layout">
    <article class="game-card quick-fire-card">
     <div class="game-card-top"><span class="game-icon">⚡</span><span class="game-kicker">TIME ATTACK</span><span class="game-pill">10 QUESTIONS</span></div>
-    <h2>Quick Fire</h2><p>Answer 10 equations as quickly and accurately as you can. Your total time is your score.</p>
-    <div class="game-stats"><div><small>BEST TIME</small><strong id="gameBestTime">—</strong></div><div><small>QUESTIONS</small><strong>10</strong></div><div><small>MODE</small><strong>Adaptive</strong></div></div>
+    <h2>Quick Fire</h2><p>Choose how many questions you want and how you want them selected.</p>
+    <div class="game-settings" style="display:flex;gap:12px;flex-wrap:wrap;margin:16px 0">
+     <label style="display:grid;gap:6px;flex:1;min-width:130px"><small>QUESTIONS</small><select id="gameQuestionAmount" class="game-setting-select"><option value="5">5 questions</option><option value="10" selected>10 questions</option><option value="15">15 questions</option><option value="20">20 questions</option><option value="25">25 questions</option></select></label>
+     <label style="display:grid;gap:6px;flex:1;min-width:150px"><small>MODE</small><select id="gameMode" class="game-setting-select"><option value="adaptive" selected>Adaptive</option><option value="random">Random mix</option></select></label>
+    </div>
+    <div class="game-stats"><div><small>BEST TIME</small><strong id="gameBestTime">—</strong></div><div><small>QUESTIONS</small><strong id="gameSelectedCount">10</strong></div><div><small>MODE</small><strong id="gameSelectedMode">Adaptive</strong></div></div>
     <button class="primary game-start" id="startQuickFire">START CHALLENGE →</button>
    </article>
    <article class="game-card smart-card"><div class="game-card-top"><span class="game-icon">🧠</span><span class="game-kicker">PERSONALIZED PRACTICE</span></div><h2>It learns what you find tricky.</h2><p>Limitless keeps track of which skill types you miss or take longer to answer, then gives those skills more practice.</p><div class="skill-list" id="skillInsights"><div class="skill-empty">Play a round to start building your personal skill profile.</div></div></article>
@@ -994,15 +1002,15 @@ body[data-theme="light"] .game-card,body[data-theme="light"] .game-play,body[dat
   g3:{skills:['addition','subtraction','multiplication','division'],min:2,max:10},
   g4:{skills:['multiplication','division','fractions','addition'],min:3,max:12},
   g5:{skills:['fractions','decimals','multiplication','division'],min:2,max:20},
-  g6:{skills:['algebra'],min:2,max:12},
-  g7:{skills:['algebra'],min:2,max:12},
-  g8:{skills:['algebra'],min:2,max:12},
-  g9:{skills:['algebra'],min:2,max:12},
-  g10:{skills:['algebra'],min:2,max:12},
-  g11:{skills:['algebra'],min:2,max:12},
-  g12:{skills:['algebra'],min:2,max:12},
-  college:{skills:['algebra'],min:2,max:12},
-  beyond:{skills:['algebra'],min:2,max:12},
+  g6:{skills:['algebra','fractions','percent'],min:2,max:24},
+  g7:{skills:['algebra','fractions','percent','integers'],min:2,max:30},
+  g8:{skills:['algebra','powers','integers','percent'],min:2,max:36},
+  g9:{skills:['algebra','powers','quadratics','slope'],min:2,max:40},
+  g10:{skills:['algebra','powers','quadratics','slope','probability'],min:2,max:50},
+  g11:{skills:['algebra','powers','quadratics','trig','logs','sequences'],min:2,max:60},
+  g12:{skills:['algebra','powers','quadratics','trig','logs','derivatives','limits','probability'],min:2,max:70},
+  college:{skills:['algebra','powers','quadratics','trig','logs','derivatives','limits','integrals','probability','sequences'],min:2,max:80},
+  beyond:{skills:['algebra','powers','quadratics','trig','logs','derivatives','limits','integrals','probability','sequences'],min:2,max:100},
   casual:{skills:['addition','subtraction','multiplication','division','percent','fractions'],min:2,max:25}
  };
  function gamePlan(){return levelGamePlans[activeProfile?.id]||levelGamePlans.casual}
@@ -1019,11 +1027,44 @@ body[data-theme="light"] .game-card,body[data-theme="light"] .game-play,body[dat
   else if(skill==='ratios'){a=gameRand(2,lo+5);b=gameRand(2,8);c=gameRand(2,8);question=`The ratio is ${a}:${b}. If the first part becomes ${a*c}, what is the second part?`;answer=b*c}
   else if(skill==='integers'){a=gameRand(-hi,hi);b=gameRand(-hi,hi);question=`${a} ${b<0?'−':'+'} ${Math.abs(b)} = ?`;answer=a+b}
   else if(skill==='algebra'){
-   const kind=gameRand(0,3),x=gameRand(2,12),n=gameRand(2,12);
-   if(kind===0){c=x+n;question=`Solve for x: ${n} + x = ${c}`;answer=x}
-   else if(kind===1){c=x-n;question=`Solve for x: x − ${n} = ${c}`;answer=x}
-   else if(kind===2){c=n*x;question=`Solve for x: ${n} × x = ${c}`;answer=x}
-   else {c=n*x;question=`Solve for x: x ÷ ${n} = ${x}`;answer=c}
+   // Grade-aware game difficulty: higher grades get genuinely more advanced
+   // mental-math questions, while keeping each equation to one equals sign.
+   const level=activeProfile?.id||'casual';
+   const pick=arr=>arr[gameRand(0,arr.length-1)];
+   if(['g6','g7','g8'].includes(level)){
+    const x=gameRand(7,24),n=gameRand(4,12),kind=gameRand(0,3);
+    if(kind===0){c=x+gameRand(18,55);const k=c-x;question=`Solve for x: ${k} + x = ${c}`;answer=x}
+    else if(kind===1){c=x-gameRand(12,35);const k=x-c;question=`Solve for x: x − ${k} = ${c}`;answer=x}
+    else if(kind===2){const k=pick([6,7,8,9,12,15]);c=k*x;question=`Solve for x: ${k}x = ${c}`;answer=x}
+    else {const k=pick([4,5,6,8,9,10]);c=x;question=`Solve for x: x ÷ ${k} = ${c}`;answer=x*k}
+   }else if(['g9','g10'].includes(level)){
+    const x=gameRand(4,18),a=pick([2,3,4,5,6,7]),b=gameRand(5,24),kind=gameRand(0,2);
+    if(kind===0){c=a*x+b;question=`Solve for x: ${a}x + ${b} = ${c}`;answer=x}
+    else if(kind===1){c=a*x-b;question=`Solve for x: ${a}x − ${b} = ${c}`;answer=x}
+    else {const k=pick([2,3,4,5]);c=k*(x+b);question=`Solve for x: ${k}(x + ${b}) = ${c}`;answer=x}
+   }else if(['g11','g12'].includes(level)){
+    const kind=gameRand(0,3),x=gameRand(2,8),a=pick([2,3,4,5]);
+    if(kind===0){question=`If f(x) = ${a}x² − ${a}, what is f(${x})?`;answer=a*x*x-a}
+    else if(kind===1){question=`If f(x) = x³ − ${a}x, what is f′(${x})?`;answer=3*x*x-a}
+    else if(kind===2){const n=pick([2,3,4,5]);question=`What is log${n}(${Math.pow(n,x<=4?x:3)})?`;answer=x<=4?x:3}
+    else {const n=pick([2,3,4,5]);question=`If 2ˣ = ${Math.pow(2,x)}, what is x?`;answer=x}
+   }else if(level==='college'){
+    const x=gameRand(2,7),a=pick([2,3,4,5]),kind=gameRand(0,2);
+    if(kind===0){question=`If f(x) = ${a}x³ − 2x, what is f′(${x})?`;answer=3*a*x*x-2}
+    else if(kind===1){question=`If f(x) = ${a}x² + 3x, what is f′(${x})?`;answer=2*a*x+3}
+    else {question=`If g(x) = x² − ${a}x, what is g″(${x})?`;answer=2}
+   }else if(level==='beyond'){
+    const x=gameRand(2,7),a=pick([2,3,4,5]),kind=gameRand(0,2);
+    if(kind===0){question=`If f(x) = ${a}x⁴, what is f′(${x})?`;answer=4*a*x*x*x}
+    else if(kind===1){question=`If f(x) = ${a}x³ − 2x², what is f″(${x})?`;answer=6*a*x-4}
+    else {question=`What is the limit of (x² − ${x*x})/(x − ${x}) as x approaches ${x}?`;answer=2*x}
+   }else{
+    const kind=gameRand(0,3),x=gameRand(3,18),n=gameRand(4,12);
+    if(kind===0){c=x+n;question=`Solve for x: ${n} + x = ${c}`;answer=x}
+    else if(kind===1){c=x-n;question=`Solve for x: x − ${n} = ${c}`;answer=x}
+    else if(kind===2){c=n*x;question=`Solve for x: ${n}x = ${c}`;answer=x}
+    else {c=n*x;question=`Solve for x: x ÷ ${n} = ${x}`;answer=c}
+   }
   }
   else if(skill==='slope'){a=gameRand(1,5);b=gameRand(1,5);c=gameRand(1,4);const d=[1,2][gameRand(0,1)];question=`A line rises ${c*d} and runs ${d}. What is its slope?`;answer=c}
   else if(skill==='powers'){a=gameRand(2,5);b=2;question=`${a}² = ?`;answer=a*a}
@@ -1038,13 +1079,18 @@ body[data-theme="light"] .game-card,body[data-theme="light"] .game-play,body[dat
   return {skill,question,answer:String(answer)};
  }
  function weightedSkill(){const eligible=gameLevelSkills();let best=eligible[gameRand(0,eligible.length-1)],bestWeight=-1;eligible.forEach(k=>{const st=gameStats[k]||{wrong:0,slow:0,seen:0};const w=1+st.wrong*2.4+st.slow*1.2-Math.min(st.seen*.08,1.5)+Math.random()*.7;if(w>bestWeight){bestWeight=w;best=k}});return best}
+ function selectedQuestionCount(){return Number($('gameQuestionAmount').value)||10}
+ function selectedMode(){return $('gameMode').value||'adaptive'}
+ function selectedBestKey(){return 'limitlessQuickFireBest_v2_'+selectedQuestionCount()+'_'+selectedMode()}
+ function selectedSkill(){const skills=gameLevelSkills();return selectedMode()==='adaptive'?weightedSkill():skills[gameRand(0,skills.length-1)]}
+ function refreshGameSettings(){const count=selectedQuestionCount(),mode=selectedMode();$('gameSelectedCount').textContent=count;$('gameSelectedMode').textContent=mode==='adaptive'?'Adaptive':'Random mix';$('gameBestTime').textContent=(()=>{try{const best=localStorage.getItem(selectedBestKey());return best?gameFormatTime(Number(best)):'—'}catch(e){return '—'}})()}
  function gameFormatTime(ms){const t=ms/1000,m=Math.floor(t/60),sec=(t%60).toFixed(1).padStart(4,'0');return String(m).padStart(2,'0')+':'+sec}
- function renderGameInsights(){const keys=Object.keys(gameStats).filter(k=>gameStats[k]?.seen).sort((a,b)=>{const x=gameStats[a],y=gameStats[b];return ((y.wrong*2+y.slow)/y.seen)-((x.wrong*2+x.slow)/x.seen)}).slice(0,4);$('skillInsights').innerHTML=keys.length?keys.map(k=>{const st=gameStats[k],pct=Math.round(((st.wrong+st.slow*.5)/Math.max(1,st.seen))*100);return `<div class="skill-row"><span>${skillNames[k]||k}</span><span>${pct}% challenge score · ${st.seen} questions</span></div>`}).join(''):'<div class="skill-empty">Play a round to start building your personal skill profile.</div>';const best=(()=>{try{return localStorage.getItem('limitlessQuickFireBest')||''}catch(e){return ''}})();$('gameBestTime').textContent=best?gameFormatTime(Number(best)):'—';$('gamesLevelLabel').textContent='YOUR LEVEL · '+(activeProfile?.name||'CASUAL').toUpperCase()}
+ function renderGameInsights(){const keys=Object.keys(gameStats).filter(k=>gameStats[k]?.seen).sort((a,b)=>{const x=gameStats[a],y=gameStats[b];return ((y.wrong*2+y.slow)/y.seen)-((x.wrong*2+x.slow)/x.seen)}).slice(0,4);$('skillInsights').innerHTML=keys.length?keys.map(k=>{const st=gameStats[k],pct=Math.round(((st.wrong+st.slow*.5)/Math.max(1,st.seen))*100);return `<div class="skill-row"><span>${skillNames[k]||k}</span><span>${pct}% challenge score · ${st.seen} questions</span></div>`}).join(''):'<div class="skill-empty">Play a round to start building your personal skill profile.</div>';$('gamesLevelLabel').textContent='YOUR LEVEL · '+(activeProfile?.name||'CASUAL').toUpperCase();refreshGameSettings()}
  function showGameQuestion(){const q=gameRound[gameIndex];$('gameProgress').textContent=`QUESTION ${gameIndex+1} OF ${gameRound.length}`;$('gameProgressBar').style.width=((gameCompleted/gameRound.length)*100)+'%';$('questionSkill').textContent=skillNames[q.skill].toUpperCase();$('questionPrompt').textContent=q.question;$('gameAnswer').value='';$('answerFeedback').className='answer-feedback';$('answerFeedback').textContent='Press Enter or Submit when you’re ready.';questionStartedAt=performance.now();questionCounted=false;$('gameAnswer').focus()}
- function startGameRound(){gameRound=Array.from({length:10},()=>({...makeGameQuestion(weightedSkill()),retried:false}));gameIndex=0;gameCorrect=0;gameCompleted=0;gamePenaltyMs=0;gameElapsed=0;gameStartedAt=performance.now();questionStartedAt=gameStartedAt;questionCounted=false;$('gameResults').hidden=true;$('gamePlay').hidden=false;showGameQuestion();clearInterval(gameClock);gameClock=setInterval(()=>{$('gameTimer').textContent=gameFormatTime(performance.now()-gameStartedAt+gamePenaltyMs)},50)}
- function finishGameRound(){clearInterval(gameClock);const total=performance.now()-gameStartedAt+gamePenaltyMs;$('gameProgressBar').style.width='100%';$('gamePlay').hidden=true;$('gameResults').hidden=false;$('resultTime').textContent=gameFormatTime(total);const scorePct=Math.round(gameCorrect/10*100);$('resultScore').textContent=`${gameCorrect} / 10 correct · ${scorePct}%`;$('resultTitle').textContent=gameCorrect===10?'Perfect run!':gameCorrect>=8?'Fantastic work!':gameCorrect>=5?'Nice effort!':'Keep practicing!';$('resultSummary').textContent=`Your score: ${gameCorrect}/10 (${scorePct}%). Missed questions returned later in the round. Time penalties added: ${gamePenaltyMs/1000} seconds. Your practice profile has been updated.`;let old='';try{old=localStorage.getItem('limitlessQuickFireBest')||'';if(gameCorrect===10&&(!old||total<Number(old)))localStorage.setItem('limitlessQuickFireBest',String(total))}catch(e){}renderGameInsights()}
+ function startGameRound(){const count=selectedQuestionCount();gameRound=Array.from({length:count},()=>({...makeGameQuestion(selectedSkill()),retried:false}));gameIndex=0;gameCorrect=0;gameCompleted=0;gamePenaltyMs=0;gameElapsed=0;gameStartedAt=performance.now();questionStartedAt=gameStartedAt;questionCounted=false;$('gameResults').hidden=true;$('gamePlay').hidden=false;showGameQuestion();clearInterval(gameClock);gameClock=setInterval(()=>{$('gameTimer').textContent=gameFormatTime(performance.now()-gameStartedAt+gamePenaltyMs)},50)}
+ function finishGameRound(){clearInterval(gameClock);const total=performance.now()-gameStartedAt+gamePenaltyMs,count=gameRound.length,mode=selectedMode();$('gameProgressBar').style.width='100%';$('gamePlay').hidden=true;$('gameResults').hidden=false;$('resultTime').textContent=gameFormatTime(total);const scorePct=Math.round(gameCorrect/count*100);$('resultScore').textContent=`${gameCorrect} / ${count} correct · ${scorePct}%`;$('resultTitle').textContent=gameCorrect===count?'Perfect run!':gameCorrect>=count*.8?'Fantastic work!':gameCorrect>=count*.5?'Nice effort!':'Keep practicing!';$('resultSummary').textContent=`Your score: ${gameCorrect}/${count} (${scorePct}%). Mode: ${mode==='adaptive'?'Adaptive':'Random mix'}. Missed questions returned later in the round. Time penalties added: ${gamePenaltyMs/1000} seconds. Your practice profile has been updated.`;try{const key='limitlessQuickFireBest_v2_'+count+'_'+mode,old=localStorage.getItem(key);if(!old||total<Number(old))localStorage.setItem(key,String(total))}catch(e){}renderGameInsights()}
  $('gameAnswerForm').addEventListener('submit',e=>{e.preventDefault();if($('gamePlay').hidden)return;const q=gameRound[gameIndex],raw=$('gameAnswer').value.trim(),elapsed=performance.now()-questionStartedAt;const st=gameStats[q.skill]||(gameStats[q.skill]={wrong:0,slow:0,seen:0});if(!questionCounted){st.seen++;questionCounted=true}let correct=false;if(q.skill==='fractions'){const norm=v=>{if(v==='1')return 1;const m=v.match(/^(-?\d+)\s*\/\s*(\d+)$/);if(!m)return null;return Number(m[1])/Number(m[2])};correct=norm(raw)!==null&&Math.abs(norm(raw)-norm(q.answer))<1e-9}else correct=raw!==''&&Number.isFinite(Number(raw))&&Math.abs(Number(raw)-Number(q.answer))<1e-9;if(correct){gameCorrect++;gameCompleted++;if(elapsed>8500)st.slow++;$('answerFeedback').className='answer-feedback good';$('answerFeedback').textContent='✓ Correct! Progress unlocked.';gameSaveStats();gameIndex++;setTimeout(()=>{if(gameIndex>=gameRound.length||gameCompleted>=gameRound.length)finishGameRound();else showGameQuestion()},260)}else{st.wrong++;gameSaveStats();$('answerFeedback').className='answer-feedback bad';if(gameIndex===gameRound.length-1){gamePenaltyMs+=3000;gameCompleted++;$('answerFeedback').textContent='Not quite — final-question penalty: +3 seconds. Moving on!';}else if(!q.retried){q.retried=true;gameRound.splice(gameIndex,1);gameRound.push(q);$('answerFeedback').textContent='Not quite — we’ll come back to this one later. Next question!';}else{gamePenaltyMs+=3000;gameCompleted++;$('answerFeedback').textContent='Still tricky — +3 seconds penalty. Moving on!';}renderGameInsights();setTimeout(()=>{gameIndex++;if(gameIndex>=gameRound.length||gameCompleted>=gameRound.length)finishGameRound();else showGameQuestion()},650)}});
- $('startQuickFire').addEventListener('click',startGameRound);$('playAgain').addEventListener('click',startGameRound);$('backToGames').addEventListener('click',()=>{switchView('games');$('gameResults').hidden=true});$('quitGame').addEventListener('click',()=>{clearInterval(gameClock);$('gamePlay').hidden=true;switchView('games')});renderGameInsights();
+ $('gameQuestionAmount').addEventListener('change',refreshGameSettings);$('gameMode').addEventListener('change',refreshGameSettings);$('startQuickFire').addEventListener('click',startGameRound);$('playAgain').addEventListener('click',startGameRound);$('backToGames').addEventListener('click',()=>{switchView('games');$('gameResults').hidden=true});$('quitGame').addEventListener('click',()=>{clearInterval(gameClock);$('gamePlay').hidden=true;switchView('games')});renderGameInsights();refreshGameSettings();
 
 })();
 </script>
