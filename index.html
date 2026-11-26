@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Limitless v1.4.8 — Mathematics Without Limits</title>
+<script src="https://cdn.jsdelivr.net/npm/mathjs@13.2.0/lib/browser/math.js"></script>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+:root{--bg:#080b14;--panel:#101625;--panel2:#151e30;--line:#26334b;--text:#edf3ff;--muted:#8d9bb5;--cyan:#42e8ff;--purple:#a78bfa;--green:#6ee7b7;--danger:#fb7185;--shadow:0 18px 60px #0008}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -20%,#172b4c 0%,transparent 45%),var(--bg);color:var(--text);font:14px Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;height:100vh;overflow:hidden}
+button,input,select{font:inherit}button{cursor:pointer;color:inherit;border:1px solid var(--line);background:#172238;border-radius:10px;padding:9px 12px;transition:.18s}button:hover{border-color:var(--cyan);background:#1b2b45;transform:translateY(-1px)}button.primary{background:linear-gradient(110deg,#087f9b,#5541a7);border:0;color:white;font-weight:700}button.ghost{background:transparent}button.danger:hover{border-color:var(--danger);color:var(--danger)}
+header{height:64px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:#090e19dd;backdrop-filter:blur(16px);position:relative;z-index:5}
+.brand{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:800;letter-spacing:.3px}.logo{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--cyan),#8066ff);display:grid;place-items:center;color:#06101c;font-weight:1000;box-shadow:0 0 25px #42e8ff55}.brand small{display:block;color:var(--muted);font-size:10px;font-weight:600;letter-spacing:2px;margin-top:1px}.header-actions{display:flex;align-items:center;gap:8px}.status{color:var(--green);font-size:11px;margin-right:8px}
+main{height:calc(100vh - 64px);display:grid;grid-template-columns:350px minmax(0,1fr);gap:12px;padding:12px;min-height:0}
+.sidebar,.workspace{background:linear-gradient(160deg,#111a2aee,#0d1422ee);border:1px solid var(--line);border-radius:16px;min-height:0;box-shadow:var(--shadow)}
+.sidebar{display:flex;flex-direction:column;overflow:hidden}.side-head{padding:16px 16px 12px;border-bottom:1px solid var(--line)}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--cyan);font-weight:800}.side-head h2{margin:5px 0 3px;font-size:18px}.sub{color:var(--muted);font-size:12px}.tabs{display:flex;gap:5px;margin-top:13px}.tab{flex:1;padding:8px 5px;font-size:11px;background:transparent;color:var(--muted)}.tab.active{color:var(--text);background:#1c2a40;border-color:#3b587c}
+.panel-scroll{overflow:auto;padding:12px;flex:1}.section-title{display:flex;align-items:center;justify-content:space-between;margin:3px 2px 10px;color:#cbd7eb;font-size:12px;font-weight:750}.expression-list{display:flex;flex-direction:column;gap:8px}.expr{background:#0c1422;border:1px solid #24334b;border-radius:12px;padding:10px;display:grid;grid-template-columns:7px 1fr auto;gap:9px;align-items:start}.expr.selected{border-color:#52799f;background:#111e31}.color-dot{width:7px;height:30px;border-radius:8px;margin-top:3px}.expr-main{min-width:0}.expr-top{display:flex;align-items:center;gap:6px}.expr input{width:100%;min-width:0;background:transparent;border:0;outline:0;color:#f4f7ff;font-size:14px;padding:4px 0}.expr input::placeholder{color:#61718b}.expr-note{font-size:10px;color:var(--muted);padding-top:4px;min-height:16px}.expr-actions{display:flex;gap:3px}.mini{padding:5px 7px;font-size:11px;background:transparent;border-color:transparent;color:#9bacc7}.mini:hover{border-color:var(--line)}.add-row{display:flex;gap:7px;margin-top:10px}.add-row button{flex:1}.hint{margin:13px 2px;padding:11px;border:1px dashed #344761;border-radius:10px;color:var(--muted);font-size:11px;line-height:1.55}.hint b{color:#dce8ff}.workspace{display:flex;flex-direction:column;overflow:hidden}.toolbar{height:54px;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid var(--line);flex-shrink:0}.tool-label{font-size:11px;color:var(--muted);margin-right:3px}.toolbar .spacer{flex:1}.mode-select{background:#111b2d;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:8px}.plot-wrap{position:relative;flex:1;min-height:0;background:#080e19}.plot{width:100%;height:100%}.graph-badge{position:absolute;top:13px;left:14px;z-index:2;background:#0c1727d9;border:1px solid #263c57;border-radius:9px;padding:7px 10px;color:#9fb1cc;font-size:10px;pointer-events:none}.graph-badge strong{color:var(--cyan);letter-spacing:1px}.bottom{height:46px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 14px;color:var(--muted);font-size:11px;flex-shrink:0}.bottom strong{color:#dce8ff;font-weight:600}
+.drawer{display:none;position:absolute;inset:64px 12px 12px 12px;z-index:4;background:#0d1524;border:1px solid var(--line);border-radius:15px;padding:16px;overflow:auto;box-shadow:var(--shadow)}.drawer.show{display:block}.drawer h3{margin:0 0 12px}.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}.field label{font-size:11px;color:var(--muted)}.field input,.field select{background:#0a1220;color:var(--text);border:1px solid var(--line);padding:10px;border-radius:9px;outline:none}.field input:focus{border-color:var(--cyan)}.result{background:#0a1422;border:1px solid #263a55;border-radius:12px;padding:12px;margin-top:10px;line-height:1.6;overflow-wrap:anywhere}.result .big{font-size:19px;color:var(--cyan);font-weight:750}.result small{color:var(--muted)}
+.calc-output-grid{display:grid;grid-template-columns:1fr;gap:9px;margin-top:12px}.calc-output-box{background:#0a1422;border:1px solid #263a55;border-radius:12px;padding:12px;min-height:76px;line-height:1.6;overflow-wrap:anywhere}.calc-output-box h3{font-size:11px;letter-spacing:1px;color:var(--muted);margin:0 0 7px}.calc-output-box .big{font-size:22px;color:var(--cyan);font-weight:750}.calc-explanation[hidden]{display:none}.calc-explanation-toggle{margin-top:10px;display:flex;justify-content:flex-start}.calc-explanation-toggle button{font-size:11px;padding:8px 12px}.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px}.calc-grid button{padding:13px 4px;font-size:15px}.calc-display{width:100%;padding:15px;background:#08101d;border:1px solid var(--line);border-radius:10px;color:white;text-align:right;font-size:22px}.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.feature{padding:12px;border:1px solid var(--line);border-radius:10px;background:#111c2e}.feature b{display:block;margin-bottom:5px}.feature span{font-size:11px;color:var(--muted);line-height:1.4}
+.modal-back{display:none;position:fixed;inset:0;background:#020611bb;z-index:10;place-items:center;padding:18px}.modal-back.show{display:grid}.modal{width:min(540px,100%);background:#111b2b;border:1px solid #344762;border-radius:16px;padding:20px;box-shadow:var(--shadow)}.modal h3{margin:0 0 8px}.modal p{color:var(--muted);font-size:12px;line-height:1.5}.modal textarea{width:100%;height:110px;background:#091321;color:white;border:1px solid var(--line);border-radius:9px;padding:10px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+@media(max-width:850px){body{overflow:auto;height:auto;min-height:100vh}main{height:auto;min-height:calc(100vh - 64px);grid-template-columns:1fr;padding:8px}.sidebar{min-height:330px;max-height:48vh}.workspace{height:65vh;min-height:480px}.toolbar{overflow-x:auto}.header-actions .optional{display:none}.drawer{inset:64px 8px 8px}.status{display:none}}
+#parameterA,#traceX{accent-color:var(--cyan);width:100%}
+
+.view-switch{display:flex;gap:7px;align-items:center;margin-left:12px}
+.home-screen{display:none;min-height:calc(100vh - 64px);padding:clamp(24px,6vw,76px) 22px;align-items:center;justify-content:center;flex-direction:column;position:relative;overflow:auto;background:radial-gradient(ellipse at 50% 35%,#152c4c88,transparent 55%)}
+body[data-view="home"] .home-screen{display:flex}
+body[data-view="home"] main,body[data-view="home"] .header-actions{display:none!important}
+.home-inner{width:min(100%,1000px);text-align:center}
+.home-mark{width:68px;height:68px;border-radius:21px;margin:0 auto 22px;display:grid;place-items:center;font-size:32px;font-weight:1000;color:#06101c;background:linear-gradient(135deg,var(--cyan),#8066ff);box-shadow:0 0 55px #42e8ff44}
+.home-screen h1{font-size:clamp(48px,8vw,86px);letter-spacing:-4px;margin:0;line-height:1;background:linear-gradient(100deg,#fff 15%,#8defff 55%,#b9a5ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.home-tagline{font-size:clamp(14px,2vw,18px);color:#aab9d1;margin:18px 0 42px}
+.home-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;text-align:left}
+.home-card{min-height:230px;padding:26px;border:1px solid #304563;border-radius:20px;background:linear-gradient(145deg,#15243aee,#0d1524ee);box-shadow:0 20px 60px #0005;transition:.2s;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start}
+.home-card:hover{transform:translateY(-5px);border-color:var(--cyan);box-shadow:0 24px 70px #42e8ff18}
+.home-icon{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;background:#17374a;color:var(--cyan);font-size:25px;margin-bottom:24px}
+.home-card:nth-child(2) .home-icon{background:#292044;color:#c3aaff}
+.home-card h2{font-size:24px;margin:0 0 8px}.home-card p{font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 22px;max-width:360px}
+.home-open{margin-top:auto;color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:.7px}
+.home-destinations{width:min(100%,1040px);margin:24px auto 0;text-align:left}
+.home-destinations h3{font-size:13px;letter-spacing:1.8px;color:#9eb2d0;margin:0 0 13px 3px}
+.home-destination-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px}
+.home-destination{min-height:132px;text-align:left;padding:17px 15px;border:1px solid #304563;border-radius:15px;background:linear-gradient(145deg,#15243aee,#0d1524ee);display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.home-destination:hover{border-color:var(--cyan);transform:translateY(-3px)}
+.home-destination .dest-icon{font-size:22px;color:var(--cyan)}
+.home-destination strong{font-size:14px}.home-destination small{font-size:11px;color:var(--muted);line-height:1.4}
+.home-footer{margin-top:28px;color:#64748b;font-size:11px;letter-spacing:1.5px}
+@media(max-width:850px){.home-destination-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.home-cards{grid-template-columns:1fr}.home-card{min-height:190px}.home-screen h1{letter-spacing:-2px}.home-destination-grid{grid-template-columns:1fr 1fr}}
+.home-platform{display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;align-items:center;text-align:left;margin:0 auto;width:min(100%,1040px);padding:30px;border:1px solid #304563;border-radius:24px;background:linear-gradient(145deg,#15243aee,#0b1422ee);box-shadow:0 24px 75px #0006}
+.home-platform-copy h2{font-size:clamp(28px,4vw,44px);line-height:1.08;letter-spacing:-1.5px;margin:12px 0}
+.home-platform-copy h2 span{color:var(--cyan)}
+.home-platform-copy p{color:#aab9d1;font-size:14px;line-height:1.75;max-width:430px;margin:0 0 24px}
+.home-launch{padding:14px 20px;font-size:12px;letter-spacing:1px}.home-launch span{padding-left:12px;font-size:18px}
+.home-preview{border:1px solid #2b405c;border-radius:15px;overflow:hidden;background:#080e19;box-shadow:0 15px 45px #0006;transform:perspective(900px) rotateY(-5deg)}
+.preview-top{height:34px;background:#101c2d;border-bottom:1px solid #26374f;display:flex;align-items:center;gap:6px;padding:0 11px}.preview-top>span{width:7px;height:7px;border-radius:50%;background:#52647e}.preview-top b{margin-left:8px;font-size:8px;letter-spacing:1.3px;color:#8da3c2}
+.preview-body{display:grid;grid-template-columns:37% 63%;min-height:205px}.preview-side{padding:15px 9px;display:flex;flex-direction:column;gap:10px;border-right:1px solid #26374f}.preview-side i{font-size:10px;font-style:normal;color:#c9d8ed;background:#111d2e;border:1px solid #26374f;border-radius:6px;padding:8px}.preview-mini{font-size:7px;line-height:1.7;color:#7d91af;margin-top:auto}.preview-graph{display:grid;place-items:center;padding:12px}.preview-graph svg{width:100%;height:auto}
+@media(max-width:750px){.home-platform{grid-template-columns:1fr;padding:22px}.home-preview{transform:none}.preview-body{min-height:170px}}
+
+.view-switch button{padding:8px 15px;font-size:12px;white-space:nowrap}
+.view-switch button.active{background:#16445a;border-color:var(--cyan);color:#fff}
+body[data-view="graphing"] .calculator-view{display:none}
+body[data-view="calculator"]{height:100vh;overflow:hidden}
+body[data-view="calculator"] header{height:54px;padding:0 18px}
+body[data-view="calculator"] header .status,body[data-view="calculator"] header #examplesBtn,body[data-view="calculator"] header #helpBtn,body[data-view="calculator"] header #saveBtn{display:none}
+body[data-view="calculator"] main{height:calc(100vh - 54px);display:block;padding:10px;}
+body[data-view="calculator"] .sidebar,body[data-view="calculator"] .toolbar,body[data-view="calculator"] .plot-wrap{display:none!important}
+body[data-view="calculator"] .workspace{height:100%;width:100%;padding:12px;overflow:hidden;border-radius:14px}
+body[data-view="calculator"] .calculator-view{display:grid;grid-template-columns:minmax(280px,0.85fr) minmax(0,1.5fr);gap:18px;align-items:stretch;max-width:none;width:100%;height:100%;margin:0;padding:14px;background:transparent;border:0;box-shadow:none;min-height:0}
+body[data-view="calculator"] .calculator-left{display:flex;flex-direction:column;min-width:0;justify-content:center;padding:12px}
+body[data-view="calculator"] .calculator-right{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));gap:10px;min-height:0}
+.calculator-view h2{margin:0 0 5px;font-size:clamp(20px,2vw,30px)}
+.calculator-view .calc-display{height:clamp(64px,12vh,110px);font-size:clamp(25px,3vw,42px);margin:22px 0 12px;padding:16px}
+.calculator-view .calc-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0}
+.calculator-view .calc-grid button{min-height:0;height:100%;font-size:clamp(15px,1.7vw,23px);padding:6px}
+.calculator-view .calc-grid button.operator{color:var(--cyan)}
+.calculator-view .calc-grid button.equals{background:linear-gradient(110deg,#087f9b,#5541a7);font-weight:800}
+body[data-view="calculator"] .calculator-view .add-row{margin-top:12px}
+body[data-view="calculator"] .calculator-view .result{font-size:clamp(13px,1.4vw,18px);min-height:70px}
+body[data-view="calculator"] .bottom{display:none}
+@media(max-width:700px){body[data-view="calculator"] main{padding:5px}body[data-view="calculator"] .workspace{padding:5px}body[data-view="calculator"] .calculator-view{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:8px;padding:5px;overflow:auto}body[data-view="calculator"] .calculator-left{padding:6px}.calculator-view .calc-display{margin:8px 0}.calculator-view .calc-grid{gap:5px}.calculator-view .calc-grid button{font-size:15px;min-height:42px}body[data-view="calculator"] .calculator-right{grid-template-rows:repeat(6,minmax(42px,1fr));gap:5px}}
+
+
+/* v0.9: fit the main experience to a normal desktop browser window */
+@media (min-width:851px) and (max-height:900px){
+  body[data-view="home"] .home-screen{
+    height:calc(100vh - 64px);min-height:0;padding:12px 18px;overflow:hidden;
+  }
+  body[data-view="home"] .home-inner{width:min(100%,1040px)}
+  body[data-view="home"] .home-mark{width:48px;height:48px;border-radius:15px;font-size:25px;margin:0 auto 10px}
+  body[data-view="home"] .home-screen h1{font-size:clamp(42px,6vw,60px);letter-spacing:-2px}
+  body[data-view="home"] .home-tagline{font-size:14px;margin:8px 0 16px}
+  body[data-view="home"] .home-platform{gap:22px;padding:18px;border-radius:18px}
+  body[data-view="home"] .home-platform-copy h2{font-size:clamp(25px,3vw,34px);margin:7px 0}
+  body[data-view="home"] .home-platform-copy p{font-size:12px;line-height:1.45;margin:0 0 13px}
+  body[data-view="home"] .home-launch{padding:10px 15px}
+  body[data-view="home"] .preview-body{min-height:145px}
+  body[data-view="home"] .home-destinations{margin:13px auto 0}
+  body[data-view="home"] .home-destinations h3{font-size:11px;margin-bottom:8px}
+  body[data-view="home"] .home-destination-grid{gap:8px}
+  body[data-view="home"] .home-destination{min-height:94px;padding:10px 11px;gap:5px;border-radius:12px}
+  body[data-view="home"] .home-destination .dest-icon{font-size:18px}
+  body[data-view="home"] .home-destination strong{font-size:12px}
+  body[data-view="home"] .home-destination small{font-size:10px;line-height:1.25}
+  body[data-view="home"] .home-footer{margin-top:10px;font-size:9px}
+}
+@media (min-width:851px){
+  body[data-view="graphing"]{height:100vh;overflow:hidden}
+  body[data-view="graphing"] main{height:calc(100vh - 64px);min-height:0;overflow:hidden}
+  body[data-view="graphing"] .sidebar,body[data-view="graphing"] .workspace{min-height:0;height:100%}
+  body[data-view="graphing"] .panel-scroll{min-height:0;overscroll-behavior:contain}
+  body[data-view="graphing"] .plot-wrap{min-height:0}
+}
+@media (max-height:720px) and (min-width:851px){
+  header{height:56px;padding:0 14px}
+  main{height:calc(100vh - 56px);padding:8px;gap:8px;grid-template-columns:minmax(270px,310px) minmax(0,1fr)}
+  .side-head{padding:10px 12px 8px}
+  .side-head h2{font-size:16px}
+  .tabs{margin-top:8px}
+  .toolbar{height:44px}
+  .bottom{height:36px}
+  body[data-view="home"] .home-screen{height:calc(100vh - 56px)}
+  body[data-view="home"] .home-platform{padding:13px;gap:16px}
+  body[data-view="home"] .home-tagline{margin:6px 0 10px}
+  body[data-view="home"] .preview-body{min-height:115px}
+  body[data-view="home"] .home-destination{min-height:78px;padding:8px}
+  body[data-view="home"] .home-destinations{margin-top:9px}
+}
+
+
+
+/* v1.0 visual tidy-up: calmer spacing, consistent surfaces, clearer hierarchy */
+:root{--bg:#090e18;--panel:#101a2a;--panel2:#152238;--line:#263951;--text:#edf4ff;--muted:#9aaac1;--cyan:#62dff2;--purple:#a99aff;--shadow:0 10px 32px #0005}
+body{background:radial-gradient(ellipse at 72% -24%,#1b3150 0%,transparent 48%),var(--bg);letter-spacing:.005em}
+button{border-radius:9px;box-shadow:none;transform:none!important}
+button:hover{transform:none!important;filter:brightness(1.08)}
+button.primary{background:linear-gradient(110deg,#087f98,#5145a8)}
+header{height:60px;padding:0 22px;background:#0b1220f2;border-bottom-color:#23334a}
+.brand{font-size:17px;gap:10px}.logo{width:30px;height:30px;border-radius:9px;box-shadow:none}
+.brand small{font-size:9px;letter-spacing:1.6px}
+.header-actions{gap:6px}.header-actions button{padding:8px 11px;font-size:12px}
+.view-switch{margin-left:8px;gap:4px;padding:3px;border:1px solid #263951;border-radius:11px;background:#0d1727}
+.view-switch button{border:0;background:transparent;padding:7px 12px;border-radius:8px}
+.view-switch button.active{background:#20354d;border:1px solid #355875;color:#e9faff}
+main{height:calc(100vh - 60px);grid-template-columns:minmax(280px,310px) minmax(0,1fr);gap:10px;padding:10px}
+.sidebar,.workspace{border:1px solid #263951;border-radius:13px;background:#101a29;box-shadow:0 8px 28px #0003}
+.side-head{padding:15px 15px 11px}.eyebrow{font-size:9px;letter-spacing:1.6px}
+.side-head h2{font-size:17px;margin:5px 0 4px}.sub{font-size:11px;line-height:1.45}
+.tabs{gap:4px;margin-top:12px}.tab{border-radius:8px;padding:8px 5px;font-size:11px}.tab.active{background:#1a2b40;border-color:#3a5974}
+.panel-scroll{padding:11px}.section-title{font-size:10px;letter-spacing:.6px;margin:2px 2px 9px}
+.expression-list{gap:7px}.expr{padding:9px;border-radius:9px;background:#0c1523;border-color:#24364d;gap:8px}.expr.selected{background:#13243a;border-color:#47708e}.expr input{font-size:13px}
+.expr-actions{gap:2px}.mini{padding:4px 6px}.add-row{gap:6px;margin-top:9px}.add-row button{padding:8px 9px;font-size:11px}
+.hint{margin:11px 2px;padding:10px;border:1px solid #263951;background:#0d1726;border-radius:9px;font-size:10px;line-height:1.5}
+.toolbar{height:48px;padding:0 12px;gap:7px;background:#111c2c}.toolbar button{padding:7px 9px;font-size:11px}.tool-label{font-size:10px}
+.mode-select{padding:7px 9px;font-size:11px}.plot-wrap{background:#080e19}.graph-badge{top:10px;left:11px;border-radius:8px;padding:6px 9px;font-size:9px}
+.bottom{height:35px;padding:0 12px;font-size:10px;background:#101a29}
+.drawer{border-radius:12px;background:#101a29}.field input,.field select,.modal textarea{border-radius:8px}
+.result{border-radius:9px;background:#0d1726}.feature{border-radius:9px}
+.home-screen{background:radial-gradient(ellipse at 50% 28%,#172a43aa,transparent 58%)}
+.home-inner{width:min(100%,960px)}
+.home-mark{width:54px;height:54px;border-radius:16px;margin-bottom:14px;box-shadow:0 8px 28px #42e8ff22}
+.home-screen h1{font-size:clamp(44px,6vw,68px);letter-spacing:-2.5px}
+.home-tagline{font-size:14px;margin:10px 0 22px;color:#aab9cf}
+.home-platform{gap:26px;padding:24px;border-radius:18px;border-color:#2b4059;background:linear-gradient(145deg,#142238,#0d1726);box-shadow:0 12px 38px #0004}
+.home-platform-copy h2{font-size:clamp(27px,3.2vw,38px);margin:8px 0;letter-spacing:-1px}
+.home-platform-copy p{font-size:12px;line-height:1.6;color:#aab9cf;margin-bottom:17px}
+.home-launch{padding:11px 16px;font-size:11px;border-radius:9px}
+.home-preview{transform:none;border-radius:12px;box-shadow:none;border-color:#2b4059}
+.preview-top{height:30px}.preview-body{min-height:170px}.preview-side{padding:12px 8px;gap:8px}.preview-side i{padding:7px;font-size:9px}.preview-graph{padding:9px}
+.home-destinations{margin:17px auto 0}.home-destinations h3{font-size:10px;letter-spacing:1.3px;margin-bottom:9px;color:#a9bad1}
+.home-destination-grid{gap:8px}.home-destination{min-height:94px;padding:11px;border-radius:11px;background:#101c2c;border-color:#293e57;gap:5px}
+.home-destination .dest-icon{font-size:19px}.home-destination strong{font-size:12px}.home-destination small{font-size:10px;line-height:1.35}
+.home-footer{margin-top:13px;font-size:9px;letter-spacing:1.2px}
+/* Calculator uses the same spacing and surface language */
+body[data-view="calculator"] header{height:60px}body[data-view="calculator"] main{height:calc(100vh - 60px);padding:10px}
+body[data-view="calculator"] .workspace{border-radius:13px;padding:10px}
+body[data-view="calculator"] .calculator-view{gap:14px;padding:10px}
+body[data-view="calculator"] .calculator-left{padding:10px}
+body[data-view="calculator"] .calculator-right{gap:7px}
+.calculator-view .calc-display{border-radius:10px;background:#0b1422;border-color:#2a3e57}
+.calculator-view .calc-grid button{border-radius:9px;background:#152238;border-color:#293e57}
+.calculator-view .calc-grid button.operator{background:#17283b;color:var(--cyan)}
+.calculator-view .calc-grid button.equals{background:linear-gradient(110deg,#087f98,#5145a8)}
+@media(max-height:720px) and (min-width:851px){header{height:54px}main{height:calc(100vh - 54px)}.home-platform{padding:14px}.home-tagline{margin:6px 0 12px}.home-destination{min-height:76px;padding:8px}.home-destinations{margin-top:10px}.home-footer{margin-top:8px}}
+@media(max-width:850px){header{height:auto;min-height:60px;padding:10px 12px;gap:10px;flex-wrap:wrap}.brand{font-size:15px}.header-actions{flex-wrap:wrap}.view-switch{margin-left:0}main{height:auto;min-height:calc(100vh - 60px);grid-template-columns:1fr}.sidebar{max-height:none;min-height:320px}.workspace{min-height:520px;height:68vh}.home-screen{min-height:calc(100vh - 60px);padding:20px 14px}.home-platform{grid-template-columns:1fr;padding:17px;gap:15px}.home-preview{display:none}.home-destination-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-destination:last-child{grid-column:span 2}}
+@media(max-width:520px){.home-screen h1{font-size:43px}.home-tagline{font-size:12px}.home-platform-copy h2{font-size:28px}.home-destination{min-height:88px}.home-destination small{font-size:9px}.header-actions button{padding:7px 9px}}
+
+
+/* v1.1: permanent, independent mode navigation */
+.mode-bar{height:48px;display:flex;align-items:center;gap:16px;padding:0 22px;background:#0b1422;border-bottom:1px solid #263951;position:relative;z-index:6}
+.mode-bar-label{font-size:9px;font-weight:800;letter-spacing:1.8px;color:#7f94b1}
+.mode-bar .view-switch{margin:0;padding:3px;gap:4px}
+.mode-bar .view-switch button{min-width:104px;padding:8px 14px;font-size:12px}
+.mode-bar-note{margin-left:auto;color:#71839d;font-size:10px}
+body[data-view="home"] .mode-bar{display:flex!important}
+body[data-view="home"] .header-actions{display:none!important}
+body[data-view="home"] .home-screen{height:calc(100vh - 108px);min-height:0}
+body[data-view="home"] main{display:none!important}
+body[data-view="graphing"] main{height:calc(100vh - 108px);}
+body[data-view="calculator"] header{height:60px}
+body[data-view="calculator"] main{height:calc(100vh - 108px)}
+@media(max-width:850px){.mode-bar{padding:7px 12px;gap:8px;flex-wrap:nowrap;overflow-x:auto}.mode-bar .view-switch{flex-shrink:0}.mode-bar .view-switch button{min-width:88px;padding:8px 10px}.mode-bar-note{display:none}body[data-view="home"] .home-screen{height:auto;min-height:calc(100vh - 108px);overflow:auto}body[data-view="graphing"] main{height:auto;min-height:calc(100vh - 108px)}}
+@media(max-height:720px) and (min-width:851px){body[data-view="graphing"] main{height:calc(100vh - 104px)}body[data-view="calculator"] main{height:calc(100vh - 104px)}body[data-view="home"] .home-screen{height:calc(100vh - 104px)}}
+
+
+/* v1.4 learning profiles */
+.profile-picker{display:flex;align-items:center;gap:8px;margin-left:auto;padding:5px 9px;border:1px solid #2a405b;border-radius:10px;background:#101d2e;flex-shrink:0}
+.profile-picker label{font-size:9px;font-weight:850;letter-spacing:1.3px;color:#91a7c4}
+.profile-picker select{display:block;min-width:150px;max-width:210px;min-height:30px;background:#0b1524;color:#edf4ff;border:1px solid #344761;border-radius:7px;outline:0;padding:5px 24px 5px 8px;font:600 12px inherit;cursor:pointer;pointer-events:auto;position:relative;z-index:20;appearance:auto;-webkit-appearance:menulist;color-scheme:dark}
+#profileIntro{line-height:1.6;margin:8px 0 12px}
+#profileExamples{display:grid;gap:10px}
+#profileExamples .example-card{display:block!important;margin:0}
+#profileExamples .example-card h5{margin:0 0 8px;font-size:13px;color:#e7f2ff}
+#profileExamples .problem{font-size:17px;font-weight:800;color:var(--cyan);padding:9px 11px;background:#091522;border:1px solid #263b55;border-radius:8px;margin:8px 0}
+#profileExamples ol{padding-left:22px;line-height:1.65;color:#c6d3e6}
+#profileExamples li{margin:5px 0}
+#profileExamples .why{font-size:12px;line-height:1.6;color:#b9c8dc;background:#122238;padding:10px;border-radius:8px}
+@media(max-width:850px){.mode-bar{height:auto;min-height:48px;flex-wrap:wrap}.profile-picker{margin-left:0}.profile-picker select{max-width:180px}}
+
+
+/* v1.4.2: keep the learning-level welcome panel precisely centered */
+.level-welcome{display:flex!important;align-items:center!important;justify-content:center!important;flex-direction:column!important;min-height:100vh;min-height:100dvh;box-sizing:border-box}
+.level-welcome-card{margin:auto!important;flex:0 1 680px;max-height:calc(100vh - 48px);overflow-y:auto}
+@media(max-height:560px){.level-welcome{align-items:flex-start!important;overflow-y:auto}.level-welcome-card{margin:auto!important;max-height:none}}
+
+/* v1.4: first screen learning-level setup */
+.level-welcome{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 0%,#183456 0%,#0b1422 52%,#070d17 100%);}
+.level-welcome[hidden]{display:none!important}
+.level-welcome-card{align-self:center;margin-inline:auto!important;width:min(680px,100%);padding:clamp(24px,5vw,48px);border:1px solid #314967;border-radius:22px;background:linear-gradient(145deg,rgba(20,37,59,.98),rgba(10,20,34,.98));box-shadow:0 28px 90px rgba(0,0,0,.48);text-align:center}
+.level-welcome-mark{font-size:42px;line-height:1;color:var(--cyan);margin-bottom:10px}
+.level-welcome .eyebrow{color:#8da7c8;font-weight:800;letter-spacing:2px;font-size:10px}
+.level-welcome h1{font-size:clamp(30px,6vw,46px);letter-spacing:-1.8px;margin:12px 0 10px;color:#f2f7ff}
+.level-welcome p{max-width:490px;margin:0 auto 24px;color:#aebed2;line-height:1.65;font-size:14px}
+.level-welcome label{display:block;text-align:center;max-width:420px;margin:0 auto 8px;color:#dce8f8;font-size:12px;font-weight:800;letter-spacing:.5px}
+.level-welcome select{display:block;position:relative;z-index:10001;width:min(420px,100%);height:52px;padding:0 14px;border-radius:10px;border:1px solid #587493;background:#091522;color:#f2f7ff;font:600 15px system-ui,sans-serif;color-scheme:dark;cursor:pointer;pointer-events:auto;appearance:auto;-webkit-appearance:menulist}.level-welcome select option{background:#091522;color:#f2f7ff}.level-welcome .level-continue{position:relative;z-index:10001;cursor:pointer;pointer-events:auto}
+.level-welcome .level-continue{display:block;width:min(420px,100%);margin:16px auto 0;min-height:48px;font-size:14px;font-weight:850}
+.level-welcome .level-footnote{margin:16px 0 0;font-size:11px;color:#7186a3}
+
+
+/* v1.4.7 — Desmos-inspired scientific calculator workspace */
+.calc-view-controls{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.calc-view-controls h2{margin:5px 0 0}
+.calc-layout-button{white-space:nowrap;font-size:11px;padding:9px 12px;border-color:#36516f;background:#122238;color:#bfefff}
+.desmos-toolbar{display:none}
+body.vertical-calc-mode{height:100dvh;overflow:hidden;background:#f7f7f7;color:#222}
+body.vertical-calc-mode header,body.vertical-calc-mode .mode-bar,body.vertical-calc-mode .sidebar,body.vertical-calc-mode .bottom{display:none!important}
+body.vertical-calc-mode main{display:flex!important;align-items:center;justify-content:center;height:100dvh!important;min-height:0!important;padding:0!important;background:#f7f7f7}
+body.vertical-calc-mode .workspace{display:flex;align-items:center;justify-content:center;height:100dvh!important;width:100%!important;border:0;border-radius:0;padding:18px!important;overflow:hidden;background:#f7f7f7}
+body.vertical-calc-mode .calculator-view{position:relative;display:flex!important;flex-direction:column;gap:0!important;width:min(624px,100%);height:min(610px,calc(100dvh - 36px));max-width:624px;margin:0 auto;padding:0!important;overflow:hidden;background:#fff;border:1px solid #c9c9c9;box-shadow:0 2px 12px #0000000b;color:#222}
+body.vertical-calc-mode .calculator-left{display:contents}
+body.vertical-calc-mode .calc-view-controls{position:absolute;z-index:3;top:8px;right:10px;padding:0!important}
+body.vertical-calc-mode .calc-view-controls>div,body.vertical-calc-mode #profileCalcNote{display:none!important}
+body.vertical-calc-mode .calc-layout-button{background:#f4f4f4;color:#555;border:1px solid #c9c9c9;padding:5px 8px;font-size:10px}
+body.vertical-calc-mode .calculator-view:before{content:"";display:block;flex:1 1 auto;min-height:70px;background:#fff}
+body.vertical-calc-mode .calc-display{order:1;flex:0 0 58px;height:58px;min-height:58px;margin:0!important;padding:12px 16px!important;text-align:left!important;font-size:clamp(22px,4vw,30px)!important;color:#222!important;background:#fff!important;border:2px solid #3478e5!important;border-radius:0!important;box-shadow:none!important}
+body.vertical-calc-mode .calc-output-grid{order:2;display:grid;grid-template-columns:1fr 1fr;gap:0;margin:0!important;border-bottom:1px solid #ddd;background:#fff}
+body.vertical-calc-mode .calc-output-box{min-height:44px;padding:7px 12px;background:#fff;border:0;border-right:1px solid #e1e1e1;border-radius:0;color:#333;font-size:12px}
+body.vertical-calc-mode .calc-output-box h3{font-size:9px;letter-spacing:.8px;color:#888;margin:0 0 3px}
+body.vertical-calc-mode .calc-output-box .big{font-size:19px;color:#222}
+.paper-work{display:flex;flex-direction:column;gap:9px;color:var(--text);font-size:13px}.paper-caption{font-size:10px;letter-spacing:1.4px;font-weight:800;color:var(--cyan);margin-bottom:2px}.paper-line{display:flex;align-items:center;gap:10px;padding:8px 10px;background:#101d31;border:1px solid #263a55;border-radius:8px}.paper-number{display:inline-flex;align-items:center;justify-content:center;min-width:25px;height:23px;padding:0 5px;border-radius:6px;background:#203653;color:var(--cyan);font-size:10px;font-weight:800}.paper-line code,.paper-equation{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;font-weight:700;color:#f4f8ff;overflow-wrap:anywhere}.paper-step{padding:9px 10px;border-left:2px solid var(--cyan);background:#0e192a;border-radius:0 8px 8px 0}.paper-step-label{display:flex;align-items:center;gap:8px;color:#b8c8dc;font-size:11px;font-weight:700;margin-bottom:6px}.paper-equation{padding-left:33px;color:var(--cyan)}.paper-note{padding-left:33px;margin-top:5px;color:var(--muted);font-size:11px;line-height:1.45}.paper-final{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 12px;background:linear-gradient(110deg,#102b3b,#171f3b);border:1px solid #287f91;border-radius:9px}.paper-final span{font-size:10px;letter-spacing:1px;font-weight:800;color:#9eb8cb}.paper-final strong{font-size:20px;color:var(--cyan)}
+body.vertical-calc-mode .calc-explanation{font-size:10px;line-height:1.35;max-height:64px;overflow:auto}
+body.vertical-calc-mode .desmos-toolbar{order:3;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px;padding:4px 8px;background:#f0f0f0;border-bottom:1px solid #ccc;color:#555}
+body.vertical-calc-mode .desmos-tabs,.desmos-tools{display:flex;align-items:center;gap:4px}
+body.vertical-calc-mode .desmos-toolbar button{border:0;background:transparent;color:#555;border-radius:3px;padding:6px 9px;font-size:12px;min-height:28px}
+body.vertical-calc-mode .desmos-tabs button.active{border-bottom:3px solid #3478e5;color:#222;font-weight:700}
+body.vertical-calc-mode .desmos-tools button#angleModeBtn{border:1px solid #aaa;background:#f8f8f8;color:#3478e5;font-weight:700}
+body.vertical-calc-mode .desmos-tools button#toggleCalcExplanation{font-size:10px;padding:5px 7px}
+body.vertical-calc-mode .desmos-tools button#exitDesmosMode{font-size:10px;color:#666}
+body.vertical-calc-mode .calculator-left>.add-row{display:none!important}
+body.vertical-calc-mode .calculator-right{order:4;display:grid;flex:0 0 210px;grid-template-columns:repeat(7,minmax(0,1fr))!important;grid-template-rows:repeat(4,minmax(38px,1fr))!important;gap:4px!important;padding:7px 6px 6px;min-height:0;background:#f0f0f0}
+body.vertical-calc-mode .calculator-right button{font-family:Georgia,serif;font-size:clamp(14px,2.5vw,17px);font-weight:500;border-radius:2px;background:#fff;border:1px solid #d0d0d0;color:#222;min-height:0;padding:4px}
+body.vertical-calc-mode .calculator-right button.operator{background:#fff;color:#222}
+body.vertical-calc-mode .calculator-right button.equals{background:#3478e5;color:#fff;border-color:#3478e5;font-size:20px}
+body.vertical-calc-mode .calculator-right button:nth-child(6),body.vertical-calc-mode .calculator-right button:nth-child(7),body.vertical-calc-mode .calculator-right button:nth-child(8),body.vertical-calc-mode .calculator-right button:nth-child(11),body.vertical-calc-mode .calculator-right button:nth-child(12),body.vertical-calc-mode .calculator-right button:nth-child(13),body.vertical-calc-mode .calculator-right button:nth-child(16),body.vertical-calc-mode .calculator-right button:nth-child(17),body.vertical-calc-mode .calculator-right button:nth-child(18),body.vertical-calc-mode .calculator-right button:nth-child(21),body.vertical-calc-mode .calculator-right button:nth-child(22),body.vertical-calc-mode .calculator-right button:nth-child(23){background:#c9c9c9}
+body.vertical-calc-mode .calculator-right button:nth-child(30){background:#3478e5;color:white}
+@media(max-width:520px){body.vertical-calc-mode .workspace{padding:0!important}body.vertical-calc-mode .calculator-view{width:100%;height:100dvh;max-width:none;border:0}body.vertical-calc-mode .calculator-view:before{min-height:40px}body.vertical-calc-mode .calculator-right{flex-basis:220px;gap:3px!important;padding:5px}body.vertical-calc-mode .desmos-toolbar{gap:2px;padding:3px 4px}body.vertical-calc-mode .desmos-toolbar button{padding:5px 6px;font-size:10px}body.vertical-calc-mode .calc-output-grid{grid-template-columns:1fr 1fr}}
+
+
+
+/* Limitless v1.4.8 — true edge-to-edge fullscreen in the native Limitless theme */
+body.vertical-calc-mode{height:100dvh!important;min-height:100dvh!important;overflow:hidden!important;background:var(--bg)!important;color:var(--text)!important}
+body.vertical-calc-mode header,body.vertical-calc-mode .mode-bar,body.vertical-calc-mode .sidebar,body.vertical-calc-mode .bottom{display:none!important}
+body.vertical-calc-mode main{display:flex!important;position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;min-height:0!important;margin:0!important;padding:0!important;gap:0!important;background:var(--bg)!important}
+body.vertical-calc-mode .workspace{display:flex!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:hidden!important;background:radial-gradient(ellipse at 50% -25%,#172b4c 0%,transparent 55%),var(--bg)!important}
+body.vertical-calc-mode .calculator-view{position:absolute!important;inset:0!important;display:flex!important;flex-direction:column!important;gap:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;padding:clamp(10px,2vw,24px)!important;overflow:hidden!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:var(--text)!important}
+body.vertical-calc-mode .calculator-left{display:contents!important}
+body.vertical-calc-mode .calc-view-controls{position:absolute!important;z-index:5!important;top:12px!important;right:14px!important;padding:0!important}
+body.vertical-calc-mode .calc-view-controls>div,body.vertical-calc-mode #profileCalcNote{display:none!important}
+body.vertical-calc-mode .calc-layout-button{background:#172238!important;color:var(--cyan)!important;border:1px solid var(--line)!important;border-radius:9px!important;padding:7px 11px!important;font-size:11px!important}
+body.vertical-calc-mode .calculator-view:before{content:"";display:block;flex:1 1 auto;min-height:50px;background:transparent}
+body.vertical-calc-mode .calc-display{order:1!important;flex:0 0 auto!important;width:100%!important;height:clamp(58px,9vh,88px)!important;min-height:58px!important;margin:0!important;padding:16px 20px!important;text-align:left!important;font-size:clamp(24px,4vw,38px)!important;color:var(--text)!important;background:#08101d!important;border:1px solid #28728b!important;border-radius:13px!important;box-shadow:inset 0 0 0 1px #42e8ff18!important}
+body.vertical-calc-mode .calc-display:focus{outline:2px solid var(--cyan)!important;outline-offset:1px}
+body.vertical-calc-mode .calc-output-grid{order:2!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:10px!important;margin:10px 0!important;border:0!important;background:transparent!important}
+body.vertical-calc-mode .calc-output-box{min-width:0!important;min-height:58px!important;padding:10px 13px!important;background:linear-gradient(145deg,#111c2e,#0b1422)!important;border:1px solid var(--line)!important;border-radius:12px!important;color:var(--text)!important;font-size:12px!important;overflow:auto!important}
+body.vertical-calc-mode .calc-output-box h3{font-size:10px!important;letter-spacing:1.3px!important;color:var(--cyan)!important;margin:0 0 5px!important}
+body.vertical-calc-mode .calc-output-box .big{font-size:clamp(20px,3vw,27px)!important;color:var(--cyan)!important}
+body.vertical-calc-mode .calc-explanation{font-size:11px!important;line-height:1.5!important;max-height:clamp(70px,13vh,125px)!important}
+body.vertical-calc-mode .desmos-toolbar{order:3!important;display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:wrap!important;gap:8px!important;min-height:48px!important;padding:5px 9px!important;background:#101a2b!important;border:1px solid var(--line)!important;border-radius:12px 12px 0 0!important;color:var(--muted)!important}
+body.vertical-calc-mode .desmos-tabs,body.vertical-calc-mode .desmos-tools{display:flex!important;align-items:center!important;gap:5px!important;flex-wrap:wrap!important}
+body.vertical-calc-mode .desmos-toolbar button{border:1px solid transparent!important;background:transparent!important;color:var(--muted)!important;border-radius:8px!important;padding:7px 10px!important;font-size:12px!important;min-height:30px!important}
+body.vertical-calc-mode .desmos-tabs button.active{border-color:#2d526b!important;background:#142b3c!important;color:var(--cyan)!important;font-weight:800!important}
+body.vertical-calc-mode .desmos-tools button#angleModeBtn{border:1px solid var(--line)!important;background:#111f32!important;color:var(--cyan)!important;font-weight:700!important}
+body.vertical-calc-mode .desmos-tools button#toggleCalcExplanation{font-size:11px!important;padding:6px 9px!important}
+body.vertical-calc-mode .desmos-tools button#clearDesmosCalc{background:#17243a!important;border:1px solid #2b3d59!important;color:var(--cyan)!important;font-weight:750!important;padding:6px 12px!important}
+body.vertical-calc-mode .desmos-tools button#clearDesmosCalc:hover{background:#203650!important;border-color:var(--cyan)!important}
+body.vertical-calc-mode .desmos-tools button#exitDesmosMode{font-size:11px!important;color:var(--muted)!important}
+body.vertical-calc-mode .calculator-left>.add-row{display:none!important}
+body.vertical-calc-mode .calculator-right{order:4!important;display:grid!important;flex:0 0 clamp(270px,42vh,420px)!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:repeat(6,minmax(0,1fr))!important;grid-auto-flow:row!important;gap:clamp(5px,1vw,10px)!important;padding:10px!important;min-height:0!important;background:#0d1626!important;border:1px solid var(--line)!important;border-top:0!important;border-radius:0 0 12px 12px!important}
+body.vertical-calc-mode .calculator-right button{font-family:inherit!important;font-size:clamp(15px,2.1vw,22px)!important;font-weight:650!important;border-radius:10px!important;background:#17243a!important;border:1px solid #2b3d59!important;color:var(--text)!important;min-height:0!important;padding:4px!important;box-shadow:inset 0 1px #ffffff08!important}
+body.vertical-calc-mode .calculator-right button:hover{background:#203650!important;border-color:var(--cyan)!important}
+body.vertical-calc-mode .calculator-right button.operator{background:#1b2940!important;color:var(--cyan)!important}
+body.vertical-calc-mode .calculator-right button.equals{background:linear-gradient(110deg,#087f9b,#5541a7)!important;color:white!important;border:0!important;font-size:25px!important}
+body.vertical-calc-mode .calculator-right button[data-key]{background:#17243a!important}
+body.vertical-calc-mode .calculator-right button[data-key="7"],body.vertical-calc-mode .calculator-right button[data-key="8"],body.vertical-calc-mode .calculator-right button[data-key="9"],body.vertical-calc-mode .calculator-right button[data-key="4"],body.vertical-calc-mode .calculator-right button[data-key="5"],body.vertical-calc-mode .calculator-right button[data-key="6"],body.vertical-calc-mode .calculator-right button[data-key="1"],body.vertical-calc-mode .calculator-right button[data-key="2"],body.vertical-calc-mode .calculator-right button[data-key="3"],body.vertical-calc-mode .calculator-right button[data-key="0"]{background:#111e31!important}
+@media(max-width:650px){body.vertical-calc-mode .calculator-view{padding:8px!important}body.vertical-calc-mode .calculator-view:before{min-height:30px}body.vertical-calc-mode .calc-output-grid{grid-template-columns:1fr!important;gap:6px!important;margin:7px 0!important}body.vertical-calc-mode .calc-explanation{max-height:75px!important}body.vertical-calc-mode .calculator-right{flex-basis:clamp(250px,40vh,340px)!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:repeat(6,minmax(0,1fr))!important;gap:4px!important;padding:6px!important}body.vertical-calc-mode .desmos-toolbar{gap:3px!important;padding:4px 6px!important}body.vertical-calc-mode .desmos-toolbar button{padding:5px 7px!important;font-size:10px!important}body.vertical-calc-mode .calc-layout-button{top:7px!important;right:7px!important}}
+
+/* v1.4.9 keypad alignment fix: 30 keys arranged as six consistent rows of five */
+body.vertical-calc-mode #calcKeysView{grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:repeat(6,minmax(0,1fr))!important;grid-auto-flow:row!important}
+body.vertical-calc-mode #calcKeysView>button{position:relative!important;inset:auto!important;grid-column:auto!important;grid-row:auto!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;margin:0!important;transform:none!important;justify-self:stretch!important;align-self:stretch!important}
+</style>
+</head>
+<body data-view="home">
+<div class="level-welcome" id="levelWelcome" role="dialog" aria-modal="true" aria-labelledby="levelWelcomeTitle">
+ <div class="level-welcome-card">
+  <div class="level-welcome-mark">∞</div>
+  <div class="eyebrow">WELCOME TO LIMITLESS</div>
+  <h1 id="levelWelcomeTitle">What level are you at?</h1>
+  <p>Choose the level that fits you best. Limitless will adjust its examples, explanations, and starting topics to match. You can change this anytime later.</p>
+  <label for="welcomeLearningProfile">SELECT YOUR LEVEL</label>
+  <select id="welcomeLearningProfile" aria-label="Choose your learning level"><option value="k">Kindergarten</option><option value="g1">Grade 1</option><option value="g2">Grade 2</option><option value="g3">Grade 3</option><option value="g4">Grade 4</option><option value="g5">Grade 5</option><option value="g6">Grade 6</option><option value="g7">Grade 7</option><option value="g8">Grade 8</option><option value="g9">Grade 9</option><option value="g10">Grade 10</option><option value="g11">Grade 11</option><option value="g12">Grade 12</option><option value="college">College</option><option value="beyond">Beyond College</option><option value="casual">Casual</option></select>
+  <button class="primary level-continue" id="confirmLearningLevel">CONTINUE TO LIMITLESS <span>→</span></button>
+  <div class="level-footnote">No account needed · Your choice is saved on this device</div>
+ </div>
+</div>
+<header>
+ <div class="brand"><div class="logo">L</div><div>LIMITLESS<small>MATHEMATICS, WITHOUT LIMITS</small></div></div>
+ <div class="header-actions"><span class="status">● ENGINE READY</span><span class="status">v1.4.2</span><button class="ghost optional" id="examplesBtn">Examples</button><button class="ghost optional" id="helpBtn">Help</button><button class="primary" id="saveBtn">Export graph</button></div>
+</header>
+<nav class="mode-bar" aria-label="Limitless modes"><div class="mode-bar-label">MODES</div><div class="view-switch"><button data-view="home">Home</button><button data-view="calculator">Calculator</button><button data-view="graphing" class="active">Graphing</button></div><div class="profile-picker"><label for="learningProfile">MY LEVEL</label><select id="learningProfile" aria-label="Choose your learning level" title="Choose your learning level"><option value="k">Kindergarten</option><option value="g1">Grade 1</option><option value="g2">Grade 2</option><option value="g3">Grade 3</option><option value="g4">Grade 4</option><option value="g5">Grade 5</option><option value="g6">Grade 6</option><option value="g7">Grade 7</option><option value="g8">Grade 8</option><option value="g9">Grade 9</option><option value="g10">Grade 10</option><option value="g11">Grade 11</option><option value="g12">Grade 12</option><option value="college">College</option><option value="beyond">Beyond College</option><option value="casual">Casual</option></select></div><div class="mode-bar-note">Your level changes examples and explanations</div></nav>
+<section class="home-screen" id="homeScreen">
+ <div class="home-inner">
+  <div class="home-mark">∞</div>
+  <h1>LIMITLESS</h1>
+  <p class="home-tagline">One place to explore, calculate, graph, and understand mathematics.</p>
+  <div class="home-platform">
+   <div class="home-platform-copy">
+    <div class="eyebrow">YOUR MATHEMATICAL WORKSPACE</div>
+    <h2>Think bigger.<br><span>Explore anything.</span></h2>
+    <p>Build expressions, visualize equations on an interactive graph, explore 2D and 3D math, analyze functions, use mathematical tools, and calculate with a scientific calculator.</p>
+    <button class="primary home-launch" id="enterLimitless">ENTER LIMITLESS <span>→</span></button>
+   </div>
+   <div class="home-preview" aria-hidden="true">
+    <div class="preview-top"><span></span><span></span><span></span><b>GRAPHING WORKSPACE</b></div>
+    <div class="preview-body"><div class="preview-side"><i>f(x) = x²</i><i>y = sin(x)</i><i>y = 2x + 1</i><div class="preview-mini">EXPRESSIONS　 ANALYSIS　 TOOLS</div></div><div class="preview-graph"><svg viewBox="0 0 360 220" role="img"><g stroke="#263b55" stroke-width="1"><path d="M0 30H360 M0 70H360 M0 110H360 M0 150H360 M0 190H360 M40 0V220 M80 0V220 M120 0V220 M160 0V220 M200 0V220 M240 0V220 M280 0V220 M320 0V220"/></g><path d="M0 110H360 M180 0V220" stroke="#7188a7" stroke-width="1.5"/><path d="M12 20 Q90 210 180 20 T348 20" fill="none" stroke="#42e8ff" stroke-width="3"/><path d="M10 180 Q90 110 180 110 T350 40" fill="none" stroke="#a78bfa" stroke-width="3"/></svg></div></div>
+   </div>
+  </div>
+  <div class="home-destinations">
+   <h3>JUMP STRAIGHT INTO ANY PART OF LIMITLESS</h3>
+   <div class="home-destination-grid">
+    <button class="home-destination" data-home-target="graphing"><span class="dest-icon">⌁</span><strong>Graphing</strong><small>Interactive 2D and 3D graphing workspace</small></button>
+    <button class="home-destination" data-home-target="expressions"><span class="dest-icon">ƒ(x)</span><strong>Expressions</strong><small>Create and manage equations and functions</small></button>
+    <button class="home-destination" data-home-target="analysis"><span class="dest-icon">∫</span><strong>Analysis</strong><small>Derivatives, integrals, and roots</small></button>
+    <button class="home-destination" data-home-target="tools"><span class="dest-icon">⚙</span><strong>Tools</strong><small>Explore the built-in math tools</small></button>
+    <button class="home-destination" data-home-target="calculator"><span class="dest-icon">⌗</span><strong>Calculator</strong><small>Scientific calculations in fullscreen</small></button>
+   </div>
+  </div>
+  <div class="home-footer" id="homeProfileNote">YOUR LEARNING LEVEL · CASUAL</div><div class="home-footer">FREE TO USE · NO ACCOUNT REQUIRED · LIMITLESS</div>
+ </div>
+</section>
+<main>
+ <aside class="sidebar">
+  <div class="side-head"><div class="eyebrow">YOUR WORKSPACE</div><h2>Expression Studio</h2><div class="sub">Build, explore, and understand mathematics.</div>
+   <div class="tabs"><button class="tab active" data-tab="expressions">Expressions</button><button class="tab" data-tab="analysis">Analysis</button><button class="tab" data-tab="tools">Tools</button></div>
+  </div>
+  <div class="panel-scroll" id="expressionsPanel">
+   <div class="section-title"><span>FUNCTIONS & RELATIONS</span><span id="exprCount">0 ITEMS</span></div>
+   <div class="expression-list" id="expressionList"></div>
+   <div class="add-row"><button class="primary" id="addExpr">＋ Add function</button><button id="addNote">＋ Note</button></div>
+   <div class="hint"><b>Quick start</b><br>Try <code>f(x) = x^2</code>, <code>y = sin(x)</code>, <code>x = y^2</code>, <code>r = 2sin(3theta)</code>, <code>x^2+y^2=25</code>, or <code>parametric: cos(t), sin(t)</code>. Inequalities like <code>y &lt; x^2</code> shade regions.</div>
+  </div>
+  <div class="panel-scroll" id="analysisPanel" hidden>
+   <div class="section-title">CALCULUS & ANALYSIS</div>
+   <div class="field"><label>Function in x</label><input id="analysisFn" value="x^3 - 3x" /></div>
+   <div class="field"><label>At x =</label><input id="analysisX" type="number" value="2" /></div>
+   <div class="add-row"><button class="primary" id="differentiateBtn">Derivative</button><button id="integrateBtn">Numerical integral</button></div>
+   <div id="analysisResult" class="result">Choose an operation to analyze your function.</div>
+   <div class="hint">Symbolic derivatives are powered by Math.js. Numerical integration uses Simpson's rule over the interval you choose.</div>
+   <div class="field"><label>Integral lower bound</label><input id="lowerBound" type="number" value="0"></div>
+   <div class="field"><label>Integral upper bound</label><input id="upperBound" type="number" value="2"></div>
+   <button id="solveZeros" style="width:100%">Find approximate roots</button>
+   <div id="rootResult" class="result">Root finder scans the visible range.</div>
+   <h3 style="font-size:13px;margin:20px 0 8px">v0.3 Graph Lab</h3>
+   <div class="field"><label>Parameter a · use a in any graph expression</label><input id="parameterA" type="range" min="-5" max="5" step="0.1" value="1"><div class="sub">a = <b id="parameterAValue">1.0</b></div></div>
+   <div class="add-row"><button class="primary" id="animateA">▶ Animate a</button><button id="resetA">Reset a</button></div>
+   <div class="field"><label>Intersection finder · first two visible y=f(x) graphs</label><button id="findIntersections" class="primary">Find intersections</button><div id="intersectionResult" class="result">Add two function graphs, then find where they cross.</div></div>
+   <div class="field"><label>Tangent line · function in x</label><input id="tangentFn" value="x^2"><label>At x =</label><input id="tangentX" type="number" value="1" step="0.1"><button id="showTangent">Show tangent on graph</button><div id="tangentResult" class="result">Enter a function and point.</div></div>
+   <div class="field"><label>Graph tracer · x coordinate</label><input id="traceX" type="range" min="-10" max="10" step="0.05" value="1"><div class="sub">x = <b id="traceXValue">1.00</b></div><button id="clearTrace">Clear tracer</button></div>
+  </div>
+  <div class="panel-scroll" id="toolsPanel" hidden>
+   <div class="section-title">MATH TOOLKIT</div>
+   <div class="feature-grid">
+    <div class="feature"><b>Scientific calculator</b><span>Evaluate expressions with Math.js.</span></div>
+    <div class="feature"><b>2D graphing</b><span>Named functions, implicit relations, inequalities, and live plotting.</span></div>
+    <div class="feature"><b>3D surfaces</b><span>Plot z = f(x,y) in a rotatable scene.</span></div>
+    <div class="feature"><b>Calculus lab</b><span>Symbolic derivatives and numerical integration.</span></div>
+   </div>
+   <h3 style="font-size:13px;margin:18px 0 8px">Scientific calculator</h3>
+   <input class="calc-display" id="calcDisplay" value="(12 + 8) / 4" aria-label="Calculator expression">
+   <div class="calc-grid" id="calcKeys">
+    <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button><button data-key="/">÷</button>
+    <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button><button data-key="*">×</button>
+    <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button><button data-key="-">−</button>
+    <button data-key="0">0</button><button data-key=".">.</button><button data-key="^">xʸ</button><button data-key="+">+</button>
+    <button data-key="(">(</button><button data-key=")">)</button><button data-key="pi">π</button><button data-key="sqrt(">√</button>
+   </div>
+   <div class="add-row"><button id="calcClear">Clear</button><button class="primary" id="calcEval">Calculate =</button></div>
+   <div id="calcResult" class="result">Your answer will appear here.</div>
+  </div>
+ </aside>
+ <section class="workspace">
+  <div class="toolbar"><span class="tool-label">VIEW</span><select class="mode-select" id="graphMode"><option value="2d">2D Graph</option><option value="3d">3D Surface</option></select><button id="zoomFit">Fit view</button><button id="resetView">Reset</button><button id="toggleGrid">Grid: On</button><span class="spacer"></span><span class="tool-label">RANGE</span><button id="rangeBtn">−10 to 10</button></div>
+  <div class="plot-wrap"><div class="graph-badge"><strong>LIVE GRAPH</strong> <span id="graphStatus"> • 2D CARTESIAN</span></div><div id="plot" class="plot"></div></div>
+  <div class="calculator-view" id="calculatorView">
+   <div class="calculator-left">
+    <div class="calc-view-controls"><div><div class="eyebrow">LIMITLESS CALCULATOR</div><h2>Scientific Calculator</h2></div><button type="button" id="toggleVerticalCalc" class="calc-layout-button">↕ Vertical fullscreen</button></div><div class="sub" id="profileCalcNote">Choose vertical fullscreen for a Desmos-inspired layout.</div>
+    <input class="calc-display" id="calcDisplayView" value="(12 + 8) / 4" aria-label="Calculator expression">
+    <div class="calc-output-grid">
+     <div id="calcAnswerBox" class="calc-output-box"><h3>ANSWER</h3><div id="calcResultView">Your answer will appear here.</div></div>
+     <div id="calcExplanationBox" class="calc-output-box calc-explanation"><h3>EXPLANATION</h3><div id="calcExplanationView">Example: type (12 + 8) / 4. First add 12 + 8 = 20, then divide 20 by 4 to get 5.</div></div>
+    </div>
+    <div class="add-row"><button id="calcClearView">Clear</button><button class="primary" id="calcEqualsBottomView">Calculate</button></div>
+   </div>
+   <div class="desmos-toolbar" aria-label="Calculator keypad settings"><div class="desmos-tabs"><button type="button" class="active" data-keytab="main">main</button><button type="button" data-keytab="abc">abc</button><button type="button" data-keytab="func">func</button></div><div class="desmos-tools"><button type="button" id="angleModeBtn">DEG</button><button type="button" id="undoCalcBtn" title="Undo">↶</button><button type="button" id="redoCalcBtn" title="Redo">↷</button><button type="button" id="clearDesmosCalc" title="Clear calculation">Clear</button><button type="button" id="toggleCalcExplanation" aria-pressed="true">Explanation: On</button><button type="button" id="exitDesmosMode" title="Exit fullscreen">↗ Exit</button></div></div>
+   <div class="calculator-right calc-grid" id="calcKeysView">
+    <button data-key="sin(">sin</button><button data-key="cos(">cos</button><button data-key="tan(">tan</button><button data-key="sqrt(">√</button><button data-key="^">xʸ</button>
+    <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button><button data-key="/" class="operator">÷</button><button data-key="pi">π</button>
+    <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button><button data-key="*" class="operator">×</button><button data-key="e">e</button>
+    <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button><button data-key="-" class="operator">−</button><button data-key="(" >(</button>
+    <button data-key="0">0</button><button data-key=".">.</button><button data-key=")">)</button><button data-key="+" class="operator">+</button><button data-key="log(">log</button>
+    <button data-key="abs(">abs</button><button data-key="!">!</button><button data-key="ans">Ans</button><button id="calcBackView">⌫</button><button id="calcEqualsView" class="equals">=</button>
+   </div>
+  </div>
+  <div class="bottom"><span><strong id="bottomState">Ready</strong> · Live plotting enabled</span><span>LIMITLESS ENGINE <strong>v1.4</strong></span></div>
+ </section>
+</main>
+<div class="drawer" id="helpDrawer"><h3>Limitless · Clear Examples & Guide</h3><p class="sub">Follow each example in order. You can copy the equation exactly as it appears.</p>
+<div class="hint"><b>First: add an equation</b><br>1. Select <b>Expressions</b> on the left side of the Graphing workspace.<br>2. Click <b>＋ Add function</b> to create an input box.<br>3. Click the box and type the equation shown in an example below.<br>4. Watch the graph on the right. It updates while you type.<br>5. Click <b>＋ Add function</b> again to add another equation. Click <b>Fit view</b> if part of the graph is out of view.</div>
+<h4 id="profileExamplesTitle">Examples for your level</h4><div id="profileIntro" class="hint"></div><div id="profileExamples"></div>
+<div class="example-card" style="display:none"><h5>1 · A parabola</h5><div class="problem">y = x^2</div><ol><li>Add a function and type <code>y = x^2</code>.</li><li>The graph should make a U-shape opening upward.</li><li>Check one point: if x = 2, then y = 2² = 4, so the curve passes through (2, 4).</li></ol><div class="why"><b>What it means:</b> x² means x multiplied by itself. For x = 3, y = 3 × 3 = 9.</div></div>
+<div class="example-card" style="display:none"><h5>2 · A straight line</h5><div class="problem">y = 2x + 1</div><ol><li>Add another function and type <code>y = 2x + 1</code>.</li><li>Try x = 0: y = 2(0) + 1 = 1. That gives the point (0, 1).</li><li>Try x = 1: y = 2(1) + 1 = 3. That gives the point (1, 3).</li></ol><div class="why"><b>What it means:</b> The line starts at y = 1 and rises 2 units whenever x moves 1 unit to the right.</div></div>
+<div class="example-card" style="display:none"><h5>3 · A circle</h5><div class="problem">x^2 + y^2 = 25</div><ol><li>Add a function and type <code>x^2 + y^2 = 25</code>.</li><li>The graph should draw a circle centered at (0, 0).</li><li>The radius is 5 because √25 = 5.</li></ol><div class="why"><b>What it means:</b> Every point on this circle is exactly 5 units away from its center.</div></div>
+<div class="example-card" style="display:none"><h5>4 · A shaded inequality</h5><div class="problem">y &lt; x^2</div><ol><li>Add a function and type <code>y &lt; x^2</code>.</li><li>Look for the shaded region below the parabola.</li></ol><div class="why"><b>What it means:</b> The symbol &lt; means “less than,” so the shaded points have y-values smaller than x².</div></div>
+<h4>Analysis: what each button does</h4><div class="hint"><b>Derivative (slope)</b><br>Enter a function such as <code>x^2</code>. Enter the x-value where you want the slope, then click <b>Derivative</b>. Example: the derivative of x² is 2x. At x = 3, the slope is 2 × 3 = 6.</div><div class="hint"><b>Numerical integral (signed area)</b><br>Enter a function, then enter the starting x-value and ending x-value. For example, start at 0 and end at 2. Click <b>Numerical integral</b>. Limitless estimates the signed area between those points.</div><div class="hint"><b>Roots / x-intercepts</b><br>A root is an x-value where the graph meets the x-axis, meaning y = 0. Enter the function and click the roots button. The search uses the current graph range.</div>
+<h4>More equations to explore</h4><ul><li><code>y = sin(x)</code> — a repeating wave.</li><li><code>x = y^2</code> — a sideways parabola.</li><li><code>r = 2sin(3theta)</code> — a three-petal polar curve.</li><li><code>parametric: cos(t), sin(t)</code> — a parametric circle.</li><li>For a 3D surface, switch the graph mode to <b>3D Surface</b> and enter <code>z = sin(sqrt(x^2+y^2))</code>.</li></ul><button id="closeHelp">Close guide</button></div>
+<div class="modal-back" id="noteModal"><div class="modal"><h3>Add a workspace note</h3><p>Notes help you organize your mathematical thinking.</p><textarea id="noteText" placeholder="Write a note..."></textarea><div class="modal-actions"><button id="cancelNote">Cancel</button><button class="primary" id="saveNote">Add note</button></div></div></div>
+<script>
+(() => {
+ const $ = id => document.getElementById(id);
+ const colors = ['#42e8ff','#a78bfa','#6ee7b7','#fbbf24','#fb7185','#60a5fa','#f472b6','#c4f16b'];
+ let expressions = [{id:1,value:'y = x^2',color:colors[0],visible:true},{id:2,value:'y = sin(x)',color:colors[1],visible:true}];
+ let nextId=3, gridOn=true, range=10, selectedTab='expressions', plotReady=false;
+ let parameterA=1, animationTimer=null, tangentSpec=null, traceX=null, intersectionPoints=[];
+ const math = window.math;
+ const safeScope = (x,y) => ({x,y,t:0,theta:0,a:parameterA,pi:Math.PI,e:Math.E});
+ function cleanExpression(s){return s.trim().replace(/^[a-z]\s*\(\s*x\s*\)\s*=\s*/i,'').replace(/^y\s*=\s*/i,'').replace(/^z\s*=\s*/i,'').replace(/\*\*/g,'^');}
+ function compileExpr(s){return math.compile(cleanExpression(s));}
+ function evaluateAt(node,x,y=0){try{const v=node.evaluate(safeScope(x,y));return typeof v==='number'&&Number.isFinite(v)?v:NaN}catch(e){return NaN}}
+ function setStatus(s){$('bottomState').textContent=s}
+ function renderExpressions(){
+  const list=$('expressionList');list.innerHTML='';
+  expressions.forEach(item=>{
+   if(item.note){const n=document.createElement('div');n.className='expr';n.innerHTML='<div class="color-dot" style="background:#64748b"></div><div class="expr-main"><div class="expr-note" style="font-size:12px;color:#d7e2f5;white-space:pre-wrap"></div></div><button class="mini danger">✕</button>';n.querySelector('.expr-note').textContent=item.value;n.querySelector('button').onclick=()=>{expressions=expressions.filter(e=>e.id!==item.id);renderExpressions();draw()};list.appendChild(n);return}
+   const row=document.createElement('div');row.className='expr';row.innerHTML=`<div class="color-dot"></div><div class="expr-main"><div class="expr-top"><input aria-label="Expression" spellcheck="false"></div><div class="expr-note"></div></div><div class="expr-actions"><button class="mini visibility" title="Show or hide">◉</button><button class="mini remove" title="Remove">×</button></div>`;
+   row.querySelector('.color-dot').style.background=item.color;const input=row.querySelector('input');input.value=item.value;input.addEventListener('input',()=>{item.value=input.value;draw()});input.addEventListener('focus',()=>{document.querySelectorAll('.expr').forEach(e=>e.classList.remove('selected'));row.classList.add('selected')});
+   row.querySelector('.visibility').textContent=item.visible?'◉':'○';row.querySelector('.visibility').onclick=()=>{item.visible=!item.visible;renderExpressions();draw()};
+   row.querySelector('.remove').onclick=()=>{expressions=expressions.filter(e=>e.id!==item.id);renderExpressions();draw()};
+   const note=row.querySelector('.expr-note');try{compileExpr(item.value);note.textContent='Ready to plot';note.style.color='#6ee7b7'}catch(e){note.textContent=item.value.trim()?'Check expression syntax':'Enter an equation';note.style.color='#fb7185'}
+   list.appendChild(row);
+  });
+  $('exprCount').textContent=expressions.filter(e=>!e.note).length+' ITEMS';
+ }
+ function getYTraces(){
+  const traces=[];
+  const active=expressions.filter(e=>!e.note&&e.visible);
+  const addLine=(item,xs,ys,name=item.value,extra={})=>traces.push({x:xs,y:ys,type:'scatter',mode:'lines',name,line:{color:item.color,width:2.6},connectgaps:false,hovertemplate:'x = %{x:.4f}<br>y = %{y:.4f}<extra>'+name.replace(/'/g,'')+'</extra>',...extra});
+  active.forEach(item=>{
+   const original=item.value.trim();if(!original)return;const raw=original.replace(/^[a-z]\s*\(\s*x\s*\)\s*=/i,'y =');
+   try{
+    // Parametric curves: parametric: x(t), y(t)
+    if(/^parametric\s*:/i.test(raw)){
+     const pair=raw.replace(/^parametric\s*:/i,'').split(',');
+     if(pair.length!==2)throw Error('Use parametric: x(t), y(t)');
+     const nx=math.compile(pair[0]),ny=math.compile(pair[1]),xs=[],ys=[];
+     for(let i=0;i<=900;i++){const t=-Math.PI*2+Math.PI*4*i/900;let x,y;try{x=nx.evaluate({t});y=ny.evaluate({t})}catch(e){x=NaN;y=NaN}xs.push(Number.isFinite(x)?x:NaN);ys.push(Number.isFinite(y)?y:NaN)}
+     addLine(item,xs,ys,'Parametric: '+pair.join(', '));return;
+    }
+    // Polar curves: r = f(theta)
+    if(/^r\s*=/i.test(raw)){
+     const node=math.compile(raw.replace(/^r\s*=\s*/i,'')),xs=[],ys=[];
+     for(let i=0;i<=900;i++){const theta=2*Math.PI*i/900;let r;try{r=node.evaluate({theta,t:theta,pi:Math.PI})}catch(e){r=NaN}xs.push(Number.isFinite(r)?r*Math.cos(theta):NaN);ys.push(Number.isFinite(r)?r*Math.sin(theta):NaN)}
+     addLine(item,xs,ys,'Polar: '+raw);return;
+    }
+    // Implicit relations: x^2 + y^2 = 25
+    if(!/^[xy]\s*=/.test(raw)&&raw.includes('=')){
+     const parts=raw.split('=');if(parts.length!==2)throw Error('Use one equals sign in an implicit relation');
+     const left=math.compile(parts[0]),right=math.compile(parts[1]),n=100,axis=[],z=[];
+     for(let i=0;i<n;i++)axis.push(-range+2*range*i/(n-1));
+     for(let j=0;j<n;j++){const row=[];for(let i=0;i<n;i++){try{const scope={x:axis[i],y:axis[j]};row.push(left.evaluate(scope)-right.evaluate(scope))}catch(e){row.push(NaN)}}z.push(row)}
+     traces.push({type:'contour',x:axis,y:axis,z,showscale:false,hoverinfo:'skip',name:raw,contours:{start:0,end:0,size:1,coloring:'lines',showlabels:false},line:{color:item.color,width:2.5},showlegend:true});return;
+    }
+    // x = f(y), graphed sideways
+    if(/^x\s*=/i.test(raw)){
+     const node=math.compile(raw.replace(/^x\s*=\s*/i,'')),xs=[],ys=[];
+     for(let i=0;i<=900;i++){const y=-range+2*range*i/900;xs.push(evaluateAt(node,y,y));ys.push(y)}
+     addLine(item,xs,ys);return;
+    }
+    // Cartesian functions and inequalities
+    let expr=raw.replace(/^y\s*=\s*/i,'');
+    const inequality=expr.match(/^(.*?)(<=|>=|<|>)(.*)$/);
+    if(inequality){
+     const lhs=inequality[1].trim(),op=inequality[2],rhs=inequality[3].trim();
+     let fn,side='upper';
+     if(lhs==='y'){fn=math.compile(rhs);side=(op==='<'||op==='<=')?'lower':'upper'}
+     else if(rhs==='y'){fn=math.compile(lhs);side=(op==='>'||op==='>=')?'lower':'upper'}
+     else throw Error('For now, write inequalities as y < f(x) or f(x) < y');
+     const xs=[],ys=[],polyX=[],polyY=[];
+     for(let i=0;i<=600;i++){const x=-range+2*range*i/600,y=evaluateAt(fn,x);xs.push(x);ys.push(y)}
+     polyX.push(...xs,...xs.slice().reverse());
+     if(side==='lower')polyY.push(...ys,...Array(xs.length).fill(-range));
+     else polyY.push(...Array(xs.length).fill(range),...ys.slice().reverse());
+     traces.push({x:polyX,y:polyY,type:'scatter',mode:'lines',fill:'toself',fillcolor:item.color+'25',line:{color:'transparent',width:0},name:raw+' region',hoverinfo:'skip',showlegend:false});
+     addLine(item,xs,ys,raw);return;
+    }
+    const node=math.compile(expr),xs=[],ys=[];
+    for(let i=0;i<=900;i++){const x=-range+2*range*i/900;xs.push(x);ys.push(evaluateAt(node,x))}
+    addLine(item,xs,ys);
+   }catch(err){/* Invalid expressions remain editable without breaking other graphs. */}
+  });
+  return traces;
+ }
+ function get3DTraces(){
+  const palettes=[[[0,'#172554'],[.25,'#2563eb'],[.55,'#06b6d4'],[.8,'#a78bfa'],[1,'#f0abfc']],[[0,'#064e3b'],[.3,'#10b981'],[.65,'#a3e635'],[1,'#facc15']],[[0,'#4c0519'],[.35,'#e11d48'],[.7,'#fb923c'],[1,'#fde68a']]];
+  const active=expressions.filter(e=>!e.note&&e.visible);const n=42,x=[],y=[];
+  for(let i=0;i<n;i++){const v=-range+2*range*i/(n-1);x.push(v);y.push(v)}
+  return active.map((item,index)=>{try{const node=compileExpr(item.value),z=[];for(let j=0;j<n;j++){const row=[];for(let i=0;i<n;i++)row.push(evaluateAt(node,x[i],y[j]));z.push(row)}return {type:'surface',x,y,z,opacity:active.length>1?.78:1,colorscale:palettes[index%palettes.length],showscale:false,connectgaps:false,name:item.value,hovertemplate:'x=%{x:.2f}<br>y=%{y:.2f}<br>z=%{z:.3f}<extra>'+item.value+'</extra>'}}catch(e){return null}}).filter(Boolean);
+ }
+ function layoutBase(is3d=false){
+  const common={paper_bgcolor:'#080e19',plot_bgcolor:'#080e19',font:{color:'#a9bad2',family:'Inter, sans-serif',size:11},margin:{l:55,r:25,t:25,b:45},showlegend:true,legend:{bgcolor:'#0b1422cc',bordercolor:'#26374f',borderwidth:1,font:{size:10}}};
+  if(is3d)return {...common,scene:{xaxis:{range:[-range,range],gridcolor:gridOn?'#26364c':'#080e19',zerolinecolor:'#52627a',backgroundcolor:'#080e19',title:'x'},yaxis:{range:[-range,range],gridcolor:gridOn?'#26364c':'#080e19',zerolinecolor:'#52627a',backgroundcolor:'#080e19',title:'y'},zaxis:{gridcolor:gridOn?'#26364c':'#080e19',backgroundcolor:'#080e19',title:'z'},bgcolor:'#080e19',camera:{eye:{x:1.55,y:1.55,z:1.15}}},showlegend:false};
+  return {...common,xaxis:{range:[-range,range],gridcolor:gridOn?'#26364c':'#080e19',zerolinecolor:'#62738e',showline:false,tickfont:{color:'#91a4c1'},dtick:range<=5?1:2},yaxis:{range:[-range,range],gridcolor:gridOn?'#26364c':'#080e19',zerolinecolor:'#62738e',scaleanchor:'x',scaleratio:1,tickfont:{color:'#91a4c1'},dtick:range<=5?1:2}};
+ }
+ function draw(){
+  if(!window.Plotly){setStatus('Graph library did not load — check your internet connection');return}
+  const mode=$('graphMode').value,is3d=mode==='3d';
+  const traces=is3d?get3DTraces():getYTraces();
+  if(!is3d && intersectionPoints.length){traces.push({x:intersectionPoints.map(p=>p.x),y:intersectionPoints.map(p=>p.y),type:'scatter',mode:'markers',name:'Intersections',marker:{size:11,color:'#fb7185',line:{width:2,color:'#ffffff'}},hovertemplate:'x=%{x:.5f}<br>y=%{y:.5f}<extra>Intersection</extra>'})}
+  if(!is3d && tangentSpec){try{const fn=math.compile(tangentSpec.fn),x0=tangentSpec.x,y0=fn.evaluate({x:x0,a:parameterA,pi:Math.PI,e:Math.E}),m=math.derivative(tangentSpec.fn,'x').evaluate({x:x0,a:parameterA,pi:Math.PI,e:Math.E});const xs=[-range,range];traces.push({x:xs,y:xs.map(x=>y0+m*(x-x0)),type:'scatter',mode:'lines',name:'Tangent line',line:{color:'#fbbf24',width:2,dash:'dash'}})}catch(e){}}
+  if(!is3d && traceX!==null){const candidates=expressions.filter(e=>!e.note&&e.visible&&!/^(r\s*=|parametric\s*:|x\s*=)/i.test(e.value.trim())&&(/^y\s*=/i.test(e.value.trim())||!e.value.includes('=')));const item=candidates[0];if(item){try{const node=math.compile(cleanExpression(item.value));const y=node.evaluate({x:traceX,a:parameterA,pi:Math.PI,e:Math.E});if(Number.isFinite(y))traces.push({x:[traceX],y:[y],type:'scatter',mode:'markers',name:'Tracer',marker:{size:12,color:'#ffffff',line:{width:2,color:'#42e8ff'}}})}catch(e){}}}
+  $('graphStatus').textContent=is3d?' • 3D SURFACES':' • 2D CARTESIAN';
+  Plotly.react('plot',traces,layoutBase(is3d),{responsive:true,displaylogo:false,scrollZoom:true,modeBarButtonsToRemove:['lasso2d','select2d','autoScale2d']});
+  setStatus(traces.length?'Graph updated':'Add a valid expression');
+ }
+ function addExpression(value='f(x) = '){expressions.push({id:nextId++,value,color:colors[(nextId-2)%colors.length],visible:true});renderExpressions();draw();const inputs=$('expressionList').querySelectorAll('input');if(inputs.length)inputs[inputs.length-1].focus()}
+ $('addExpr').onclick=()=>addExpression();
+ $('graphMode').onchange=draw;
+ $('zoomFit').onclick=()=>{range=10;$('rangeBtn').textContent='−10 to 10';draw()};
+ $('resetView').onclick=()=>{range=10;draw()};
+ $('rangeBtn').onclick=()=>{range=range===10?20:range===20?5:10;$('rangeBtn').textContent='−'+range+' to '+range;draw()};
+ $('toggleGrid').onclick=()=>{gridOn=!gridOn;$('toggleGrid').textContent='Grid: '+(gridOn?'On':'Off');draw()};
+ $('saveBtn').onclick=()=>{Plotly.downloadImage('plot',{format:'png',filename:'limitless-graph',width:1600,height:1000,scale:2})};
+ document.querySelectorAll('.tab').forEach(tab=>tab.onclick=()=>{selectedTab=tab.dataset.tab;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t===tab));$('expressionsPanel').hidden=selectedTab!=='expressions';$('analysisPanel').hidden=selectedTab!=='analysis';$('toolsPanel').hidden=selectedTab!=='tools'});
+ $('differentiateBtn').onclick=()=>{try{const fn=$('analysisFn').value,x=Number($('analysisX').value),d=math.derivative(fn,'x'),v=d.evaluate({x});$('analysisResult').innerHTML=`<small>STEP-BY-STEP DERIVATIVE</small><br><span class="big">${d.toString()}</span><ol class="steps"><li>Start with f(x) = ${fn}.</li><li>Differentiate the function to get f′(x) = ${d.toString()}.</li><li>Substitute x = ${x}: f′(${x}) = ${Number(v.toPrecision(10))}.</li></ol><span class="explain">Meaning: at x = ${x}, the graph's slope is about ${Number(v.toPrecision(6))}. A positive slope rises; a negative slope falls.</span>`}catch(e){$('analysisResult').textContent='Could not differentiate: '+e.message}};
+ $('integrateBtn').onclick=()=>{try{const fn=math.compile($('analysisFn').value),a=Number($('lowerBound').value),b=Number($('upperBound').value),n=2000,h=(b-a)/n;let sum=0;for(let i=0;i<=n;i++){const y=fn.evaluate({x:a+i*h});if(!Number.isFinite(y))throw Error('Function is not finite on this interval');sum+=(i===0||i===n?1:i%2?4:2)*y}const val=sum*h/3;$('analysisResult').innerHTML=`<small>AREA ESTIMATE · STEP BY STEP</small><br><span class="big">${Number(val.toPrecision(12))}</span><ol class="steps"><li>Function: f(x) = ${$('analysisFn').value}.</li><li>Interval: start at x = ${a} and stop at x = ${b}.</li><li>Limitless estimates the signed area across that interval using many small sections.</li><li>Estimated integral: ${Number(val.toPrecision(12))}.</li></ol><span class="explain">If the curve is below the x-axis, that part counts as negative area.</span>`}catch(e){$('analysisResult').textContent='Integration failed: '+e.message}};
+ $('solveZeros').onclick=()=>{try{const node=math.compile($('analysisFn').value),roots=[];let prevX=-range,prev=evaluateAt(node,prevX);for(let x=-range+0.05;x<=range;x+=0.05){const y=evaluateAt(node,x);if(Number.isFinite(prev)&&Number.isFinite(y)&&prev*y<0){let lo=prevX,hi=x;for(let k=0;k<45;k++){const mid=(lo+hi)/2;if(evaluateAt(node,lo)*evaluateAt(node,mid)<=0)hi=mid;else lo=mid}const root=(lo+hi)/2;if(!roots.some(r=>Math.abs(r-root)<.01))roots.push(root)}prevX=x;prev=y} $('rootResult').innerHTML=roots.length?'<small>APPROXIMATE X-INTERCEPTS</small><br><b>'+roots.map(x=>x.toFixed(6)).join(', ')+'</b><span class="explain">These are the x-values where the function is approximately zero (where the graph meets the x-axis). The search checks the current graph range.</span>':'No sign-change roots found in the current range. Try widening the graph range. A curve that only touches the axis without crossing may not be detected by this search.'}catch(e){$('rootResult').textContent='Could not find roots: '+e.message}};
+ $('calcKeys').onclick=e=>{const k=e.target.dataset.key;if(k)$('calcDisplay').value+=k};
+ $('calcClear').onclick=()=>{$('calcDisplay').value='';$('calcResult').textContent='Cleared.'};
+ $('calcEval').onclick=()=>{try{const expr=$('calcDisplay').value.trim(),v=math.evaluate(expr);$('calcResult').innerHTML='<small>YOUR ANSWER</small><br><span class="big">'+math.format(v,{precision:14})+'</span><span class="explain">You entered <b>'+expr.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</b>. Limitless followed the normal order of operations: parentheses first, then powers, then multiplication/division, then addition/subtraction.</span>'}catch(e){$('calcResult').textContent='I could not read that expression. Check that every parenthesis has a matching partner and that you used a valid operation. '+e.message}};
+ $('examplesBtn').onclick=()=>{expressions=[{id:nextId++,value:'y = sin(x)',color:colors[0],visible:true},{id:nextId++,value:'y = cos(x)',color:colors[1],visible:true},{id:nextId++,value:'y = 0.2x^2 - 2',color:colors[2],visible:true}];renderExpressions();draw()};
+ $('helpBtn').onclick=()=> $('helpDrawer').classList.add('show');$('closeHelp').onclick=()=> $('helpDrawer').classList.remove('show');
+ $('addNote').onclick=()=>{$('noteText').value='';$('noteModal').classList.add('show')};$('cancelNote').onclick=()=> $('noteModal').classList.remove('show');
+ $('saveNote').onclick=()=>{const value=$('noteText').value.trim();if(value){expressions.push({id:nextId++,value,note:true});renderExpressions()}$('noteModal').classList.remove('show')};
+ // Home screen and the workspace tabs
+ function switchView(view){
+  document.body.dataset.view=view;
+  document.querySelectorAll('.view-switch [data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
+  if(view==='calculator')setStatus('Scientific calculator view');
+  else if(view==='graphing'){setStatus('Graphing workspace');setTimeout(()=>{if(window.Plotly)Plotly.Plots.resize('plot')},80)}
+ }
+ document.querySelectorAll('.view-switch [data-view]').forEach(btn=>btn.addEventListener('click',()=>switchView(btn.dataset.view)));
+ $('enterLimitless').onclick=()=>switchView('graphing');
+ function openHomeDestination(target){
+  if(target==='calculator'){switchView('calculator');return;}
+  switchView('graphing');
+  if(target==='expressions'||target==='analysis'||target==='tools'){const tab=document.querySelector('.tab[data-tab=\"'+target+'\"]');if(tab)tab.click();}
+ }
+ document.querySelectorAll('[data-home-target]').forEach(card=>card.addEventListener('click',()=>openHomeDestination(card.dataset.homeTarget))); 
+ // The old homeBtn control was removed from the header; don't let its missing element stop the rest of the app from initializing.
+ if($('homeBtn')) $('homeBtn').onclick=()=>switchView('home');
+ // Dedicated calculator view
+ let lastAnswer='0';
+ let showCalcExplanation=true;
+ function buildCalcExplanation(expression, scope){
+  const root=math.parse(expression),steps=[];
+  const fmt=n=>{try{return math.format(n,{precision:10})}catch{return String(n)}};
+  const safe=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  const visit=node=>{
+   if(!node||!node.args)return;
+   node.args.forEach(visit);
+   if(node.isOperatorNode){
+    const left=node.args[0],right=node.args[1],leftVal=fmt(left.evaluate(scope)),rightVal=right?fmt(right.evaluate(scope)):'',result=fmt(node.evaluate(scope));
+    let line='',label='';
+    if(node.args.length===1){line=(node.op==='-'?'-':' + ')+leftVal+' = '+result;label='Apply the sign';}
+    else if(node.op==='+'){line=leftVal+' + '+rightVal+' = '+result;label='Add';}
+    else if(node.op==='-'){line=leftVal+' − '+rightVal+' = '+result;label='Subtract';}
+    else if(node.op==='*'){line=leftVal+' × '+rightVal+' = '+result;label='Multiply';}
+    else if(node.op==='/'){line=leftVal+' ÷ '+rightVal+' = '+result;label='Divide';}
+    else if(node.op==='^'){line=leftVal+'^'+rightVal+' = '+result;label='Evaluate the exponent';}
+    else if(node.op==='%'){line=leftVal+' mod '+rightVal+' = '+result;label='Find the remainder';}
+    else {line=node.toString()+' = '+result;label='Evaluate this part';}
+    steps.push({label,line,detail:node.op==='^'?'An exponent tells us how many times to use the base as a factor.':node.op==='/'?'Division asks how many groups of the divisor fit into the number.':node.op==='*'?'Multiplication is repeated addition.':node.op==='+'?'Combine the two amounts.':node.op==='-'?'Find the difference between the two amounts.':''});
+   } else if(node.isFunctionNode){
+    const args=node.args.map(a=>fmt(a.evaluate(scope))).join(', '),result=fmt(node.evaluate(scope));
+    steps.push({label:'Use the '+node.name+' function',line:node.name+'('+args+') = '+result,detail:'Substitute the value(s) into the function and evaluate.'});
+   }
+  };
+  visit(root);
+  const result=fmt(root.evaluate(scope));
+  let html='<div class="paper-work"><div class="paper-caption">WORK IT OUT ON PAPER</div><div class="paper-line"><span class="paper-number">Start</span><code>'+safe(expression)+'</code></div>';
+  if(!steps.length){html+='<div class="paper-note">This expression evaluates directly without a separate arithmetic operation.</div>';}
+  steps.forEach((step,i)=>{html+='<div class="paper-step"><div class="paper-step-label"><span class="paper-number">'+(i+1)+'</span>'+safe(step.label)+'</div><div class="paper-equation">'+safe(step.line)+'</div>'+(step.detail?'<div class="paper-note">'+safe(step.detail)+'</div>':'')+'</div>';});
+  html+='<div class="paper-final"><span>FINAL ANSWER</span><strong>'+safe(result)+'</strong></div></div>';
+  return html;
+ }
+ function calculateView(){try{const expr=$('calcDisplayView').value.trim(),scope={ans:Number(lastAnswer)},value=math.evaluate(expr,scope);lastAnswer=typeof value==='number'?String(value):math.format(value);$('calcResultView').innerHTML='<span class="big">'+math.format(value,{precision:14})+'</span>';$('calcExplanationView').innerHTML=buildCalcExplanation(expr,scope)}catch(e){$('calcResultView').textContent='I could not read that expression. Check parentheses and operation symbols. '+e.message;$('calcExplanationView').textContent='I could not create the written work because the expression could not be evaluated. Check the symbols, parentheses, and function names, then try again.'}}
+ $('toggleCalcExplanation').onclick=()=>{showCalcExplanation=!showCalcExplanation;$('calcExplanationBox').hidden=!showCalcExplanation;$('toggleCalcExplanation').textContent='Explanation: '+(showCalcExplanation?'Explanation: On':'Explanation: Off');$('toggleCalcExplanation').setAttribute('aria-pressed',String(showCalcExplanation))};
+ let calcAngleMode='DEG',calcHistory=[]; $('angleModeBtn').onclick=()=>{calcAngleMode=calcAngleMode==='DEG'?'RAD':'DEG';$('angleModeBtn').textContent=calcAngleMode};
+ $('undoCalcBtn').onclick=()=>{$('calcDisplayView').value=calcHistory.pop()??$('calcDisplayView').value.slice(0,-1)}; $('redoCalcBtn').onclick=()=>{};
+ document.querySelectorAll('[data-keytab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-keytab]').forEach(x=>x.classList.remove('active'));b.classList.add('active')});
+ $('exitDesmosMode').onclick=()=>{if(document.body.classList.contains('vertical-calc-mode'))$('toggleVerticalCalc').click()};
+ $('calcKeysView').addEventListener('click',e=>{const key=e.target.dataset.key;if(key){calcHistory.push($('calcDisplayView').value);$('calcDisplayView').value+=key;$('calcDisplayView').focus()} });
+ $('calcEqualsView').onclick=calculateView;$('calcEqualsBottomView').onclick=calculateView;
+ $('calcClearView').onclick=()=>{$('calcDisplayView').value='';$('calcResultView').textContent='Your answer will appear here.';$('calcExplanationView').textContent='Enter a calculation and press Calculate to see the work written out step by step.'}; $('clearDesmosCalc').onclick=()=>$('calcClearView').click();
+ $('calcBackView').onclick=()=>{calcHistory.push($('calcDisplayView').value);$('calcDisplayView').value=$('calcDisplayView').value.slice(0,-1)};
+ $('calcDisplayView').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();calculateView()}});
+ $('toggleVerticalCalc').onclick=async()=>{const enabled=!document.body.classList.contains('vertical-calc-mode');document.body.classList.toggle('vertical-calc-mode',enabled);$('toggleVerticalCalc').textContent=enabled?'↔ Exit fullscreen':'↕ Vertical fullscreen';$('profileCalcNote').textContent=enabled?'Limitless fullscreen calculator':'Choose vertical fullscreen for a Limitless fullscreen layout.';if(enabled){$('calcDisplayView').blur();try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen()}catch(err){/* CSS fullscreen remains available if browser fullscreen is blocked */}}else{try{if(document.fullscreenElement&&document.exitFullscreen)await document.exitFullscreen()}catch(err){}}};
+ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('vertical-calc-mode')){document.body.classList.remove('vertical-calc-mode');$('toggleVerticalCalc').textContent='↕ Vertical fullscreen'}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('vertical-calc-mode')){$('toggleVerticalCalc').click()}});
+ // v0.3 parameter slider and animation
+ $('parameterA').oninput=()=>{parameterA=Number($('parameterA').value);$('parameterAValue').textContent=parameterA.toFixed(1);draw()};
+ $('resetA').onclick=()=>{if(animationTimer){clearInterval(animationTimer);animationTimer=null;$('animateA').textContent='▶ Animate a'}parameterA=1;$('parameterA').value=1;$('parameterAValue').textContent='1.0';draw()};
+ $('animateA').onclick=()=>{if(animationTimer){clearInterval(animationTimer);animationTimer=null;$('animateA').textContent='▶ Animate a';return}$('animateA').textContent='Ⅱ Pause';animationTimer=setInterval(()=>{parameterA+=0.08;if(parameterA>5)parameterA=-5;$('parameterA').value=parameterA;$('parameterAValue').textContent=parameterA.toFixed(1);draw()},55)};
+ $('findIntersections').onclick=()=>{try{const items=expressions.filter(e=>!e.note&&e.visible&&!/^(r\s*=|parametric\s*:|x\s*=)/i.test(e.value.trim())&&(/^y\s*=/i.test(e.value.trim())||!e.value.includes('='))).slice(0,2);if(items.length<2)throw Error('Please add at least two visible y=f(x) graphs.');const f=math.compile(cleanExpression(items[0].value)),g=math.compile(cleanExpression(items[1].value)),roots=[];let px=-range,py=f.evaluate({x:px,a:parameterA})-g.evaluate({x:px,a:parameterA});for(let x=-range+0.025;x<=range;x+=0.025){const d=f.evaluate({x,a:parameterA})-g.evaluate({x,a:parameterA});if(Number.isFinite(py)&&Number.isFinite(d)&&py*d<=0){let lo=px,hi=x;for(let k=0;k<35;k++){const mid=(lo+hi)/2,dm=f.evaluate({x:mid,a:parameterA})-g.evaluate({x:mid,a:parameterA});if((f.evaluate({x:lo,a:parameterA})-g.evaluate({x:lo,a:parameterA}))*dm<=0)hi=mid;else lo=mid}const xr=(lo+hi)/2,yr=f.evaluate({x:xr,a:parameterA});if(!roots.some(r=>Math.abs(r.x-xr)<.02))roots.push({x:xr,y:yr})}px=x;py=d}if(!roots.length){intersectionPoints=[];$('intersectionResult').textContent='No intersections found in the current graph range.';draw();return} intersectionPoints=roots;$('intersectionResult').innerHTML=roots.map(r=>`( ${r.x.toFixed(5)} , ${r.y.toFixed(5)} )`).join('<br>');draw()}catch(e){$('intersectionResult').textContent=e.message}};
+ $('showTangent').onclick=()=>{try{const fn=$('tangentFn').value.trim(),x=Number($('tangentX').value),node=math.compile(fn),y=node.evaluate({x,a:parameterA}),m=math.derivative(fn,'x').evaluate({x,a:parameterA});if(!Number.isFinite(y)||!Number.isFinite(m))throw Error('Function is not defined at that x value.');tangentSpec={fn,x};$('tangentResult').textContent=`Slope: ${m.toFixed(6)} · Point: (${x}, ${y.toFixed(6)}) · y − ${y.toFixed(4)} = ${m.toFixed(4)}(x − ${x})`;draw()}catch(e){$('tangentResult').textContent='Could not create tangent: '+e.message}};
+ $('traceX').oninput=()=>{traceX=Number($('traceX').value);$('traceXValue').textContent=traceX.toFixed(2);draw()};
+ $('clearTrace').onclick=()=>{traceX=null;draw()};
+
+ // v1.4: 16 learning profiles, from Kindergarten through advanced study and casual use.
+ const learningProfiles = [
+  {id:'k',name:'Kindergarten',band:'Early foundations',summary:'Explore counting, comparing, shapes, and simple patterns. Explanations use small steps and familiar objects.',intro:'Start with things you can count. Each example connects a number sentence to a simple real-world idea.',examples:[['Count and add','3 + 2','1. Start with 3 objects.\n2. Count 2 more: 4, then 5.\n3. There are 5 objects altogether.','Adding means putting groups together.'],['Make a pattern','2, 4, 6, 8, __','1. Look at the numbers: 2, 4, 6, 8.\n2. Each number is 2 more than the one before.\n3. Add 2 to 8. The missing number is 10.','A pattern follows a rule. Here, the rule is “add 2.”']]},
+  {id:'g1',name:'Grade 1',band:'Early foundations',summary:'Practice addition, subtraction, number lines, and explaining how you know an answer.',intro:'Use number lines and small groups. Read each step, then try a similar problem yourself.',examples:[['Add within 20','8 + 5','1. Start at 8.\n2. Add 2 to reach 10.\n3. You still have 3 to add: 10 + 3 = 13.','Making a group of 10 can make addition easier.'],['Subtract','14 − 6','1. Start at 14.\n2. Count backward 6 steps: 13, 12, 11, 10, 9, 8.\n3. The answer is 8.','Subtraction tells how many are left or how far apart numbers are.']]},
+  {id:'g2',name:'Grade 2',band:'Building number sense',summary:'Work with place value, skip-counting, addition, subtraction, and equal groups.',intro:'These examples build confidence with place value and equal groups. Try to explain the rule in your own words.',examples:[['Tens and ones','36 + 20','1. Break 36 into 3 tens and 6 ones.\n2. Add 2 tens: 3 tens + 2 tens = 5 tens.\n3. Keep the 6 ones. The total is 56.','Adding 20 changes the tens digit by 2, while the ones stay the same.'],['Skip-counting','5, 10, 15, 20, __','1. Compare each pair: 10 − 5 = 5.\n2. The pattern adds 5 each time.\n3. 20 + 5 = 25.','Skip-counting by 5 is a foundation for multiplication.']]},
+  {id:'g3',name:'Grade 3',band:'Multiplication & fractions',summary:'Explore multiplication, division, fractions, and area with clear visual-style steps.',intro:'Think of multiplication as equal groups and division as sharing equally.',examples:[['Multiply equal groups','4 × 3','1. The 4 means there are 4 equal groups.\n2. The 3 means each group has 3 items.\n3. Add the groups: 3 + 3 + 3 + 3 = 12.','Multiplication is a faster way to add equal groups.'],['Share equally','20 ÷ 5','1. Share 20 items into 5 equal groups.\n2. Give each group 1 item until all 20 are shared.\n3. Each group gets 4.','Division asks how many are in each equal group.']]},
+  {id:'g4',name:'Grade 4',band:'Fractions & multi-digit math',summary:'Practice multi-digit operations, equivalent fractions, factors, and measurement.',intro:'Break harder calculations into smaller parts. Look for a pattern or a common unit.',examples:[['Equivalent fractions','1/2 = ?/8','1. The denominator changes from 2 to 8.\n2. Multiply 2 by 4 to get 8.\n3. Multiply the numerator by 4 too: 1 × 4 = 4.\n4. So 1/2 = 4/8.','Multiply the top and bottom by the same number to keep the fraction’s value.'],['Area of a rectangle','7 × 4','1. Area counts the square units covering a rectangle.\n2. Multiply length by width: 7 × 4.\n3. The area is 28 square units.','Area measures the inside of a flat shape, not the distance around it.']]},
+  {id:'g5',name:'Grade 5',band:'Decimals & fraction operations',summary:'Work with decimals, fraction operations, volume, and numerical patterns.',intro:'Pay attention to place value and to what a fraction or decimal represents.',examples:[['Add decimals','3.45 + 1.20','1. Line up the decimal points.\n2. Add hundredths: 5 + 0 = 5.\n3. Add tenths: 4 + 2 = 6.\n4. Add ones: 3 + 1 = 4. The sum is 4.65.','Aligned decimal points keep tenths under tenths and hundredths under hundredths.'],['Multiply a fraction','2 × 3/4','1. Think of 3/4 as three pieces, each one-fourth.\n2. Two groups give 3/4 + 3/4.\n3. That is 6/4, or 1 1/2.','A fraction can be greater than 1 when the numerator is larger than the denominator.']]},
+  {id:'g6',name:'Grade 6',band:'Ratios & rational numbers',summary:'Explore ratios, rates, negative numbers, expressions, and basic equations.',intro:'Connect arithmetic to variables. A variable is a symbol that stands for a number.',examples:[['Find a unit rate','180 miles in 3 hours','1. A unit rate means “for 1.”\n2. Divide both values by 3 hours: 180 ÷ 3 = 60.\n3. The rate is 60 miles per hour.','Unit rates make different-sized situations easier to compare.'],['Evaluate an expression','3x + 2 when x = 4','1. Replace x with 4: 3(4) + 2.\n2. Multiply first: 12 + 2.\n3. Add: 14.','Substitution means replacing a variable with its given value.']]},
+  {id:'g7',name:'Grade 7',band:'Proportions & percent',summary:'Practice proportional relationships, percent change, scale, and rational-number operations.',intro:'Look for multiplicative relationships: what factor connects one quantity to another?',examples:[['Solve a proportion','3/5 = x/20','1. Ask what changes 5 into 20: multiply by 4.\n2. Multiply the numerator by the same factor: 3 × 4 = 12.\n3. Therefore x = 12.','Equivalent ratios are made by multiplying or dividing both parts by the same nonzero number.'],['Find a discount','$80 with 25% off','1. Convert 25% to 0.25.\n2. Find the discount: 80 × 0.25 = $20.\n3. Subtract the discount: 80 − 20 = $60.','A percent is a rate out of 100.']]},
+  {id:'g8',name:'Grade 8',band:'Linear relationships',summary:'Explore slope, linear equations, functions, exponents, and the Pythagorean theorem.',intro:'Start connecting equations to graphs. Slope describes how much y changes when x changes by 1.',examples:[['Find slope','(1, 3) and (4, 9)','1. Use slope = (change in y)/(change in x).\n2. Change in y: 9 − 3 = 6.\n3. Change in x: 4 − 1 = 3.\n4. Slope = 6/3 = 2.','A slope of 2 means y rises 2 units for every 1-unit move right.'],['Pythagorean theorem','a = 3, b = 4','1. Use a² + b² = c² for a right triangle.\n2. Substitute: 3² + 4² = c².\n3. 9 + 16 = 25, so c² = 25.\n4. Take the square root: c = 5.','The theorem relates the two shorter sides to the hypotenuse.']]},
+  {id:'g9',name:'Grade 9',band:'Algebra foundations',summary:'Build skills with equations, inequalities, functions, systems, and polynomial expressions.',intro:'Keep equations balanced: whatever operation you apply to one side, apply to the other.',examples:[['Solve a linear equation','3x + 7 = 22','1. Subtract 7 from both sides: 3x = 15.\n2. Divide both sides by 3: x = 5.\n3. Check: 3(5) + 7 = 22.','The solution is the value that makes the original equation true.'],['Graph a line','y = 2x − 3','1. The slope is 2 and the y-intercept is −3.\n2. Plot (0, −3).\n3. Use the slope: move right 1 and up 2 to reach (1, −1).\n4. Draw a straight line through the points.','Slope-intercept form is y = mx + b.']]},
+  {id:'g10',name:'Grade 10',band:'Geometry & quadratic algebra',summary:'Explore quadratics, factoring, geometry, coordinate proofs, and function transformations.',intro:'Look for structure: factoring, symmetry, and geometric relationships often simplify a problem.',examples:[['Factor a quadratic','x² + 5x + 6','1. Find two numbers that multiply to 6.\n2. Those numbers must also add to 5.\n3. The numbers are 2 and 3.\n4. Factor: (x + 2)(x + 3).','Expanding the factors returns x² + 5x + 6.'],['Quadratic vertex','y = (x − 2)² + 1','1. This is vertex form: y = (x − h)² + k.\n2. Here h = 2 and k = 1.\n3. The vertex is (2, 1).\n4. The parabola opens upward because the squared term has a positive coefficient.','Vertex form makes the turning point easy to identify.']]},
+  {id:'g11',name:'Grade 11',band:'Advanced algebra & trigonometry',summary:'Work with polynomial and rational functions, logarithms, sequences, and trigonometry.',intro:'Focus on how functions behave: intercepts, transformations, periodicity, and domain.',examples:[['Use the unit circle','sin(30°)','1. A 30° angle is π/6 radians.\n2. On the unit circle, sine is the y-coordinate.\n3. The y-coordinate is 1/2.\n4. Therefore sin(30°) = 1/2.','The unit circle connects angles to coordinates and trig values.'],['Geometric sequence','3, 6, 12, 24, ...','1. Divide a term by the one before it: 6 ÷ 3 = 2.\n2. The common ratio is 2.\n3. Multiply 24 by 2 to get the next term: 48.','A geometric sequence multiplies by the same ratio each time.']]},
+  {id:'g12',name:'Grade 12',band:'Precalculus & introductory calculus',summary:'Explore limits, derivatives, integrals, advanced functions, vectors, and probability.',intro:'These examples prepare you for college-level mathematics by connecting algebraic steps to function behavior.',examples:[['Differentiate a power','f(x) = x³','1. Apply the power rule: d/dx(xⁿ) = nxⁿ⁻¹.\n2. Bring the exponent 3 to the front.\n3. Reduce the exponent by 1.\n4. f′(x) = 3x².','The derivative gives the instantaneous rate of change, or tangent slope.'],['Evaluate a limit','lim x→2 (x² + 1)','1. The expression is a polynomial, which is continuous.\n2. Substitute x = 2 directly.\n3. 2² + 1 = 4 + 1 = 5.\n4. The limit is 5.','A limit describes the value a function approaches near an input.']]},
+  {id:'college',name:'College',band:'University mathematics',summary:'Use formal notation and rigorous methods across calculus, linear algebra, probability, and differential equations.',intro:'College-level examples emphasize method selection, notation, assumptions, and interpretation—not just the final number.',examples:[['Chain rule','f(x) = (3x² + 1)⁵','1. Identify the outer function u⁵ and inner function u = 3x² + 1.\n2. Differentiate the outer function: 5u⁴.\n3. Differentiate the inner function: du/dx = 6x.\n4. Multiply: f′(x) = 30x(3x² + 1)⁴.','The chain rule differentiates a composition by multiplying the outer derivative by the inner derivative.'],['Eigenvalue setup','A = [[2, 0], [0, 3]]','1. Eigenvalues satisfy det(A − λI) = 0.\n2. A − λI = [[2 − λ, 0], [0, 3 − λ]].\n3. Its determinant is (2 − λ)(3 − λ).\n4. Set it to zero: λ = 2 or λ = 3.','Eigenvalues describe directions that a linear transformation scales without rotating.']]},
+  {id:'beyond',name:'Beyond College',band:'Advanced & research mathematics',summary:'Explore proof-oriented, graduate-level, and research-adjacent mathematics with precise assumptions and abstraction.',intro:'Expect definitions, conditions, and proof structure. These are compact demonstrations; advanced topics require careful study of their hypotheses.',examples:[['Prove a sequence converges','aₙ = 1/n','1. Claim: aₙ → 0 as n → ∞.\n2. Let ε > 0 be arbitrary.\n3. Choose N > 1/ε.\n4. For n ≥ N, 0 < 1/n ≤ 1/N < ε.\n5. This satisfies the ε–N definition, so the sequence converges to 0.','The proof works because for every positive tolerance ε, all sufficiently late terms lie within ε of zero.'],['A linear algebra identity','rank(A) + nullity(A) = n','1. Let A represent a linear map T: V → W, where dim(V) = n.\n2. Choose a basis for ker(T), then extend it to a basis of V.\n3. The images of the added basis vectors form a basis for im(T).\n4. Counting basis vectors gives dim ker(T) + dim im(T) = n.','This is the rank–nullity theorem; the finite-dimensional hypothesis matters.']]},
+  {id:'casual',name:'Casual',band:'Everyday math & curiosity',summary:'Use math for everyday decisions, quick calculations, puzzles, and curiosity—without a school-grade structure.',intro:'No classroom level required. These examples connect math to useful everyday questions and interesting patterns.',examples:[['Split a bill','4 people share $68','1. Divide the total by the number of people: 68 ÷ 4.\n2. 4 goes into 68 seventeen times.\n3. Each person pays $17 before any tip.','Division is useful whenever a total is shared equally.'],['Compare prices','12 items for $9 or 8 items for $7','1. First deal: $9 ÷ 12 = $0.75 per item.\n2. Second deal: $7 ÷ 8 = $0.875 per item.\n3. The 12-for-$9 deal costs less per item.','Unit price helps compare packages of different sizes.']]}
+ ];
+ const profileSelect=$('learningProfile');
+ if(!profileSelect.options.length){learningProfiles.forEach(p=>{const opt=document.createElement('option');opt.value=p.id;opt.textContent=p.name;profileSelect.appendChild(opt)})}
+ const welcomeProfile=$('welcomeLearningProfile');
+ if(!welcomeProfile.options.length){learningProfiles.forEach(p=>{const opt=document.createElement('option');opt.value=p.id;opt.textContent=p.name+(p.band?' — '+p.band:'');welcomeProfile.appendChild(opt)})}
+ let savedProfile=null;try{savedProfile=localStorage.getItem('limitlessLearningProfile')}catch(e){}
+ let activeProfile=learningProfiles.find(p=>p.id===savedProfile)||learningProfiles.find(p=>p.id==='casual');
+ function renderLearningProfile(){
+  profileSelect.value=activeProfile.id;
+  $('homeProfileNote').textContent='YOUR LEARNING LEVEL · '+activeProfile.name.toUpperCase()+' · '+activeProfile.band.toUpperCase();
+  $('profileExamplesTitle').textContent=activeProfile.name+' · Worked examples';
+  $('profileIntro').textContent=activeProfile.intro+' '+activeProfile.summary;
+  $('profileExamples').innerHTML=activeProfile.examples.map((ex,i)=>`<article class="example-card"><h5>${i+1} · ${ex[0]}</h5><div class="problem">${ex[1]}</div><ol>${ex[2].split('\n').map(step=>`<li>${step}</li>`).join('')}</ol><div class="why"><b>Why this works:</b> ${ex[3]}</div></article>`).join('');
+  // Adjust the default analysis prompt to fit the selected learning profile.
+  const defaults={k:'3 + 2',g1:'8 + 5',g2:'36 + 20',g3:'4 * 3',g4:'1/2 + 1/4',g5:'3.45 + 1.20',g6:'3*x + 2',g7:'0.25 * 80',g8:'(9-3)/(4-1)',g9:'3*x + 7',g10:'x^2 + 5*x + 6',g11:'sin(pi/6)',g12:'x^3',college:'(3*x^2+1)^5',beyond:'1/n',casual:'68/4'};
+  $('analysisFn').value=defaults[activeProfile.id]||'x^2';
+  $('bottomState').textContent='Level: '+activeProfile.name;
+  $('profileCalcNote').textContent=activeProfile.name+' mode · '+activeProfile.band+'. Examples and explanations are tailored to this level.';
+  document.body.dataset.learningLevel=activeProfile.id;
+ }
+ profileSelect.addEventListener('change',()=>{activeProfile=learningProfiles.find(p=>p.id===profileSelect.value)||learningProfiles[15];try{localStorage.setItem('limitlessLearningProfile',activeProfile.id)}catch(e){}renderLearningProfile()});
+ renderLearningProfile();
+ // Ask for a level before showing the regular Limitless home screen on each fresh page load.
+ welcomeProfile.value=activeProfile.id;
+ $('confirmLearningLevel').addEventListener('click',()=>{
+  activeProfile=learningProfiles.find(p=>p.id===welcomeProfile.value)||learningProfiles[15];
+  try{localStorage.setItem('limitlessLearningProfile',activeProfile.id)}catch(e){}
+  renderLearningProfile();
+  $('levelWelcome').hidden=true;
+ });
+ renderExpressions();draw();
+})();
+</script>
+</body>
+</html>
