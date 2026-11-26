@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Limitless v1.4.8 — Mathematics Without Limits</title>
+<title>Limitless v1.6.0 — Mathematics Without Limits</title>
 <script src="https://cdn.jsdelivr.net/npm/mathjs@13.2.0/lib/browser/math.js"></script>
 <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
 <style>
@@ -234,6 +234,10 @@ body[data-view="calculator"] main{height:calc(100vh - 108px)}
 .level-welcome label{display:block;text-align:center;max-width:420px;margin:0 auto 8px;color:#dce8f8;font-size:12px;font-weight:800;letter-spacing:.5px}
 .level-welcome select{display:block;position:relative;z-index:10001;width:min(420px,100%);height:52px;padding:0 14px;border-radius:10px;border:1px solid #587493;background:#091522;color:#f2f7ff;font:600 15px system-ui,sans-serif;color-scheme:dark;cursor:pointer;pointer-events:auto;appearance:auto;-webkit-appearance:menulist}.level-welcome select option{background:#091522;color:#f2f7ff}.level-welcome .level-continue{position:relative;z-index:10001;cursor:pointer;pointer-events:auto}
 .level-welcome .level-continue{display:block;width:min(420px,100%);margin:16px auto 0;min-height:48px;font-size:14px;font-weight:850}
+/* v1.5.3: align the level selector and Continue button on the same center line */
+.level-welcome-card #welcomeLearningProfile{display:block!important;width:min(420px,100%)!important;max-width:100%!important;box-sizing:border-box!important;margin:0 auto!important;left:auto!important;right:auto!important;text-align:left!important}
+.level-welcome-card label[for="welcomeLearningProfile"]{display:block!important;width:min(420px,100%)!important;max-width:100%!important;box-sizing:border-box!important;margin:0 auto 8px!important;text-align:center!important}
+.level-welcome-card #confirmLearningLevel{display:block!important;width:min(420px,100%)!important;max-width:100%!important;box-sizing:border-box!important;margin:16px auto 0!important;left:auto!important;right:auto!important}
 .level-welcome .level-footnote{margin:16px 0 0;font-size:11px;color:#7186a3}
 
 
@@ -257,7 +261,6 @@ body.vertical-calc-mode .calc-output-grid{order:2;display:grid;grid-template-col
 body.vertical-calc-mode .calc-output-box{min-height:44px;padding:7px 12px;background:#fff;border:0;border-right:1px solid #e1e1e1;border-radius:0;color:#333;font-size:12px}
 body.vertical-calc-mode .calc-output-box h3{font-size:9px;letter-spacing:.8px;color:#888;margin:0 0 3px}
 body.vertical-calc-mode .calc-output-box .big{font-size:19px;color:#222}
-.paper-work{display:flex;flex-direction:column;gap:9px;color:var(--text);font-size:13px}.paper-caption{font-size:10px;letter-spacing:1.4px;font-weight:800;color:var(--cyan);margin-bottom:2px}.paper-line{display:flex;align-items:center;gap:10px;padding:8px 10px;background:#101d31;border:1px solid #263a55;border-radius:8px}.paper-number{display:inline-flex;align-items:center;justify-content:center;min-width:25px;height:23px;padding:0 5px;border-radius:6px;background:#203653;color:var(--cyan);font-size:10px;font-weight:800}.paper-line code,.paper-equation{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;font-weight:700;color:#f4f8ff;overflow-wrap:anywhere}.paper-step{padding:9px 10px;border-left:2px solid var(--cyan);background:#0e192a;border-radius:0 8px 8px 0}.paper-step-label{display:flex;align-items:center;gap:8px;color:#b8c8dc;font-size:11px;font-weight:700;margin-bottom:6px}.paper-equation{padding-left:33px;color:var(--cyan)}.paper-note{padding-left:33px;margin-top:5px;color:var(--muted);font-size:11px;line-height:1.45}.paper-final{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 12px;background:linear-gradient(110deg,#102b3b,#171f3b);border:1px solid #287f91;border-radius:9px}.paper-final span{font-size:10px;letter-spacing:1px;font-weight:800;color:#9eb8cb}.paper-final strong{font-size:20px;color:var(--cyan)}
 body.vertical-calc-mode .calc-explanation{font-size:10px;line-height:1.35;max-height:64px;overflow:auto}
 body.vertical-calc-mode .desmos-toolbar{order:3;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px;padding:4px 8px;background:#f0f0f0;border-bottom:1px solid #ccc;color:#555}
 body.vertical-calc-mode .desmos-tabs,.desmos-tools{display:flex;align-items:center;gap:4px}
@@ -301,22 +304,258 @@ body.vertical-calc-mode .desmos-toolbar button{border:1px solid transparent!impo
 body.vertical-calc-mode .desmos-tabs button.active{border-color:#2d526b!important;background:#142b3c!important;color:var(--cyan)!important;font-weight:800!important}
 body.vertical-calc-mode .desmos-tools button#angleModeBtn{border:1px solid var(--line)!important;background:#111f32!important;color:var(--cyan)!important;font-weight:700!important}
 body.vertical-calc-mode .desmos-tools button#toggleCalcExplanation{font-size:11px!important;padding:6px 9px!important}
-body.vertical-calc-mode .desmos-tools button#clearDesmosCalc{background:#17243a!important;border:1px solid #2b3d59!important;color:var(--cyan)!important;font-weight:750!important;padding:6px 12px!important}
-body.vertical-calc-mode .desmos-tools button#clearDesmosCalc:hover{background:#203650!important;border-color:var(--cyan)!important}
 body.vertical-calc-mode .desmos-tools button#exitDesmosMode{font-size:11px!important;color:var(--muted)!important}
 body.vertical-calc-mode .calculator-left>.add-row{display:none!important}
-body.vertical-calc-mode .calculator-right{order:4!important;display:grid!important;flex:0 0 clamp(270px,42vh,420px)!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:repeat(6,minmax(0,1fr))!important;grid-auto-flow:row!important;gap:clamp(5px,1vw,10px)!important;padding:10px!important;min-height:0!important;background:#0d1626!important;border:1px solid var(--line)!important;border-top:0!important;border-radius:0 0 12px 12px!important}
+body.vertical-calc-mode .calculator-right{order:4!important;display:grid!important;flex:0 0 clamp(230px,34vh,350px)!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;grid-template-rows:repeat(5,minmax(0,1fr))!important;gap:clamp(5px,1vw,10px)!important;padding:10px!important;min-height:0!important;background:#0d1626!important;border:1px solid var(--line)!important;border-top:0!important;border-radius:0 0 12px 12px!important}
 body.vertical-calc-mode .calculator-right button{font-family:inherit!important;font-size:clamp(15px,2.1vw,22px)!important;font-weight:650!important;border-radius:10px!important;background:#17243a!important;border:1px solid #2b3d59!important;color:var(--text)!important;min-height:0!important;padding:4px!important;box-shadow:inset 0 1px #ffffff08!important}
 body.vertical-calc-mode .calculator-right button:hover{background:#203650!important;border-color:var(--cyan)!important}
 body.vertical-calc-mode .calculator-right button.operator{background:#1b2940!important;color:var(--cyan)!important}
 body.vertical-calc-mode .calculator-right button.equals{background:linear-gradient(110deg,#087f9b,#5541a7)!important;color:white!important;border:0!important;font-size:25px!important}
-body.vertical-calc-mode .calculator-right button[data-key]{background:#17243a!important}
-body.vertical-calc-mode .calculator-right button[data-key="7"],body.vertical-calc-mode .calculator-right button[data-key="8"],body.vertical-calc-mode .calculator-right button[data-key="9"],body.vertical-calc-mode .calculator-right button[data-key="4"],body.vertical-calc-mode .calculator-right button[data-key="5"],body.vertical-calc-mode .calculator-right button[data-key="6"],body.vertical-calc-mode .calculator-right button[data-key="1"],body.vertical-calc-mode .calculator-right button[data-key="2"],body.vertical-calc-mode .calculator-right button[data-key="3"],body.vertical-calc-mode .calculator-right button[data-key="0"]{background:#111e31!important}
-@media(max-width:650px){body.vertical-calc-mode .calculator-view{padding:8px!important}body.vertical-calc-mode .calculator-view:before{min-height:30px}body.vertical-calc-mode .calc-output-grid{grid-template-columns:1fr!important;gap:6px!important;margin:7px 0!important}body.vertical-calc-mode .calc-explanation{max-height:75px!important}body.vertical-calc-mode .calculator-right{flex-basis:clamp(250px,40vh,340px)!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:repeat(6,minmax(0,1fr))!important;gap:4px!important;padding:6px!important}body.vertical-calc-mode .desmos-toolbar{gap:3px!important;padding:4px 6px!important}body.vertical-calc-mode .desmos-toolbar button{padding:5px 7px!important;font-size:10px!important}body.vertical-calc-mode .calc-layout-button{top:7px!important;right:7px!important}}
+body.vertical-calc-mode .calculator-right button:nth-child(6),body.vertical-calc-mode .calculator-right button:nth-child(7),body.vertical-calc-mode .calculator-right button:nth-child(8),body.vertical-calc-mode .calculator-right button:nth-child(11),body.vertical-calc-mode .calculator-right button:nth-child(12),body.vertical-calc-mode .calculator-right button:nth-child(13),body.vertical-calc-mode .calculator-right button:nth-child(16),body.vertical-calc-mode .calculator-right button:nth-child(17),body.vertical-calc-mode .calculator-right button:nth-child(18),body.vertical-calc-mode .calculator-right button:nth-child(21),body.vertical-calc-mode .calculator-right button:nth-child(22),body.vertical-calc-mode .calculator-right button:nth-child(23){background:#111e31!important}
+@media(max-width:650px){body.vertical-calc-mode .calculator-view{padding:8px!important}body.vertical-calc-mode .calculator-view:before{min-height:30px}body.vertical-calc-mode .calc-output-grid{grid-template-columns:1fr!important;gap:6px!important;margin:7px 0!important}body.vertical-calc-mode .calc-explanation{max-height:75px!important}body.vertical-calc-mode .calculator-right{flex-basis:clamp(215px,36vh,300px)!important;gap:4px!important;padding:6px!important}body.vertical-calc-mode .desmos-toolbar{gap:3px!important;padding:4px 6px!important}body.vertical-calc-mode .desmos-toolbar button{padding:5px 7px!important;font-size:10px!important}body.vertical-calc-mode .calc-layout-button{top:7px!important;right:7px!important}}
 
-/* v1.4.9 keypad alignment fix: 30 keys arranged as six consistent rows of five */
-body.vertical-calc-mode #calcKeysView{grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:repeat(6,minmax(0,1fr))!important;grid-auto-flow:row!important}
-body.vertical-calc-mode #calcKeysView>button{position:relative!important;inset:auto!important;grid-column:auto!important;grid-row:auto!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;margin:0!important;transform:none!important;justify-self:stretch!important;align-self:stretch!important}
+
+/* v1.4.9: persistent light/dark theme */
+.theme-toggle{white-space:nowrap;font-size:12px;padding:8px 11px;background:#172238;border-color:var(--line)}
+body[data-theme="light"]{--bg:#f2f5fa;--panel:#ffffff;--panel2:#eaf0f8;--line:#d4deeb;--text:#172337;--muted:#62728a;--cyan:#087f9b;--purple:#7053c8;--green:#16865f;--shadow:0 10px 32px #29415a18;background:radial-gradient(ellipse at 72% -24%,#dceafa 0%,transparent 48%),var(--bg);color:var(--text)}
+body[data-theme="light"] header{background:#ffffffed;border-bottom-color:var(--line)}
+body[data-theme="light"] .sidebar,body[data-theme="light"] .workspace{background:#fff;border-color:var(--line);box-shadow:var(--shadow)}
+body[data-theme="light"] button{background:#edf2f8;color:#203047;border-color:#d4deeb}
+body[data-theme="light"] button:hover{background:#e2ebf5;border-color:var(--cyan)}
+body[data-theme="light"] button.primary{background:linear-gradient(110deg,#087f98,#6650b8);color:#fff}
+body[data-theme="light"] .view-switch{background:#edf2f8;border-color:#d4deeb}
+body[data-theme="light"] .view-switch button.active{background:#dce9f5;border-color:#9bb8d1;color:#16334a}
+body[data-theme="light"] .home-screen{background:radial-gradient(ellipse at 50% 28%,#dceafa,transparent 58%)}
+body[data-theme="light"] .home-screen h1{background:linear-gradient(100deg,#172337 15%,#087f9b 55%,#7053c8);-webkit-background-clip:text;background-clip:text;color:transparent}
+body[data-theme="light"] .home-tagline,body[data-theme="light"] .home-platform-copy p,body[data-theme="light"] .home-destinations h3{color:#536780}
+body[data-theme="light"] .home-platform,body[data-theme="light"] .home-destination{background:linear-gradient(145deg,#fff,#f1f5fa);border-color:#d4deeb;box-shadow:0 12px 38px #29415a12}
+body[data-theme="light"] .home-destination small{color:#62728a}
+body[data-theme="light"] .home-icon{background:#e0f2f6;color:#087f9b}
+body[data-theme="light"] .side-head,body[data-theme="light"] .toolbar,body[data-theme="light"] .bottom{background:#f8fafd;border-color:var(--line)}
+body[data-theme="light"] .tab.active{background:#e3edf7;border-color:#b8cce0;color:#203047}
+body[data-theme="light"] .expr{background:#f8fafd;border-color:#d4deeb}
+body[data-theme="light"] .expr.selected{background:#edf5fb;border-color:#8eb4ce}
+body[data-theme="light"] .expr input{color:#172337}
+body[data-theme="light"] .hint,body[data-theme="light"] .result,body[data-theme="light"] .calc-output-box,body[data-theme="light"] .feature{background:#f6f9fc;border-color:#d4deeb;color:#40536c}
+body[data-theme="light"] .hint b,body[data-theme="light"] .bottom strong{color:#203047}
+body[data-theme="light"] .mode-select,body[data-theme="light"] .field input,body[data-theme="light"] .field select,body[data-theme="light"] .calc-display{background:#fff;color:#172337;border-color:#cbd7e5}
+body[data-theme="light"] .calc-display{color:#172337}
+body[data-theme="light"] .drawer{background:#fff;border-color:#d4deeb}
+body[data-theme="light"] .modal{background:#fff;border-color:#d4deeb}
+body[data-theme="light"] .modal textarea{background:#f8fafd;color:#172337;border-color:#d4deeb}
+body[data-theme="light"] .level-welcome-card{background:linear-gradient(145deg,#fff,#edf3fa);border-color:#cbd7e5;box-shadow:0 28px 90px #29415a28}
+body[data-theme="light"] .level-welcome h1{color:#172337}
+body[data-theme="light"] .level-welcome p,body[data-theme="light"] .level-welcome label{color:#536780}
+body[data-theme="light"] .level-welcome select{background:#fff;color:#172337;border-color:#cbd7e5;color-scheme:light}
+body[data-theme="light"] .plot-wrap{background:#fff}
+body[data-theme="light"] .graph-badge{background:#ffffffed;border-color:#d4deeb;color:#536780}
+@media(max-width:850px){.theme-toggle{margin-left:auto}}
+
+
+/* v1.5.0: complete, readable light-theme coverage across controls and workspaces */
+body[data-theme="light"]{color-scheme:light}
+body[data-theme="light"] .sidebar,body[data-theme="light"] .workspace,body[data-theme="light"] .panel-scroll,
+body[data-theme="light"] .calculator-view,body[data-theme="light"] .calculator-left{color:var(--text)}
+body[data-theme="light"] .section-title,body[data-theme="light"] .hint b,body[data-theme="light"] .bottom strong,
+body[data-theme="light"] .side-head h2,body[data-theme="light"] .feature b{color:#203047}
+body[data-theme="light"] .expr,body[data-theme="light"] .feature,body[data-theme="light"] .result,
+body[data-theme="light"] .calc-output-box,body[data-theme="light"] .hint,body[data-theme="light"] .drawer,
+body[data-theme="light"] .example-card,body[data-theme="light"] .analysis-card{background:#f6f9fd!important;border-color:#d4deeb!important;color:#26384f!important}
+body[data-theme="light"] .expr input,body[data-theme="light"] input,body[data-theme="light"] textarea,
+body[data-theme="light"] select,body[data-theme="light"] .calc-display{background:#fff!important;color:#172337!important;border-color:#cbd7e5!important;color-scheme:light}
+body[data-theme="light"] input::placeholder,body[data-theme="light"] textarea::placeholder{color:#8190a5!important}
+body[data-theme="light"] .expr.selected,body[data-theme="light"] .tab.active,
+body[data-theme="light"] .view-switch button.active,body[data-theme="light"] .desmos-tabs button.active{background:#e2edf8!important;color:#16334a!important;border-color:#9bb8d1!important}
+body[data-theme="light"] .mini,body[data-theme="light"] .toolbar button,body[data-theme="light"] .desmos-toolbar button{color:#40536c}
+body[data-theme="light"] .toolbar,body[data-theme="light"] .bottom,body[data-theme="light"] .side-head,
+body[data-theme="light"] .desmos-toolbar{background:#f8fafd!important;border-color:#d4deeb!important;color:#40536c}
+body[data-theme="light"] .calculator-view .calc-grid button,body[data-theme="light"] .calculator-right button,
+body[data-theme="light"] .calc-grid button{background:#e8eef6!important;color:#203047!important;border:1px solid #cbd7e5!important;box-shadow:none!important}
+body[data-theme="light"] .calculator-view .calc-grid button.operator,body[data-theme="light"] .calculator-right button.operator{background:#dceaf5!important;color:#087f9b!important}
+body[data-theme="light"] .calculator-view .calc-grid button.equals,body[data-theme="light"] .calculator-right button.equals{background:linear-gradient(110deg,#087f98,#6650b8)!important;color:#fff!important;border:0!important}
+body[data-theme="light"] .calculator-right button:nth-child(n){background:#e8eef6!important}
+body[data-theme="light"] .calculator-right button.operator{background:#dceaf5!important}
+body[data-theme="light"] .calculator-right button.equals{background:linear-gradient(110deg,#087f98,#6650b8)!important}
+body[data-theme="light"].vertical-calc-mode main,body[data-theme="light"].vertical-calc-mode .workspace{background:#f2f5fa!important}
+body[data-theme="light"].vertical-calc-mode .calc-display{background:#fff!important;color:#172337!important;border-color:#9bb8d1!important}
+body[data-theme="light"].vertical-calc-mode .calc-output-box{background:#fff!important;color:#26384f!important}
+body[data-theme="light"].vertical-calc-mode .desmos-toolbar{background:#f8fafd!important}
+body[data-theme="light"].vertical-calc-mode .calculator-right{background:#eaf0f8!important;border-color:#cbd7e5!important}
+body[data-theme="light"] .modal,body[data-theme="light"] .modal-back{color:#203047}
+body[data-theme="light"] .modal textarea{background:#fff!important;color:#172337!important}
+body[data-theme="light"] .graph-badge{background:#ffffffed!important;color:#536780!important}
+body[data-theme="light"] .home-footer,body[data-theme="light"] .sub,body[data-theme="light"] .expr-note{color:#62728a}
+body[data-theme="light"] .level-welcome{background:radial-gradient(ellipse at 50% 0%,#e8f1fb 0%,#f2f5fa 65%,#e8eef6 100%)}
+body[data-theme="light"] .level-welcome select option{background:#fff;color:#172337}
+body[data-theme="light"] .theme-toggle{background:#e8eef6!important;color:#203047!important;border-color:#cbd7e5!important}
+
+/* v1.5.1: keep the initial learning-level screen dark in both appearance modes */
+.level-welcome{background:radial-gradient(ellipse at 50% 0%,#183456 0%,#0b1422 52%,#070d17 100%)!important;color:#f2f7ff!important}
+.level-welcome-card{background:linear-gradient(145deg,rgba(20,37,59,.98),rgba(10,20,34,.98))!important;border-color:#314967!important;box-shadow:0 28px 90px rgba(0,0,0,.48)!important}
+.level-welcome h1{color:#f2f7ff!important}
+.level-welcome p{color:#aebed2!important}
+.level-welcome label{color:#dce8f8!important}
+.level-welcome select{background:#091522!important;color:#f2f7ff!important;border-color:#587493!important;color-scheme:dark}
+.level-welcome select option{background:#091522!important;color:#f2f7ff!important}
+.level-welcome .eyebrow{color:#8da7c8!important}
+.level-welcome .level-footnote{color:#7186a3!important}
+
+/* Limitless v1.5.6 — hard-lock the horizontal calculator layout.
+   The previous layout relied on nth-child positions and could be disturbed
+   by inherited grid rules. Each key now has a named, fixed grid cell. */
+@media (min-width: 701px){
+ body[data-view="calculator"]:not(.vertical-calc-mode) .calculator-view{
+  display:grid!important;
+  grid-template-columns:minmax(280px,.85fr) minmax(0,1.5fr)!important;
+  grid-template-rows:minmax(0,1fr)!important;
+  grid-template-areas:"calc-left calc-keys"!important;
+  align-items:stretch!important;gap:clamp(12px,1.5vw,20px)!important;
+  min-width:0!important;min-height:0!important;
+ }
+ body[data-view="calculator"]:not(.vertical-calc-mode) .calculator-left{
+  grid-area:calc-left!important;min-width:0!important;min-height:0!important;
+ }
+ body[data-view="calculator"]:not(.vertical-calc-mode) .desmos-toolbar{display:none!important}
+ body[data-view="calculator"]:not(.vertical-calc-mode) .calculator-right{
+  grid-area:calc-keys!important;display:grid!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  grid-template-rows:repeat(6,minmax(0,1fr))!important;
+  grid-template-areas:
+   "seven eight nine divide sin"
+   "four five six multiply cos"
+   "one two three minus tan"
+   "zero decimal open plus sqrt"
+   "close power pi log abs"
+   "e factorial ans back equals"!important;
+  grid-auto-flow:row!important;grid-auto-rows:minmax(0,1fr)!important;
+  align-content:stretch!important;align-items:stretch!important;
+  justify-content:stretch!important;justify-items:stretch!important;
+  gap:clamp(6px,.8vw,10px)!important;
+  min-width:0!important;min-height:0!important;width:100%!important;
+  direction:ltr!important;writing-mode:horizontal-tb!important;
+ }
+ body[data-view="calculator"]:not(.vertical-calc-mode) .calculator-right>button{
+  position:static!important;display:flex!important;grid-column:auto!important;grid-row:auto!important;
+  align-items:center!important;justify-content:center!important;
+  min-width:0!important;min-height:0!important;width:100%!important;height:100%!important;
+  margin:0!important;transform:none!important;
+  font-size:clamp(15px,1.7vw,23px)!important;line-height:1.1!important;
+  padding:4px!important;white-space:nowrap!important;
+ }
+ body[data-view="calculator"]:not(.vertical-calc-mode) .calculator-right>[data-key="7"]{grid-area:seven!important}
+ body[data-view="calculator"]:not(.vertical-calc-mode) .calculator-right>[data-key="8"]{grid-area:eight!important}
+ body[data-view="calculator"]:not(.vertical-calc-mode) .calculator-right>[data-key="9"]{grid-area:nine!important}
+ body[data-view="calculator"]:not(.vertical-calc-mode) .calculator-right>[data-key="/"]{grid-area:divide!important}
+ body[data-view="calculator"]:not(.vertical-calc-mode) .calculator-right>[data-key="sin("]{grid-area:sin!important}
+ body[data-view="calculator"]:not(.vertical-calc-mode) .calculator-right>[data-key="4"]{grid-area:four!important}
+ body[data-view="calculator"]:not(.vertical-calc-mode) .calculator-right>[data-key="5"]{grid-area:five!important}
+ body[data-view="calculator"]:not(.vertical-calc-mode) .calculator-right>[data-key="6"]{grid-area:six!important}
+ body[data-view="calculator"]:not(.vertical-calc-mode) .calculator-right>[data-key="*"]{grid-area:multiply!important}
+ body[data-view="calculator"]:not(.vertical-calc-mode) .calculator-right>[data-key="cos("]{grid-area:cos!important}
+ body[data-view="calculator"]:not(.vertical-calc-mode) .calculator-right>[data-key="1"]{grid-area:one!important}
+ body[data-view="calculator"]:not(.vertical-calc-mode) .calculator-right>[data-key="2"]{grid-area:two!important}
+ body[data-view="calculator"]:not(.vertical-calc-mode) .calculator-right>[data-key="3"]{grid-area:three!important}
+ body[data-view="calculator"]:not(.vertical-calc-mode) .calculator-right>[data-key="-"]{grid-area:minus!important}
+ body[data-view="calculator"]:not(.vertical-calc-mode) .calculator-right>[data-key="tan("]{grid-area:tan!important}
+ body[data-view="calculator"]:not(.vertical-calc-mode) .calculator-right>[data-key="0"]{grid-area:zero!important}
+ body[data-view="calculator"]:not(.vertical-calc-mode) .calculator-right>[data-key="."]{grid-area:decimal!important}
+ body[data-view="calculator"]:not(.vertical-calc-mode) .calculator-right>[data-key="("]{grid-area:open!important}
+ body[data-view="calculator"]:not(.vertical-calc-mode) .calculator-right>[data-key="+"]{grid-area:plus!important}
+ body[data-view="calculator"]:not(.vertical-calc-mode) .calculator-right>[data-key="sqrt("]{grid-area:sqrt!important}
+ body[data-view="calculator"]:not(.vertical-calc-mode) .calculator-right>[data-key=")"]{grid-area:close!important}
+ body[data-view="calculator"]:not(.vertical-calc-mode) .calculator-right>[data-key="^"]{grid-area:power!important}
+ body[data-view="calculator"]:not(.vertical-calc-mode) .calculator-right>[data-key="pi"]{grid-area:pi!important}
+ body[data-view="calculator"]:not(.vertical-calc-mode) .calculator-right>[data-key="log("]{grid-area:log!important}
+ body[data-view="calculator"]:not(.vertical-calc-mode) .calculator-right>[data-key="abs("]{grid-area:abs!important}
+ body[data-view="calculator"]:not(.vertical-calc-mode) .calculator-right>[data-key="e"]{grid-area:e!important}
+ body[data-view="calculator"]:not(.vertical-calc-mode) .calculator-right>[data-key="!"]{grid-area:factorial!important}
+ body[data-view="calculator"]:not(.vertical-calc-mode) .calculator-right>[data-key="ans"]{grid-area:ans!important}
+ body[data-view="calculator"]:not(.vertical-calc-mode) .calculator-right>#calcBackView{grid-area:back!important}
+ body[data-view="calculator"]:not(.vertical-calc-mode) .calculator-right>#calcEqualsView{grid-area:equals!important}
+}
+@media (max-width:700px){
+ body[data-view="calculator"]:not(.vertical-calc-mode) .calculator-right{
+  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  grid-template-rows:repeat(6,minmax(48px,1fr))!important;
+  gap:6px!important;min-width:0!important;direction:ltr!important;
+ }
+}
+
+
+/* Limitless v1.5.6 — calculator keypad repair.
+   Apply explicit key placement in both fullscreen and regular calculator modes;
+   do not let the original HTML button order determine visual positions. */
+@media (min-width: 701px){
+ body[data-view="calculator"] .calculator-right{
+  display:grid!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  grid-template-rows:repeat(6,minmax(0,1fr))!important;
+  grid-template-areas:
+   "seven eight nine divide sin"
+   "four five six multiply cos"
+   "one two three minus tan"
+   "zero decimal open plus sqrt"
+   "close power pi log abs"
+   "e factorial ans back equals"!important;
+  grid-auto-flow:row!important;grid-auto-rows:minmax(0,1fr)!important;
+  direction:ltr!important;writing-mode:horizontal-tb!important;
+  align-items:stretch!important;justify-items:stretch!important;
+ }
+ body[data-view="calculator"] .calculator-right>button{
+  grid-column:auto!important;grid-row:auto!important;position:static!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;
+  margin:0!important;transform:none!important;white-space:nowrap!important;
+ }
+ body[data-view="calculator"] .calculator-right>[data-key="7"]{grid-area:seven!important}
+ body[data-view="calculator"] .calculator-right>[data-key="8"]{grid-area:eight!important}
+ body[data-view="calculator"] .calculator-right>[data-key="9"]{grid-area:nine!important}
+ body[data-view="calculator"] .calculator-right>[data-key="/"]{grid-area:divide!important}
+ body[data-view="calculator"] .calculator-right>[data-key="sin("]{grid-area:sin!important}
+ body[data-view="calculator"] .calculator-right>[data-key="4"]{grid-area:four!important}
+ body[data-view="calculator"] .calculator-right>[data-key="5"]{grid-area:five!important}
+ body[data-view="calculator"] .calculator-right>[data-key="6"]{grid-area:six!important}
+ body[data-view="calculator"] .calculator-right>[data-key="*"]{grid-area:multiply!important}
+ body[data-view="calculator"] .calculator-right>[data-key="cos("]{grid-area:cos!important}
+ body[data-view="calculator"] .calculator-right>[data-key="1"]{grid-area:one!important}
+ body[data-view="calculator"] .calculator-right>[data-key="2"]{grid-area:two!important}
+ body[data-view="calculator"] .calculator-right>[data-key="3"]{grid-area:three!important}
+ body[data-view="calculator"] .calculator-right>[data-key="-"]{grid-area:minus!important}
+ body[data-view="calculator"] .calculator-right>[data-key="tan("]{grid-area:tan!important}
+ body[data-view="calculator"] .calculator-right>[data-key="0"]{grid-area:zero!important}
+ body[data-view="calculator"] .calculator-right>[data-key="."]{grid-area:decimal!important}
+ body[data-view="calculator"] .calculator-right>[data-key="("]{grid-area:open!important}
+ body[data-view="calculator"] .calculator-right>[data-key="+"]{grid-area:plus!important}
+ body[data-view="calculator"] .calculator-right>[data-key="sqrt("]{grid-area:sqrt!important}
+ body[data-view="calculator"] .calculator-right>[data-key=")"]{grid-area:close!important}
+ body[data-view="calculator"] .calculator-right>[data-key="^"]{grid-area:power!important}
+ body[data-view="calculator"] .calculator-right>[data-key="pi"]{grid-area:pi!important}
+ body[data-view="calculator"] .calculator-right>[data-key="log("]{grid-area:log!important}
+ body[data-view="calculator"] .calculator-right>[data-key="abs("]{grid-area:abs!important}
+ body[data-view="calculator"] .calculator-right>[data-key="e"]{grid-area:e!important}
+ body[data-view="calculator"] .calculator-right>[data-key="!"]{grid-area:factorial!important}
+ body[data-view="calculator"] .calculator-right>[data-key="ans"]{grid-area:ans!important}
+ body[data-view="calculator"] .calculator-right>#calcBackView{grid-area:back!important}
+ body[data-view="calculator"] .calculator-right>#calcEqualsView{grid-area:equals!important}
+}
+
+
+/* v1.5.7 — explanation control in horizontal layout and clear in vertical toolbar */
+.calc-view-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#toggleCalcExplanationHorizontal{white-space:nowrap}
+body.vertical-calc-mode .desmos-tools button#clearCalcVertical{border:1px solid #38516e!important;background:#1b2940!important;color:var(--cyan)!important;font-weight:800!important}
+body[data-theme="light"].vertical-calc-mode .desmos-tools button#clearCalcVertical{background:#fff!important;color:#087f9b!important;border-color:#b9cadb!important}
+
+
+/* Limitless v1.6.6 — single-equals Quick Fire */
+.games-screen{display:none;min-height:calc(100vh - 112px);overflow:auto;padding:clamp(20px,4vw,48px) 22px;background:radial-gradient(ellipse at 75% 0%,#172b4c88,transparent 48%)}
+body[data-view="games"] .games-screen{display:block}
+body[data-view="games"] main,body[data-view="games"] .home-screen{display:none!important}
+body[data-view="games"]{height:100vh;overflow:hidden}
+.games-inner{width:min(1050px,100%);margin:0 auto}.games-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:24px}.games-heading h1{font-size:clamp(30px,5vw,48px);letter-spacing:-1.8px;margin:7px 0}.games-heading p,.game-card p,.game-results p{color:var(--muted);line-height:1.6}.games-level,.game-pill{border:1px solid #2d4868;background:#122039;color:#9fb5d3;border-radius:999px;padding:8px 12px;font-size:10px;font-weight:800;letter-spacing:1px;white-space:nowrap}.game-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:14px}.game-card,.game-play,.game-results{background:linear-gradient(145deg,#111e31ee,#0c1422ee);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}.game-card-top{display:flex;align-items:center;gap:10px}.game-icon{width:38px;height:38px;display:grid;place-items:center;background:#1b2c45;border:1px solid #35516f;border-radius:12px;font-size:20px}.game-kicker,.question-skill{font-size:10px;font-weight:850;letter-spacing:1.7px;color:var(--cyan)}.game-pill{margin-left:auto}.game-card h2{font-size:25px;margin:18px 0 5px}.game-card p{font-size:13px;min-height:58px}.game-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0}.game-stats div{background:#0a1422;border:1px solid #243750;border-radius:11px;padding:11px}.game-stats small{display:block;color:var(--muted);font-size:9px;letter-spacing:1px}.game-stats strong{display:block;margin-top:5px;font-size:16px}.game-start{width:100%;padding:13px}.skill-list{display:grid;gap:8px;margin-top:16px}.skill-row{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#0a1422;border:1px solid #243750;border-radius:9px;padding:9px 11px;font-size:12px}.skill-row span:last-child{color:#ffb7a5;font-weight:700}.skill-empty{font-size:12px;color:var(--muted);padding:14px;border:1px dashed #344761;border-radius:10px}.game-play,.game-results{margin-top:16px}.play-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.play-progress{font-size:11px;color:var(--muted);font-weight:800;letter-spacing:1px}.play-timer{font-size:23px;font-weight:850;font-variant-numeric:tabular-nums;color:var(--cyan)}.play-track{height:7px;background:#1a2940;border-radius:99px;overflow:hidden;margin:16px 0 26px}.play-track div{height:100%;width:10%;background:linear-gradient(90deg,var(--cyan),var(--purple));transition:width .2s}.question-panel{text-align:center;padding:16px 0 8px}.question-skill{margin-bottom:15px}.question-prompt{font-size:clamp(36px,7vw,64px);font-weight:850;letter-spacing:-1px;margin:12px 0 25px}.answer-form{display:flex;gap:9px;max-width:480px;margin:0 auto}.answer-form input{min-width:0;flex:1;background:#08111f;border:1px solid #35516f;border-radius:11px;padding:14px;color:var(--text);font-size:20px;text-align:center;outline:none}.answer-form input:focus{border-color:var(--cyan)}.answer-form button{min-width:125px}.answer-feedback{min-height:24px;margin-top:14px;color:var(--muted);font-size:12px}.answer-feedback.good{color:var(--green)}.answer-feedback.bad{color:#ff9aab}.game-results{text-align:center;padding:34px 20px}.game-results h2{font-size:30px;margin:8px}.result-time{font-size:clamp(44px,9vw,72px);font-weight:900;color:var(--cyan);font-variant-numeric:tabular-nums;margin:12px}.result-actions{display:flex;justify-content:center;gap:10px;margin-top:20px}.games-footnote{text-align:center;color:var(--muted);font-size:11px;margin:22px 0 8px}
+body[data-theme="light"] .game-card,body[data-theme="light"] .game-play,body[data-theme="light"] .game-results{background:#fff}body[data-theme="light"] .game-stats div,body[data-theme="light"] .skill-row{background:#f3f7fc}body[data-theme="light"] .answer-form input{background:#fff;color:#182338}body[data-theme="light"] .games-level,body[data-theme="light"] .game-pill{background:#edf4fb;color:#45617f}
+@media(max-width:720px){.game-layout{grid-template-columns:1fr}.games-heading{align-items:flex-start;flex-direction:column}.games-screen{padding:18px 12px}.answer-form{flex-direction:column}.answer-form button{width:100%}.play-top{flex-wrap:wrap}.game-card p{min-height:0}}
+
 </style>
 </head>
 <body data-view="home">
@@ -334,9 +573,10 @@ body.vertical-calc-mode #calcKeysView>button{position:relative!important;inset:a
 </div>
 <header>
  <div class="brand"><div class="logo">L</div><div>LIMITLESS<small>MATHEMATICS, WITHOUT LIMITS</small></div></div>
- <div class="header-actions"><span class="status">● ENGINE READY</span><span class="status">v1.4.2</span><button class="ghost optional" id="examplesBtn">Examples</button><button class="ghost optional" id="helpBtn">Help</button><button class="primary" id="saveBtn">Export graph</button></div>
+ <div class="header-actions"><span class="status">● ENGINE READY</span><span class="status">v1.6.0</span><button class="ghost optional" id="examplesBtn">Examples</button><button class="ghost optional" id="helpBtn">Help</button><button class="primary" id="saveBtn">Export graph</button></div>
+ <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch theme">☀️ Light mode</button>
 </header>
-<nav class="mode-bar" aria-label="Limitless modes"><div class="mode-bar-label">MODES</div><div class="view-switch"><button data-view="home">Home</button><button data-view="calculator">Calculator</button><button data-view="graphing" class="active">Graphing</button></div><div class="profile-picker"><label for="learningProfile">MY LEVEL</label><select id="learningProfile" aria-label="Choose your learning level" title="Choose your learning level"><option value="k">Kindergarten</option><option value="g1">Grade 1</option><option value="g2">Grade 2</option><option value="g3">Grade 3</option><option value="g4">Grade 4</option><option value="g5">Grade 5</option><option value="g6">Grade 6</option><option value="g7">Grade 7</option><option value="g8">Grade 8</option><option value="g9">Grade 9</option><option value="g10">Grade 10</option><option value="g11">Grade 11</option><option value="g12">Grade 12</option><option value="college">College</option><option value="beyond">Beyond College</option><option value="casual">Casual</option></select></div><div class="mode-bar-note">Your level changes examples and explanations</div></nav>
+<nav class="mode-bar" aria-label="Limitless modes"><div class="mode-bar-label">MODES</div><div class="view-switch"><button data-view="home">Home</button><button data-view="calculator">Calculator</button><button data-view="graphing" class="active">Graphing</button><button data-view="games">Games</button></div><div class="profile-picker"><label for="learningProfile">MY LEVEL</label><select id="learningProfile" aria-label="Choose your learning level" title="Choose your learning level"><option value="k">Kindergarten</option><option value="g1">Grade 1</option><option value="g2">Grade 2</option><option value="g3">Grade 3</option><option value="g4">Grade 4</option><option value="g5">Grade 5</option><option value="g6">Grade 6</option><option value="g7">Grade 7</option><option value="g8">Grade 8</option><option value="g9">Grade 9</option><option value="g10">Grade 10</option><option value="g11">Grade 11</option><option value="g12">Grade 12</option><option value="college">College</option><option value="beyond">Beyond College</option><option value="casual">Casual</option></select></div><div class="mode-bar-note">Your level changes examples and explanations</div></nav>
 <section class="home-screen" id="homeScreen">
  <div class="home-inner">
   <div class="home-mark">∞</div>
@@ -362,9 +602,31 @@ body.vertical-calc-mode #calcKeysView>button{position:relative!important;inset:a
     <button class="home-destination" data-home-target="analysis"><span class="dest-icon">∫</span><strong>Analysis</strong><small>Derivatives, integrals, and roots</small></button>
     <button class="home-destination" data-home-target="tools"><span class="dest-icon">⚙</span><strong>Tools</strong><small>Explore the built-in math tools</small></button>
     <button class="home-destination" data-home-target="calculator"><span class="dest-icon">⌗</span><strong>Calculator</strong><small>Scientific calculations in fullscreen</small></button>
+    <button class="home-destination" data-home-target="games"><span class="dest-icon">⚡</span><strong>Games</strong><small>Beat the clock with smart math challenges</small></button>
    </div>
   </div>
   <div class="home-footer" id="homeProfileNote">YOUR LEARNING LEVEL · CASUAL</div><div class="home-footer">FREE TO USE · NO ACCOUNT REQUIRED · LIMITLESS</div>
+ </div>
+</section>
+<section class="games-screen" id="gamesScreen" aria-label="Limitless Games">
+ <div class="games-inner">
+  <div class="games-heading"><div><div class="eyebrow">LIMITLESS ARCADE</div><h1>Math, at full speed.</h1><p>Quick challenges that adapt to the skills you find toughest.</p></div><div class="games-level" id="gamesLevelLabel">YOUR LEVEL · CASUAL</div></div>
+  <div class="game-layout">
+   <article class="game-card quick-fire-card">
+    <div class="game-card-top"><span class="game-icon">⚡</span><span class="game-kicker">TIME ATTACK</span><span class="game-pill">10 QUESTIONS</span></div>
+    <h2>Quick Fire</h2><p>Answer 10 equations as quickly and accurately as you can. Your total time is your score.</p>
+    <div class="game-stats"><div><small>BEST TIME</small><strong id="gameBestTime">—</strong></div><div><small>QUESTIONS</small><strong>10</strong></div><div><small>MODE</small><strong>Adaptive</strong></div></div>
+    <button class="primary game-start" id="startQuickFire">START CHALLENGE →</button>
+   </article>
+   <article class="game-card smart-card"><div class="game-card-top"><span class="game-icon">🧠</span><span class="game-kicker">PERSONALIZED PRACTICE</span></div><h2>It learns what you find tricky.</h2><p>Limitless keeps track of which skill types you miss or take longer to answer, then gives those skills more practice.</p><div class="skill-list" id="skillInsights"><div class="skill-empty">Play a round to start building your personal skill profile.</div></div></article>
+  </div>
+  <section class="game-play" id="gamePlay" hidden>
+   <div class="play-top"><button class="ghost" id="quitGame">← Leave game</button><div class="play-progress" id="gameProgress">QUESTION 1 OF 10</div><div class="play-timer" id="gameTimer">00:00.0</div></div>
+   <div class="play-track"><div id="gameProgressBar"></div></div>
+   <div class="question-panel"><div class="question-skill" id="questionSkill">ARITHMETIC</div><div class="question-prompt" id="questionPrompt">12 + 8 = ?</div><form id="gameAnswerForm" class="answer-form"><input id="gameAnswer" type="text" inputmode="decimal" autocomplete="off" placeholder="Type your answer" aria-label="Your answer"><button class="primary" type="submit">SUBMIT ↵</button></form><div class="answer-feedback" id="answerFeedback" aria-live="polite">Press Enter or Submit when you're ready.</div></div>
+  </section>
+  <section class="game-results" id="gameResults" hidden><div class="eyebrow">ROUND COMPLETE</div><h2 id="resultTitle">Nice run!</h2><div class="result-time" id="resultTime">00:00.0</div><div class="result-score" id="resultScore" style="font-size:clamp(24px,4vw,36px);font-weight:900;color:var(--green);margin:8px 0">0 / 10 points</div><p id="resultSummary">You finished the challenge.</p><div class="result-actions"><button class="primary" id="playAgain">PLAY AGAIN</button><button id="backToGames">GAMES HOME</button></div></section>
+  <div class="games-footnote">Your practice history stays on this device. No account required.</div>
  </div>
 </section>
 <main>
@@ -422,7 +684,7 @@ body.vertical-calc-mode #calcKeysView>button{position:relative!important;inset:a
   <div class="plot-wrap"><div class="graph-badge"><strong>LIVE GRAPH</strong> <span id="graphStatus"> • 2D CARTESIAN</span></div><div id="plot" class="plot"></div></div>
   <div class="calculator-view" id="calculatorView">
    <div class="calculator-left">
-    <div class="calc-view-controls"><div><div class="eyebrow">LIMITLESS CALCULATOR</div><h2>Scientific Calculator</h2></div><button type="button" id="toggleVerticalCalc" class="calc-layout-button">↕ Vertical fullscreen</button></div><div class="sub" id="profileCalcNote">Choose vertical fullscreen for a Desmos-inspired layout.</div>
+    <div class="calc-view-controls"><div><div class="eyebrow">LIMITLESS CALCULATOR</div><h2>Scientific Calculator</h2></div><div class="calc-view-actions"><button type="button" id="toggleCalcExplanationHorizontal" class="calc-layout-button" aria-pressed="true">Explanation: On</button><button type="button" id="toggleVerticalCalc" class="calc-layout-button">↕ Vertical fullscreen</button></div></div><div class="sub" id="profileCalcNote">Choose vertical fullscreen for a Desmos-inspired layout.</div>
     <input class="calc-display" id="calcDisplayView" value="(12 + 8) / 4" aria-label="Calculator expression">
     <div class="calc-output-grid">
      <div id="calcAnswerBox" class="calc-output-box"><h3>ANSWER</h3><div id="calcResultView">Your answer will appear here.</div></div>
@@ -430,7 +692,7 @@ body.vertical-calc-mode #calcKeysView>button{position:relative!important;inset:a
     </div>
     <div class="add-row"><button id="calcClearView">Clear</button><button class="primary" id="calcEqualsBottomView">Calculate</button></div>
    </div>
-   <div class="desmos-toolbar" aria-label="Calculator keypad settings"><div class="desmos-tabs"><button type="button" class="active" data-keytab="main">main</button><button type="button" data-keytab="abc">abc</button><button type="button" data-keytab="func">func</button></div><div class="desmos-tools"><button type="button" id="angleModeBtn">DEG</button><button type="button" id="undoCalcBtn" title="Undo">↶</button><button type="button" id="redoCalcBtn" title="Redo">↷</button><button type="button" id="clearDesmosCalc" title="Clear calculation">Clear</button><button type="button" id="toggleCalcExplanation" aria-pressed="true">Explanation: On</button><button type="button" id="exitDesmosMode" title="Exit fullscreen">↗ Exit</button></div></div>
+   <div class="desmos-toolbar" aria-label="Calculator keypad settings"><div class="desmos-tabs"><button type="button" class="active" data-keytab="main">main</button><button type="button" data-keytab="abc">abc</button><button type="button" data-keytab="func">func</button></div><div class="desmos-tools"><button type="button" id="angleModeBtn">DEG</button><button type="button" id="undoCalcBtn" title="Undo">↶</button><button type="button" id="redoCalcBtn" title="Redo">↷</button><button type="button" id="toggleCalcExplanation" aria-pressed="true">Explanation: On</button><button type="button" id="clearCalcVertical" title="Clear calculator">Clear</button><button type="button" id="exitDesmosMode" title="Exit fullscreen">↗ Exit</button></div></div>
    <div class="calculator-right calc-grid" id="calcKeysView">
     <button data-key="sin(">sin</button><button data-key="cos(">cos</button><button data-key="tan(">tan</button><button data-key="sqrt(">√</button><button data-key="^">xʸ</button>
     <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button><button data-key="/" class="operator">÷</button><button data-key="pi">π</button>
@@ -440,7 +702,7 @@ body.vertical-calc-mode #calcKeysView>button{position:relative!important;inset:a
     <button data-key="abs(">abs</button><button data-key="!">!</button><button data-key="ans">Ans</button><button id="calcBackView">⌫</button><button id="calcEqualsView" class="equals">=</button>
    </div>
   </div>
-  <div class="bottom"><span><strong id="bottomState">Ready</strong> · Live plotting enabled</span><span>LIMITLESS ENGINE <strong>v1.4</strong></span></div>
+  <div class="bottom"><span><strong id="bottomState">Ready</strong> · Live plotting enabled</span><span>LIMITLESS ENGINE <strong>v1.5.6</strong></span></div>
  </section>
 </main>
 <div class="drawer" id="helpDrawer"><h3>Limitless · Clear Examples & Guide</h3><p class="sub">Follow each example in order. You can copy the equation exactly as it appears.</p>
@@ -545,9 +807,11 @@ body.vertical-calc-mode #calcKeysView>button{position:relative!important;inset:a
   return active.map((item,index)=>{try{const node=compileExpr(item.value),z=[];for(let j=0;j<n;j++){const row=[];for(let i=0;i<n;i++)row.push(evaluateAt(node,x[i],y[j]));z.push(row)}return {type:'surface',x,y,z,opacity:active.length>1?.78:1,colorscale:palettes[index%palettes.length],showscale:false,connectgaps:false,name:item.value,hovertemplate:'x=%{x:.2f}<br>y=%{y:.2f}<br>z=%{z:.3f}<extra>'+item.value+'</extra>'}}catch(e){return null}}).filter(Boolean);
  }
  function layoutBase(is3d=false){
-  const common={paper_bgcolor:'#080e19',plot_bgcolor:'#080e19',font:{color:'#a9bad2',family:'Inter, sans-serif',size:11},margin:{l:55,r:25,t:25,b:45},showlegend:true,legend:{bgcolor:'#0b1422cc',bordercolor:'#26374f',borderwidth:1,font:{size:10}}};
-  if(is3d)return {...common,scene:{xaxis:{range:[-range,range],gridcolor:gridOn?'#26364c':'#080e19',zerolinecolor:'#52627a',backgroundcolor:'#080e19',title:'x'},yaxis:{range:[-range,range],gridcolor:gridOn?'#26364c':'#080e19',zerolinecolor:'#52627a',backgroundcolor:'#080e19',title:'y'},zaxis:{gridcolor:gridOn?'#26364c':'#080e19',backgroundcolor:'#080e19',title:'z'},bgcolor:'#080e19',camera:{eye:{x:1.55,y:1.55,z:1.15}}},showlegend:false};
-  return {...common,xaxis:{range:[-range,range],gridcolor:gridOn?'#26364c':'#080e19',zerolinecolor:'#62738e',showline:false,tickfont:{color:'#91a4c1'},dtick:range<=5?1:2},yaxis:{range:[-range,range],gridcolor:gridOn?'#26364c':'#080e19',zerolinecolor:'#62738e',scaleanchor:'x',scaleratio:1,tickfont:{color:'#91a4c1'},dtick:range<=5?1:2}};
+  const light=document.body.dataset.theme==='light';
+  const bg=light?'#ffffff':'#080e19', grid=light?'#dce4ee':'#26364c', axis=light?'#718096':'#91a4c1', ink=light?'#243449':'#a9bad2', legendBg=light?'#ffffffee':'#0b1422cc', border=light?'#cbd7e5':'#26374f';
+  const common={paper_bgcolor:bg,plot_bgcolor:bg,font:{color:ink,family:'Inter, sans-serif',size:11},margin:{l:55,r:25,t:25,b:45},showlegend:true,legend:{bgcolor:legendBg,bordercolor:border,borderwidth:1,font:{size:10,color:ink}}};
+  if(is3d){const axis3={range:[-range,range],gridcolor:gridOn?grid:bg,zerolinecolor:axis,backgroundcolor:bg,color:ink};return {...common,scene:{xaxis:{...axis3,title:'x'},yaxis:{...axis3,title:'y'},zaxis:{...axis3,title:'z'},bgcolor:bg,camera:{eye:{x:1.55,y:1.55,z:1.15}}},showlegend:false};}
+  return {...common,xaxis:{range:[-range,range],gridcolor:gridOn?grid:bg,zerolinecolor:axis,showline:false,tickfont:{color:axis},title:{font:{color:ink}},dtick:range<=5?1:2},yaxis:{range:[-range,range],gridcolor:gridOn?grid:bg,zerolinecolor:axis,scaleanchor:'x',scaleratio:1,tickfont:{color:axis},title:{font:{color:ink}},dtick:range<=5?1:2}};
  }
  function draw(){
   if(!window.Plotly){setStatus('Graph library did not load — check your internet connection');return}
@@ -589,7 +853,7 @@ body.vertical-calc-mode #calcKeysView>button{position:relative!important;inset:a
  document.querySelectorAll('.view-switch [data-view]').forEach(btn=>btn.addEventListener('click',()=>switchView(btn.dataset.view)));
  $('enterLimitless').onclick=()=>switchView('graphing');
  function openHomeDestination(target){
-  if(target==='calculator'){switchView('calculator');return;}
+  if(target==='calculator'||target==='games'){switchView(target);return;}
   switchView('graphing');
   if(target==='expressions'||target==='analysis'||target==='tools'){const tab=document.querySelector('.tab[data-tab=\"'+target+'\"]');if(tab)tab.click();}
  }
@@ -602,44 +866,41 @@ body.vertical-calc-mode #calcKeysView>button{position:relative!important;inset:a
  function buildCalcExplanation(expression, scope){
   const root=math.parse(expression),steps=[];
   const fmt=n=>{try{return math.format(n,{precision:10})}catch{return String(n)}};
-  const safe=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
   const visit=node=>{
    if(!node||!node.args)return;
    node.args.forEach(visit);
    if(node.isOperatorNode){
-    const left=node.args[0],right=node.args[1],leftVal=fmt(left.evaluate(scope)),rightVal=right?fmt(right.evaluate(scope)):'',result=fmt(node.evaluate(scope));
-    let line='',label='';
-    if(node.args.length===1){line=(node.op==='-'?'-':' + ')+leftVal+' = '+result;label='Apply the sign';}
-    else if(node.op==='+'){line=leftVal+' + '+rightVal+' = '+result;label='Add';}
-    else if(node.op==='-'){line=leftVal+' − '+rightVal+' = '+result;label='Subtract';}
-    else if(node.op==='*'){line=leftVal+' × '+rightVal+' = '+result;label='Multiply';}
-    else if(node.op==='/'){line=leftVal+' ÷ '+rightVal+' = '+result;label='Divide';}
-    else if(node.op==='^'){line=leftVal+'^'+rightVal+' = '+result;label='Evaluate the exponent';}
-    else if(node.op==='%'){line=leftVal+' mod '+rightVal+' = '+result;label='Find the remainder';}
-    else {line=node.toString()+' = '+result;label='Evaluate this part';}
-    steps.push({label,line,detail:node.op==='^'?'An exponent tells us how many times to use the base as a factor.':node.op==='/'?'Division asks how many groups of the divisor fit into the number.':node.op==='*'?'Multiplication is repeated addition.':node.op==='+'?'Combine the two amounts.':node.op==='-'?'Find the difference between the two amounts.':''});
+    const a=node.args[0],b=node.args[1],left=fmt(a.evaluate(scope)),right=b?fmt(b.evaluate(scope)):'';
+    const result=fmt(node.evaluate(scope));
+    const names={'+':'add','-':'subtract','*':'multiply','/':'divide','^':'raise','%':'find the remainder when dividing'};
+    if(node.args.length===1){steps.push('First, apply the unary '+(node.op==='-'?'negative sign':'positive sign')+' to '+left+' to get '+result+'.');}
+    else if(node.op==='^')steps.push('Next, raise '+left+' to the power of '+right+'. That means multiply '+left+' by itself '+right+' time(s), giving '+result+'.');
+    else if(node.op==='+')steps.push('Add '+left+' and '+right+'. The sum is '+result+'.');
+    else if(node.op==='-')steps.push('Subtract '+right+' from '+left+'. The difference is '+result+'.');
+    else if(node.op==='*')steps.push('Multiply '+left+' by '+right+'. The product is '+result+'.');
+    else if(node.op==='/')steps.push('Divide '+left+' by '+right+'. The quotient is '+result+'.');
+    else if(node.op==='%')steps.push('Divide '+left+' by '+right+' and keep the remainder: '+result+'.');
+    else steps.push('Evaluate '+node.toString()+' to get '+result+'.');
    } else if(node.isFunctionNode){
-    const args=node.args.map(a=>fmt(a.evaluate(scope))).join(', '),result=fmt(node.evaluate(scope));
-    steps.push({label:'Use the '+node.name+' function',line:node.name+'('+args+') = '+result,detail:'Substitute the value(s) into the function and evaluate.'});
+    steps.push('Evaluate the '+node.name+' function using '+node.args.map(a=>a.toString()).join(', ')+'. This gives '+fmt(node.evaluate(scope))+'.');
    }
   };
   visit(root);
-  const result=fmt(root.evaluate(scope));
-  let html='<div class="paper-work"><div class="paper-caption">WORK IT OUT ON PAPER</div><div class="paper-line"><span class="paper-number">Start</span><code>'+safe(expression)+'</code></div>';
-  if(!steps.length){html+='<div class="paper-note">This expression evaluates directly without a separate arithmetic operation.</div>';}
-  steps.forEach((step,i)=>{html+='<div class="paper-step"><div class="paper-step-label"><span class="paper-number">'+(i+1)+'</span>'+safe(step.label)+'</div><div class="paper-equation">'+safe(step.line)+'</div>'+(step.detail?'<div class="paper-note">'+safe(step.detail)+'</div>':'')+'</div>';});
-  html+='<div class="paper-final"><span>FINAL ANSWER</span><strong>'+safe(result)+'</strong></div></div>';
-  return html;
+  if(!steps.length)return 'This expression does not contain a basic arithmetic step to break down. The expression '+expression+' evaluates directly to '+fmt(root.evaluate(scope))+'.';
+  return 'Here is how this calculation works:\n\n'+steps.map((step,i)=>(i+1)+'. '+step).join('\n')+'\n\nSo the final answer is '+fmt(root.evaluate(scope))+'.';
  }
- function calculateView(){try{const expr=$('calcDisplayView').value.trim(),scope={ans:Number(lastAnswer)},value=math.evaluate(expr,scope);lastAnswer=typeof value==='number'?String(value):math.format(value);$('calcResultView').innerHTML='<span class="big">'+math.format(value,{precision:14})+'</span>';$('calcExplanationView').innerHTML=buildCalcExplanation(expr,scope)}catch(e){$('calcResultView').textContent='I could not read that expression. Check parentheses and operation symbols. '+e.message;$('calcExplanationView').textContent='I could not create the written work because the expression could not be evaluated. Check the symbols, parentheses, and function names, then try again.'}}
- $('toggleCalcExplanation').onclick=()=>{showCalcExplanation=!showCalcExplanation;$('calcExplanationBox').hidden=!showCalcExplanation;$('toggleCalcExplanation').textContent='Explanation: '+(showCalcExplanation?'Explanation: On':'Explanation: Off');$('toggleCalcExplanation').setAttribute('aria-pressed',String(showCalcExplanation))};
+ function calculateView(){try{const expr=$('calcDisplayView').value.trim(),scope={ans:Number(lastAnswer)},value=math.evaluate(expr,scope);lastAnswer=typeof value==='number'?String(value):math.format(value);$('calcResultView').innerHTML='<span class="big">'+math.format(value,{precision:14})+'</span>';$('calcExplanationView').textContent=buildCalcExplanation(expr,scope)}catch(e){$('calcResultView').textContent='I could not read that expression. Check parentheses and operation symbols. '+e.message;$('calcExplanationView').textContent='I could not create the steps because the expression could not be evaluated. Check the symbols, parentheses, and function names, then try again.'}}
+ function syncCalcExplanationToggle(){const label='Explanation: '+(showCalcExplanation?'On':'Off');['toggleCalcExplanation','toggleCalcExplanationHorizontal'].forEach(id=>{const b=$(id);if(b){b.textContent=label;b.setAttribute('aria-pressed',String(showCalcExplanation))}});$('calcExplanationBox').hidden=!showCalcExplanation;}
+ function flipCalcExplanation(){showCalcExplanation=!showCalcExplanation;syncCalcExplanationToggle()}
+ $('toggleCalcExplanation').onclick=flipCalcExplanation; $('toggleCalcExplanationHorizontal').onclick=flipCalcExplanation;
+ syncCalcExplanationToggle();
  let calcAngleMode='DEG',calcHistory=[]; $('angleModeBtn').onclick=()=>{calcAngleMode=calcAngleMode==='DEG'?'RAD':'DEG';$('angleModeBtn').textContent=calcAngleMode};
  $('undoCalcBtn').onclick=()=>{$('calcDisplayView').value=calcHistory.pop()??$('calcDisplayView').value.slice(0,-1)}; $('redoCalcBtn').onclick=()=>{};
  document.querySelectorAll('[data-keytab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-keytab]').forEach(x=>x.classList.remove('active'));b.classList.add('active')});
  $('exitDesmosMode').onclick=()=>{if(document.body.classList.contains('vertical-calc-mode'))$('toggleVerticalCalc').click()};
  $('calcKeysView').addEventListener('click',e=>{const key=e.target.dataset.key;if(key){calcHistory.push($('calcDisplayView').value);$('calcDisplayView').value+=key;$('calcDisplayView').focus()} });
  $('calcEqualsView').onclick=calculateView;$('calcEqualsBottomView').onclick=calculateView;
- $('calcClearView').onclick=()=>{$('calcDisplayView').value='';$('calcResultView').textContent='Your answer will appear here.';$('calcExplanationView').textContent='Enter a calculation and press Calculate to see the work written out step by step.'}; $('clearDesmosCalc').onclick=()=>$('calcClearView').click();
+ $('calcClearView').onclick=()=>{$('calcDisplayView').value='';$('calcResultView').textContent='Your answer will appear here.';$('calcExplanationView').textContent='Enter a calculation and press Calculate to see how it works.'}; $('clearCalcVertical').onclick=()=>$('calcClearView').click();
  $('calcBackView').onclick=()=>{calcHistory.push($('calcDisplayView').value);$('calcDisplayView').value=$('calcDisplayView').value.slice(0,-1)};
  $('calcDisplayView').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();calculateView()}});
  $('toggleVerticalCalc').onclick=async()=>{const enabled=!document.body.classList.contains('vertical-calc-mode');document.body.classList.toggle('vertical-calc-mode',enabled);$('toggleVerticalCalc').textContent=enabled?'↔ Exit fullscreen':'↕ Vertical fullscreen';$('profileCalcNote').textContent=enabled?'Limitless fullscreen calculator':'Choose vertical fullscreen for a Limitless fullscreen layout.';if(enabled){$('calcDisplayView').blur();try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen()}catch(err){/* CSS fullscreen remains available if browser fullscreen is blocked */}}else{try{if(document.fullscreenElement&&document.exitFullscreen)await document.exitFullscreen()}catch(err){}}};
@@ -703,6 +964,88 @@ body.vertical-calc-mode #calcKeysView>button{position:relative!important;inset:a
   $('levelWelcome').hidden=true;
  });
  renderExpressions();draw();
+ // Restore and apply the saved appearance preference.
+ const themeToggle=$('themeToggle');
+ let savedTheme='dark';
+ // v1.5.2: make dark mode the new default, replacing any older saved light-mode default once.
+ try{
+  if(localStorage.getItem('limitlessThemeDefaultVersion')!=='dark-default-1'){
+   localStorage.setItem('limitlessTheme','dark');
+   localStorage.setItem('limitlessThemeDefaultVersion','dark-default-1');
+  }
+  savedTheme=localStorage.getItem('limitlessTheme')||'dark';
+ }catch(e){savedTheme='dark'}
+ function applyTheme(theme){document.body.dataset.theme=theme;const light=theme==='light';themeToggle.textContent=light?'🌙 Dark mode':'☀️ Light mode';themeToggle.setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode');themeToggle.title=light?'Switch to dark mode':'Switch to light mode';try{localStorage.setItem('limitlessTheme',theme)}catch(e){} if(typeof draw==='function')draw();}
+ applyTheme(savedTheme);
+ themeToggle.addEventListener('click',()=>applyTheme(document.body.dataset.theme==='light'?'dark':'light'));
+
+ // Limitless Games: local adaptive practice, no account required.
+ const gameStoreKey='limitlessGameSkillStats_v1';
+ let gameStats={};try{gameStats=JSON.parse(localStorage.getItem(gameStoreKey)||'{}')||{}}catch(e){gameStats={}}
+ let gameRound=[],gameIndex=0,gameStartedAt=0,questionStartedAt=0,gameClock=null,gameElapsed=0,gameCorrect=0,gamePenaltyMs=0,gameCompleted=0;
+ const skillNames={counting:'Counting',addition:'Addition',subtraction:'Subtraction',multiplication:'Multiplication',division:'Division',fractions:'Fractions',decimals:'Decimals',percent:'Percentages',ratios:'Ratios',integers:'Integers',algebra:'Algebra',slope:'Slope',powers:'Powers',quadratics:'Quadratics',trig:'Trigonometry',logs:'Logarithms',derivatives:'Derivatives',limits:'Limits',integrals:'Integrals',probability:'Probability',sequences:'Sequences'};
+ const gameRand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+ function gameSaveStats(){try{localStorage.setItem(gameStoreKey,JSON.stringify(gameStats))}catch(e){}}
+ // Every selected learning level has its own topic mix and number difficulty.
+ const levelGamePlans={
+  k:{skills:['counting','addition'],min:1,max:5},
+  g1:{skills:['addition','subtraction'],min:1,max:20},
+  g2:{skills:['addition','subtraction','counting'],min:10,max:100},
+  g3:{skills:['addition','subtraction','multiplication','division'],min:2,max:10},
+  g4:{skills:['multiplication','division','fractions','addition'],min:3,max:12},
+  g5:{skills:['fractions','decimals','multiplication','division'],min:2,max:20},
+  g6:{skills:['algebra'],min:2,max:12},
+  g7:{skills:['algebra'],min:2,max:12},
+  g8:{skills:['algebra'],min:2,max:12},
+  g9:{skills:['algebra'],min:2,max:12},
+  g10:{skills:['algebra'],min:2,max:12},
+  g11:{skills:['algebra'],min:2,max:12},
+  g12:{skills:['algebra'],min:2,max:12},
+  college:{skills:['algebra'],min:2,max:12},
+  beyond:{skills:['algebra'],min:2,max:12},
+  casual:{skills:['addition','subtraction','multiplication','division','percent','fractions'],min:2,max:25}
+ };
+ function gamePlan(){return levelGamePlans[activeProfile?.id]||levelGamePlans.casual}
+ function gameLevelSkills(){return gamePlan().skills}
+ function makeGameQuestion(skill){let a,b,c,question,answer;const plan=gamePlan(),lo=plan.min,hi=plan.max;
+  if(skill==='counting'){a=gameRand(lo,hi);b=gameRand(1,5);question=`What number comes ${b} after ${a}?`;answer=a+b}
+  else if(skill==='addition'){a=gameRand(lo,hi);b=gameRand(lo,hi);question=`${a} + ${b} = ?`;answer=a+b}
+  else if(skill==='subtraction'){a=gameRand(lo,hi);b=gameRand(lo,a);question=`${a} − ${b} = ?`;answer=a-b}
+  else if(skill==='multiplication'){a=gameRand(2,hi);b=gameRand(2,Math.min(12,hi));question=`${a} × ${b} = ?`;answer=a*b}
+  else if(skill==='division'){b=gameRand(2,Math.min(12,hi));answer=gameRand(2,Math.min(12,hi));a=b*answer;question=`${a} ÷ ${b} = ?`}
+  else if(skill==='fractions'){const choices=[[10,2,'half'],[20,4,'one quarter'],[30,2,'half'],[40,4,'one quarter'],[50,2,'half'],[100,4,'one quarter']];const v=choices[gameRand(0,choices.length-1)];question=`What is ${v[2]} of ${v[0]}?`;answer=v[0]/v[1]}
+  else if(skill==='decimals'){a=gameRand(10,hi*10)/10;b=gameRand(10,hi*10)/10;question=`${a.toFixed(1)} + ${b.toFixed(1)} = ?`;answer=Number((a+b).toFixed(1))}
+  else if(skill==='percent'){a=gameRand(2,10)*10;b=[10,25,50][gameRand(0,2)];question=`What is ${b}% of ${a}?`;answer=a*b/100}
+  else if(skill==='ratios'){a=gameRand(2,lo+5);b=gameRand(2,8);c=gameRand(2,8);question=`The ratio is ${a}:${b}. If the first part becomes ${a*c}, what is the second part?`;answer=b*c}
+  else if(skill==='integers'){a=gameRand(-hi,hi);b=gameRand(-hi,hi);question=`${a} ${b<0?'−':'+'} ${Math.abs(b)} = ?`;answer=a+b}
+  else if(skill==='algebra'){
+   const kind=gameRand(0,3),x=gameRand(2,12),n=gameRand(2,12);
+   if(kind===0){c=x+n;question=`Solve for x: ${n} + x = ${c}`;answer=x}
+   else if(kind===1){c=x-n;question=`Solve for x: x − ${n} = ${c}`;answer=x}
+   else if(kind===2){c=n*x;question=`Solve for x: ${n} × x = ${c}`;answer=x}
+   else {c=n*x;question=`Solve for x: x ÷ ${n} = ${x}`;answer=c}
+  }
+  else if(skill==='slope'){a=gameRand(1,5);b=gameRand(1,5);c=gameRand(1,4);const d=[1,2][gameRand(0,1)];question=`A line rises ${c*d} and runs ${d}. What is its slope?`;answer=c}
+  else if(skill==='powers'){a=gameRand(2,5);b=2;question=`${a}² = ?`;answer=a*a}
+  else if(skill==='quadratics'){a=gameRand(1,5);b=gameRand(1,5);question=`If x = ${a}, what is x² + ${b}?`;answer=a*a+b}
+  else if(skill==='trig'){const vals=[['sin(30°)',0.5],['cos(60°)',0.5],['sin(90°)',1],['cos(0°)',1],['tan(45°)',1]];[question,answer]=vals[gameRand(0,vals.length-1)];question+=' = ?'}
+  else if(skill==='logs'){a=gameRand(2,5);b=gameRand(2,4);question=`log${a}(${Math.pow(a,b)}) = ?`;answer=b}
+  else if(skill==='derivatives'){a=gameRand(1,3);b=2;question=`If f(x) = x², what is f′(${a})?`;answer=2*a}
+  else if(skill==='limits'){a=gameRand(1,5);b=gameRand(1,5);question=`As x approaches ${a}, what does x + ${b} approach?`;answer=a+b}
+  else if(skill==='integrals'){a=gameRand(1,5);b=gameRand(1,5);question=`A rectangle is ${a} wide and ${b} high. What is its area?`;answer=a*b}
+  else if(skill==='probability'){const vals=[[1,2,50],[1,4,25],[3,4,75]];const v=vals[gameRand(0,2)];question=`What is ${v[0]}/${v[1]} as a percent?`;answer=v[2]}
+  else {a=gameRand(2,hi);b=gameRand(2,5);question=`What is the next term: ${a}, ${a*b}, ${a*b*b}, ...?`;answer=a*b*b*b}
+  return {skill,question,answer:String(answer)};
+ }
+ function weightedSkill(){const eligible=gameLevelSkills();let best=eligible[gameRand(0,eligible.length-1)],bestWeight=-1;eligible.forEach(k=>{const st=gameStats[k]||{wrong:0,slow:0,seen:0};const w=1+st.wrong*2.4+st.slow*1.2-Math.min(st.seen*.08,1.5)+Math.random()*.7;if(w>bestWeight){bestWeight=w;best=k}});return best}
+ function gameFormatTime(ms){const t=ms/1000,m=Math.floor(t/60),sec=(t%60).toFixed(1).padStart(4,'0');return String(m).padStart(2,'0')+':'+sec}
+ function renderGameInsights(){const keys=Object.keys(gameStats).filter(k=>gameStats[k]?.seen).sort((a,b)=>{const x=gameStats[a],y=gameStats[b];return ((y.wrong*2+y.slow)/y.seen)-((x.wrong*2+x.slow)/x.seen)}).slice(0,4);$('skillInsights').innerHTML=keys.length?keys.map(k=>{const st=gameStats[k],pct=Math.round(((st.wrong+st.slow*.5)/Math.max(1,st.seen))*100);return `<div class="skill-row"><span>${skillNames[k]||k}</span><span>${pct}% challenge score · ${st.seen} questions</span></div>`}).join(''):'<div class="skill-empty">Play a round to start building your personal skill profile.</div>';const best=(()=>{try{return localStorage.getItem('limitlessQuickFireBest')||''}catch(e){return ''}})();$('gameBestTime').textContent=best?gameFormatTime(Number(best)):'—';$('gamesLevelLabel').textContent='YOUR LEVEL · '+(activeProfile?.name||'CASUAL').toUpperCase()}
+ function showGameQuestion(){const q=gameRound[gameIndex];$('gameProgress').textContent=`QUESTION ${gameIndex+1} OF ${gameRound.length}`;$('gameProgressBar').style.width=((gameCompleted/gameRound.length)*100)+'%';$('questionSkill').textContent=skillNames[q.skill].toUpperCase();$('questionPrompt').textContent=q.question;$('gameAnswer').value='';$('answerFeedback').className='answer-feedback';$('answerFeedback').textContent='Press Enter or Submit when you’re ready.';questionStartedAt=performance.now();questionCounted=false;$('gameAnswer').focus()}
+ function startGameRound(){gameRound=Array.from({length:10},()=>({...makeGameQuestion(weightedSkill()),retried:false}));gameIndex=0;gameCorrect=0;gameCompleted=0;gamePenaltyMs=0;gameElapsed=0;gameStartedAt=performance.now();questionStartedAt=gameStartedAt;questionCounted=false;$('gameResults').hidden=true;$('gamePlay').hidden=false;showGameQuestion();clearInterval(gameClock);gameClock=setInterval(()=>{$('gameTimer').textContent=gameFormatTime(performance.now()-gameStartedAt+gamePenaltyMs)},50)}
+ function finishGameRound(){clearInterval(gameClock);const total=performance.now()-gameStartedAt+gamePenaltyMs;$('gameProgressBar').style.width='100%';$('gamePlay').hidden=true;$('gameResults').hidden=false;$('resultTime').textContent=gameFormatTime(total);const scorePct=Math.round(gameCorrect/10*100);$('resultScore').textContent=`${gameCorrect} / 10 correct · ${scorePct}%`;$('resultTitle').textContent=gameCorrect===10?'Perfect run!':gameCorrect>=8?'Fantastic work!':gameCorrect>=5?'Nice effort!':'Keep practicing!';$('resultSummary').textContent=`Your score: ${gameCorrect}/10 (${scorePct}%). Missed questions returned later in the round. Time penalties added: ${gamePenaltyMs/1000} seconds. Your practice profile has been updated.`;let old='';try{old=localStorage.getItem('limitlessQuickFireBest')||'';if(gameCorrect===10&&(!old||total<Number(old)))localStorage.setItem('limitlessQuickFireBest',String(total))}catch(e){}renderGameInsights()}
+ $('gameAnswerForm').addEventListener('submit',e=>{e.preventDefault();if($('gamePlay').hidden)return;const q=gameRound[gameIndex],raw=$('gameAnswer').value.trim(),elapsed=performance.now()-questionStartedAt;const st=gameStats[q.skill]||(gameStats[q.skill]={wrong:0,slow:0,seen:0});if(!questionCounted){st.seen++;questionCounted=true}let correct=false;if(q.skill==='fractions'){const norm=v=>{if(v==='1')return 1;const m=v.match(/^(-?\d+)\s*\/\s*(\d+)$/);if(!m)return null;return Number(m[1])/Number(m[2])};correct=norm(raw)!==null&&Math.abs(norm(raw)-norm(q.answer))<1e-9}else correct=raw!==''&&Number.isFinite(Number(raw))&&Math.abs(Number(raw)-Number(q.answer))<1e-9;if(correct){gameCorrect++;gameCompleted++;if(elapsed>8500)st.slow++;$('answerFeedback').className='answer-feedback good';$('answerFeedback').textContent='✓ Correct! Progress unlocked.';gameSaveStats();gameIndex++;setTimeout(()=>{if(gameIndex>=gameRound.length||gameCompleted>=gameRound.length)finishGameRound();else showGameQuestion()},260)}else{st.wrong++;gameSaveStats();$('answerFeedback').className='answer-feedback bad';if(gameIndex===gameRound.length-1){gamePenaltyMs+=3000;gameCompleted++;$('answerFeedback').textContent='Not quite — final-question penalty: +3 seconds. Moving on!';}else if(!q.retried){q.retried=true;gameRound.splice(gameIndex,1);gameRound.push(q);$('answerFeedback').textContent='Not quite — we’ll come back to this one later. Next question!';}else{gamePenaltyMs+=3000;gameCompleted++;$('answerFeedback').textContent='Still tricky — +3 seconds penalty. Moving on!';}renderGameInsights();setTimeout(()=>{gameIndex++;if(gameIndex>=gameRound.length||gameCompleted>=gameRound.length)finishGameRound();else showGameQuestion()},650)}});
+ $('startQuickFire').addEventListener('click',startGameRound);$('playAgain').addEventListener('click',startGameRound);$('backToGames').addEventListener('click',()=>{switchView('games');$('gameResults').hidden=true});$('quitGame').addEventListener('click',()=>{clearInterval(gameClock);$('gamePlay').hidden=true;switchView('games')});renderGameInsights();
+
 })();
 </script>
 </body>
