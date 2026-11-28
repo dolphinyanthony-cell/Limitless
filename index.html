@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Limitless v2.3.3 — Solve for X</title>
+<title>Limitless v2.3.4 — Solve for Any Variable</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/mathjs@13.2.0/lib/browser/math.js"></script>
 <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
@@ -597,6 +597,26 @@ body[data-view="games"] .games-footnote{display:none}
  body[data-view="games"] .game-play,body[data-view="games"] .game-results,body[data-view="games"] .race-screen{max-height:none}
 }
 
+/* v2.5.3 — pre-entry confirmation for Testing Mode */
+#testingModeConfirm{position:fixed;inset:0;z-index:5000;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(5,12,24,.88);backdrop-filter:blur(8px);}
+#testingModeConfirm.show{display:flex!important}
+.testing-confirm-card{width:min(560px,100%);padding:clamp(24px,5vw,42px);border:1px solid #385273;border-radius:22px;background:linear-gradient(145deg,#172942,#0d1829);color:#f4f7ff;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,.45)}
+.testing-confirm-icon{width:64px;height:64px;margin:0 auto 18px;display:grid;place-items:center;border-radius:18px;background:#233d5e;font-size:32px}
+.testing-confirm-card h1{margin:0 0 12px;font-size:clamp(25px,4vw,34px);color:#fff}
+.testing-confirm-card p{margin:10px auto;max-width:440px;color:#d3deed;line-height:1.65}
+.testing-confirm-warning{margin:20px 0!important;padding:14px 16px;border:1px solid #8b6b36;border-radius:12px;background:rgba(180,125,35,.13);color:#ffe2a8!important;font-size:14px}
+.testing-confirm-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:24px}
+.testing-confirm-actions button{min-width:170px;padding:13px 18px;border-radius:10px;font-weight:800;cursor:pointer}
+#confirmEnterTesting{border:0;background:#62a7ff;color:#071629}
+#cancelEnterTesting{border:1px solid #526781;background:#1b2b42;color:#f4f7ff}
+@media(max-width:520px){.testing-confirm-actions{flex-direction:column}.testing-confirm-actions button{width:100%}}
+
+/* v2.5.4 — confirmation before leaving Testing Mode */
+#exitTestingModeConfirm{position:fixed;inset:0;z-index:5100;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(5,12,24,.9);backdrop-filter:blur(8px)}
+#exitTestingModeConfirm.show{display:flex!important}
+#confirmLeaveTesting{border:0;background:#e0a34b;color:#241605}
+#cancelLeaveTesting{border:1px solid #526781;background:#1b2b42;color:#f4f7ff}
+
 /* Limitless Testing Mode: calculator-only, with no learning explanations. */
 .testing-mode-bar{display:none}
 body.testing-mode header,body.testing-mode .mode-bar{display:none!important}
@@ -1000,19 +1020,47 @@ body[data-view="practice"] main,body[data-view="practice"] .home-screen,body[dat
 @media(max-width:760px){.practice-hero{align-items:flex-start;flex-direction:column}.practice-progress{width:100%;display:flex;align-items:center;justify-content:center;gap:10px}.practice-progress strong{font-size:23px}.practice-lessons,.practice-lab{grid-template-columns:1fr}.practice-screen{padding:16px 12px 30px}}
 
 
-/* Solve for X workspace */
-.solve-x-screen{display:none;min-height:calc(100vh - 108px);padding:clamp(18px,3vw,34px);overflow:auto;background:var(--bg)}
+/* Solve for Variable: give the explanation a real, generous scroll area */
+.solve-x-screen{display:none;min-height:calc(100vh - 108px);height:auto;padding:clamp(18px,3vw,34px);overflow:visible;background:var(--bg)}
+.solve-x-inner{width:100%;height:auto;min-height:0;max-width:1050px;margin:0 auto;display:flex;flex-direction:column;gap:0}
+.solve-x-hero{flex:0 0 auto;padding:clamp(20px,4vw,34px);border:1px solid var(--line);border-radius:20px;background:linear-gradient(135deg,#14263d,#101a2b);margin-bottom:4px}
+.solve-x-inner>.solve-x-card:first-of-type{flex:0 0 auto}
+#solveXResult{display:block;flex:0 0 auto;min-height:0;overflow:visible}
+#solveXResult>.eyebrow,#solveXResult>.solve-x-answer{display:block}
+#solveXResult .solve-x-steps{display:grid;gap:10px;max-height: min(55vh, 520px);min-height:240px;overflow-y:scroll;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:8px 12px 12px 0;scrollbar-gutter:stable;}
+#solveXResult .solve-x-message{display:block}
 body[data-view="solver"] .solve-x-screen{display:block}
 body[data-view="solver"] main,body[data-view="solver"] .home-screen,body[data-view="solver"] .games-screen,body[data-view="solver"] .practice-screen,body[data-view="solver"] .test-center,body[data-view="solver"] #testingModeBar{display:none!important}
-.solve-x-inner{max-width:1050px;margin:0 auto}
-.solve-x-hero{padding:clamp(20px,4vw,34px);border:1px solid var(--line);border-radius:20px;background:linear-gradient(135deg,#14263d,#101a2b);margin-bottom:18px}
-.solve-x-hero h1{font-size:clamp(30px,5vw,48px);margin:8px 0}.solve-x-hero p{color:#b5c7dc;max-width:680px;line-height:1.6;margin:0}
-.solve-x-card{background:var(--panel, #111d30);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,24px);margin:14px 0}
-.solve-x-input-row{display:flex;gap:10px;flex-wrap:wrap}.solve-x-input-row input{flex:1;min-width:220px;padding:15px 16px;border:1px solid var(--line);border-radius:11px;background:var(--input-bg,#091321);color:var(--text);font-size:clamp(18px,3vw,24px);font-weight:750}
-.solve-x-input-row button{min-width:140px}.solve-x-examples{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.solve-x-examples button{border:1px solid var(--line);border-radius:9px;padding:9px 12px;background:transparent;color:var(--text);cursor:pointer}
-.solve-x-answer{font-size:clamp(28px,5vw,42px);font-weight:900;color:var(--green,#65e6b0);margin:10px 0}.solve-x-steps{display:grid;gap:10px;counter-reset:step}.solve-x-step{padding:13px 15px;border:1px solid var(--line);border-radius:11px;background:rgba(120,150,190,.07);line-height:1.55}.solve-x-step b{display:block;color:var(--cyan,#42e8ff);font-size:11px;letter-spacing:.08em;margin-bottom:4px}.solve-x-message{color:var(--muted);line-height:1.5;margin-top:10px}.solve-x-screen .eyebrow{letter-spacing:.12em}
-@media(max-width:700px){.solve-x-input-row{display:grid}.solve-x-input-row input,.solve-x-input-row button{width:100%;min-width:0}}
+.solve-x-card{background:var(--panel,#111d30);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,24px);margin:14px 0}
+.solve-x-input-row{display:flex;gap:10px;flex-wrap:wrap}
+.solve-x-input-row input{flex:1;min-width:220px;padding:15px 16px;border:1px solid var(--line);border-radius:11px;background:var(--input-bg,#091321);color:var(--text);font-size:clamp(18px,3vw,24px);font-weight:750}
+.solve-x-input-row button{min-width:140px}
+.solve-x-examples{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.solve-x-examples button{border:1px solid var(--line);border-radius:9px;padding:9px 12px;background:transparent;color:var(--text);cursor:pointer}
+.solve-x-answer{font-size:clamp(28px,5vw,42px);font-weight:900;color:var(--green,#65e6b0);margin:10px 0}
+.solve-x-step{padding:13px 15px;border:1px solid var(--line);border-radius:11px;background:rgba(120,150,190,.07);line-height:1.55}
+.solve-x-step b{display:block;color:var(--cyan,#42e8ff);font-size:11px;letter-spacing:.08em;margin-bottom:4px}
+.solve-x-message{color:var(--muted);line-height:1.5;margin-top:10px}
+.solve-x-screen .eyebrow{letter-spacing:.12em}
+@media(max-width:700px){.solve-x-screen{min-height:calc(100dvh - 88px);height:auto;padding:14px;overflow:visible}.solve-x-hero{padding:16px}.solve-x-hero h1{font-size:28px}.solve-x-inner>.solve-x-card:first-of-type{padding:14px}.solve-x-input-row{display:grid}.solve-x-input-row input,.solve-x-input-row button{width:100%;min-width:0}#solveXResult .solve-x-steps{max-height:55dvh;min-height:240px}}
 
+/* v2.3.7: Do not trap the solution inside a tiny nested scroll region.
+   Let the whole solver page grow naturally so every explanation step is reachable. */
+html:has(body[data-view="solver"]),
+body[data-view="solver"]{height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important}
+body[data-view="solver"] .solve-x-screen{height:auto!important;min-height:100vh!important;max-height:none!important;overflow:visible!important}
+body[data-view="solver"] .solve-x-inner{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+body[data-view="solver"] #solveXResult{height:auto!important;max-height:none!important;overflow:visible!important}
+body[data-view="solver"] #solveXResult .solve-x-steps{height:auto!important;max-height:none!important;min-height:0!important;overflow:visible!important;overscroll-behavior:auto!important;touch-action:auto!important}
+
+/* v2.5.1: Keep the AI test creator and all Test Center controls reachable by scrolling. */
+body[data-view="testcenter"]{height:100vh!important;min-height:100vh!important;overflow:hidden!important}
+body[data-view="testcenter"] .test-center{display:block!important;position:fixed!important;top:108px!important;right:0!important;bottom:0!important;left:0!important;height:auto!important;min-height:0!important;max-height:none!important;overflow-x:hidden!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior-y:contain!important;padding:18px 22px 56px!important;scrollbar-gutter:stable}
+body[data-view="testcenter"] .test-center-inner{min-height:100%;padding-bottom:30px}
+body[data-view="testcenter"] .tc-card{overflow:visible}
+body[data-view="testcenter"] #tcTestPrompt{min-height:110px;resize:vertical}
+@media(max-width:850px){body[data-view="testcenter"] .test-center{top:calc(60px + 82px)!important;padding:14px 12px 48px!important}}
+@media(max-width:480px){body[data-view="testcenter"] .test-center{top:calc(60px + 96px)!important;padding:10px 9px 42px!important}}
 </style>
 </head>
 <body data-view="home">
@@ -1033,7 +1081,33 @@ body[data-view="solver"] main,body[data-view="solver"] .home-screen,body[data-vi
  <div class="header-actions"><span class="status">● ENGINE READY</span><span class="status">v2.3.3</span><button class="ghost optional" id="examplesBtn">Examples</button><button class="ghost optional" id="helpBtn">Help</button><button class="primary" id="saveBtn">Export graph</button></div>
  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch theme">☀️ Light mode</button>
 </header>
-<nav class="mode-bar" aria-label="Limitless modes"><div class="mode-bar-label">MODES</div><div class="view-switch"><button data-view="home">Home</button><button data-view="calculator">Calculator</button><button data-view="solver">Solve for X</button><button data-view="graphing" class="active">Graphing</button><button data-view="games">Games</button><button data-view="practice">Practice</button><button data-view="testing">Testing Mode</button><button data-view="testcenter">Test Center</button></div><div class="profile-picker"><label for="learningProfile">MY LEVEL</label><select id="learningProfile" aria-label="Choose your learning level" title="Choose your learning level"><option value="k">Kindergarten</option><option value="g1">Grade 1</option><option value="g2">Grade 2</option><option value="g3">Grade 3</option><option value="g4">Grade 4</option><option value="g5">Grade 5</option><option value="g6">Grade 6</option><option value="g7">Grade 7</option><option value="g8">Grade 8</option><option value="g9">Grade 9</option><option value="g10">Grade 10</option><option value="g11">Grade 11</option><option value="g12">Grade 12</option><option value="college">College</option><option value="beyond">Beyond College</option><option value="casual">Casual</option></select></div><div class="mode-bar-note">Your level changes examples and explanations</div></nav>
+<nav class="mode-bar" aria-label="Limitless modes"><div class="mode-bar-label">MODES</div><div class="view-switch"><button data-view="home">Home</button><button data-view="calculator">Calculator</button><button data-view="solver">Solve for Variable</button><button data-view="graphing" class="active">Graphing</button><button data-view="games">Games</button><button data-view="practice">Practice</button><button data-view="testing">Testing Mode</button><button data-view="testcenter">Test Center</button></div><div class="profile-picker"><label for="learningProfile">MY LEVEL</label><select id="learningProfile" aria-label="Choose your learning level" title="Choose your learning level"><option value="k">Kindergarten</option><option value="g1">Grade 1</option><option value="g2">Grade 2</option><option value="g3">Grade 3</option><option value="g4">Grade 4</option><option value="g5">Grade 5</option><option value="g6">Grade 6</option><option value="g7">Grade 7</option><option value="g8">Grade 8</option><option value="g9">Grade 9</option><option value="g10">Grade 10</option><option value="g11">Grade 11</option><option value="g12">Grade 12</option><option value="college">College</option><option value="beyond">Beyond College</option><option value="casual">Casual</option></select></div><div class="mode-bar-note">Your level changes examples and explanations</div></nav>
+<section id="testingModeConfirm" role="dialog" aria-modal="true" aria-labelledby="testingConfirmTitle" aria-describedby="testingConfirmDescription">
+ <div class="testing-confirm-card">
+  <div class="testing-confirm-icon" aria-hidden="true">📝</div>
+  <div class="eyebrow">LIMITLESS · TESTING MODE</div>
+  <h1 id="testingConfirmTitle">Are you sure you want to enter Testing Mode?</h1>
+  <p id="testingConfirmDescription">Testing Mode opens a focused calculator and drawing workspace.</p>
+  <p class="testing-confirm-warning"><strong>Important:</strong> When teacher notifications are added, your teacher will be notified if you leave Testing Mode. Teacher notifications are not active yet.</p>
+  <div class="testing-confirm-actions">
+   <button type="button" id="confirmEnterTesting">Continue to Testing Mode</button>
+   <button type="button" id="cancelEnterTesting">Go Back</button>
+  </div>
+ </div>
+</section>
+<section id="exitTestingModeConfirm" role="dialog" aria-modal="true" aria-labelledby="exitTestingConfirmTitle" aria-describedby="exitTestingConfirmDescription">
+ <div class="testing-confirm-card">
+  <div class="testing-confirm-icon" aria-hidden="true">⚠️</div>
+  <div class="eyebrow">LIMITLESS · TESTING MODE</div>
+  <h1 id="exitTestingConfirmTitle">Are you sure you want to leave Testing Mode?</h1>
+  <p id="exitTestingConfirmDescription">Your teacher will be notified.</p>
+  <p class="testing-confirm-warning"><strong>Important:</strong> Teacher notifications are not active yet. This is a preview of the warning that will appear when that feature is added.</p>
+  <div class="testing-confirm-actions">
+   <button type="button" id="confirmLeaveTesting">Yes, Leave Testing Mode</button>
+   <button type="button" id="cancelLeaveTesting">Stay in Testing Mode</button>
+  </div>
+ </div>
+</section>
 <div id="testingModeBar" class="testing-mode-bar" aria-label="Testing Mode controls">
  <strong>LIMITLESS · TESTING MODE</strong>
  <div class="testing-mode-actions">
@@ -1068,7 +1142,7 @@ body[data-view="solver"] main,body[data-view="solver"] .home-screen,body[data-vi
     <button class="home-destination" data-home-target="analysis"><span class="dest-icon">∫</span><strong>Analysis</strong><small>Derivatives, integrals, and roots</small></button>
     <button class="home-destination" data-home-target="tools"><span class="dest-icon">⚙</span><strong>Tools</strong><small>Explore the built-in math tools</small></button>
     <button class="home-destination" data-home-target="calculator"><span class="dest-icon">⌗</span><strong>Calculator</strong><small>Scientific calculations in fullscreen</small></button>
-    <button class="home-destination" data-home-target="solver"><span class="dest-icon">x = ?</span><strong>Solve for X</strong><small>Find unknown values and see every step</small></button>
+    <button class="home-destination" data-home-target="solver"><span class="dest-icon">x = ?</span><strong>Solve for Any Variable</strong><small>Find unknown values and see every step</small></button>
     <button class="home-destination" data-home-target="games"><span class="dest-icon">⚡</span><strong>Games</strong><small>Beat the clock with smart math challenges</small></button>
     <button class="home-destination" data-home-target="testing"><span class="dest-icon">⌗</span><strong>Testing Mode</strong><small>A clean calculator with no explanations</small></button>
     <button class="home-destination" data-home-target="testcenter"><span class="dest-icon">📝</span><strong>Test Center</strong><small>Teacher- and parent-created tests</small></button>
@@ -1092,7 +1166,7 @@ body[data-view="solver"] main,body[data-view="solver"] .home-screen,body[data-vi
     <div class="game-stats"><div><small>BEST TIME</small><strong id="gameBestTime">—</strong></div><div><small>QUESTIONS</small><strong id="gameSelectedCount">10</strong></div><div><small>MODE</small><strong id="gameSelectedMode">Adaptive</strong></div></div>
     <button class="primary game-start" id="startQuickFire">START CHALLENGE →</button>
    </article>
-   <article class="race-card"><div class="game-card-top"><span class="game-icon">🏎️</span><span class="game-kicker">NEW · CPU RACE</span><span class="game-pill">SOLO RACING</span></div><h2>Limitless Racing</h2><p>Race against computer drivers! Every correct answer pushes your car forward. Get enough answers right to reach the finish line first.</p><label style="display:grid;gap:6px;margin:16px 0"><small style="color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.08em">CPU DIFFICULTY</small><select id="raceDifficulty" class="game-setting-select"><option value="beginner">Beginner</option><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option><option value="expert">Expert</option><option value="champion">Champion</option><option value="nightmare">☠ Nightmare — Almost Impossible</option></select></label><div class="game-stats"><div><small>RACERS</small><strong>4 cars</strong></div><div><small>TRACK</small><strong>1 lap</strong></div><div><small>CONTROL</small><strong>Math answers</strong></div></div><button class="primary game-start" id="startRace">START RACE →</button></article>
+   <article class="race-card"><div class="game-card-top"><span class="game-icon">🏎️</span><span class="game-kicker">NEW · CPU RACE</span><span class="game-pill">SOLO RACING</span></div><h2>Limitless Racing</h2><p>Race against computer drivers! Every correct answer pushes your car forward. Get enough answers right to reach the finish line first.</p><label style="display:grid;gap:6px;margin:16px 0"><small style="color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.08em">CPU DIFFICULTY</small><select id="raceDifficulty" class="game-setting-select"><option value="beginner">Beginner</option><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option><option value="expert">Expert</option><option value="champion">Champion</option><option value="nightmare">☠ Nightmare — Almost Impossible (10+ questions)</option></select></label><div class="game-stats"><div><small>RACERS</small><strong>4 cars</strong></div><div><small>TRACK</small><strong>1 lap</strong></div><div><small>CONTROL</small><strong>Math answers</strong></div></div><button class="primary game-start" id="startRace">START RACE →</button></article>
    </div>
    <aside class="game-side-panel">
     <article class="game-card smart-card"><div class="game-card-top"><span class="game-icon">🧠</span><span class="game-kicker">PERSONALIZED PRACTICE</span></div><h2>It learns what you find tricky.</h2><p>Limitless keeps track of which skill types you miss or take longer to answer, then gives those skills more practice.</p><div class="skill-list" id="skillInsights"><div class="skill-empty">Play a round to start building your personal skill profile.</div></div></article>
@@ -1126,6 +1200,13 @@ body[data-view="solver"] main,body[data-view="solver"] .home-screen,body[data-vi
   <p class="tc-muted">Create custom tests, decide which individual questions allow a calculator, and let students take them here.</p>
   <div class="tc-grid">
    <article class="tc-card"><h2 style="margin-top:0">👩‍🏫 Teacher / Parent</h2><p class="tc-muted">Build a test and choose calculator access question by question.</p>
+    <section class="tc-card" style="margin:14px 0;padding:16px;border:1px solid var(--border,rgba(128,128,128,.3))" aria-label="Describe a test to generate">
+     <h3 style="margin:0 0 6px">✨ Create a test from a description</h3>
+     <p class="tc-muted" style="margin:0 0 10px">Describe the grade, topic, number of questions, question type, and calculator rules. Limitless will build a draft you can review and edit.</p>
+     <div class="tc-field"><label for="tcTestPrompt">WHAT TEST DO YOU WANT?</label><textarea id="tcTestPrompt" rows="4" placeholder="Example: Make a 15-question 7th grade algebra test about solving equations with variables on both sides. Make questions 1–3 multiple choice. Allow calculators on questions 4–7 only. Add one 5-point bonus question."></textarea></div>
+     <div class="tc-actions"><button class="primary" type="button" id="tcGenerateTest">✨ GENERATE TEST</button></div>
+     <div id="tcGenerateStatus" class="tc-muted" aria-live="polite" style="margin-top:9px"></div>
+    </section>
     <div class="tc-field"><label for="tcTestTitle">TEST NAME</label><input id="tcTestTitle" placeholder="e.g. Fractions Quiz"></div>
     <div class="tc-field"><label for="tcTestInstructions">INSTRUCTIONS (OPTIONAL)</label><textarea id="tcTestInstructions" rows="2" placeholder="Read each question carefully..."></textarea></div>
     <label class="tc-lock-setting"><input id="tcLockMode" type="checkbox" checked><span><strong>Enable locked mode</strong><small>When enabled, students cannot leave the test or switch to other Limitless sections until they submit it. Turn this off to allow normal navigation during the test.</small></span></label>
@@ -1181,12 +1262,12 @@ body[data-view="solver"] main,body[data-view="solver"] .home-screen,body[data-vi
  </div>
 </section>
 
-<section class="solve-x-screen" id="solveXScreen" aria-label="Solve for X">
+<section class="solve-x-screen" id="solveXScreen" aria-label="Solve for Any Variable">
  <div class="solve-x-inner">
-  <div class="solve-x-hero"><div class="eyebrow">LIMITLESS · EQUATION SOLVER</div><h1>Find what the variable equals.</h1><p>Enter an equation with one unknown variable. Limitless will solve it and show the steps, so you can understand how to get the answer.</p></div>
-  <article class="solve-x-card"><h2 style="margin:0 0 8px">Enter an equation</h2><p class="solve-x-message" style="margin:0 0 14px">Use <b>x</b> as the unknown. Try addition, subtraction, multiplication, division, and parentheses.</p>
-   <form id="solveXForm" class="solve-x-input-row"><input id="solveXEquation" autocomplete="off" spellcheck="false" value="2 + x = 4" aria-label="Equation to solve"><button class="primary" type="submit">SOLVE FOR X →</button></form>
-   <div class="solve-x-examples"><button type="button" data-solve-example="2 + x = 4">2 + x = 4</button><button type="button" data-solve-example="7 + 7x = 91">7 + 7x = 91</button><button type="button" data-solve-example="3x - 5 = 16">3x − 5 = 16</button><button type="button" data-solve-example="2(x + 3) = 14">2(x + 3) = 14</button></div>
+  <div class="solve-x-hero"><div class="eyebrow">LIMITLESS · EQUATION SOLVER</div><h1>Solve for any variable.</h1><p>Enter an equation with one unknown variable — x, y, z, a, b, or another letter. Limitless will solve it and show the steps.</p></div>
+  <article class="solve-x-card"><h2 style="margin:0 0 8px">Enter an equation</h2><p class="solve-x-message" style="margin:0 0 14px">Use any single letter as the unknown. Try addition, subtraction, multiplication, division, and parentheses.</p>
+   <form id="solveXForm" class="solve-x-input-row"><input id="solveXEquation" autocomplete="off" spellcheck="false" value="2 + x = 4" aria-label="Equation to solve"><button class="primary" type="submit">SOLVE →</button></form>
+   <div class="solve-x-examples"><button type="button" data-solve-example="2 + x = 4">2 + x = 4</button><button type="button" data-solve-example="7 + 7y = 91">7 + 7y = 91</button><button type="button" data-solve-example="3a - 5 = 16">3a − 5 = 16</button><button type="button" data-solve-example="2(z + 3) = 14">2(z + 3) = 14</button></div>
   </article>
   <article class="solve-x-card" id="solveXResult" aria-live="polite"><div class="eyebrow">SOLUTION</div><div class="solve-x-answer">x = 2</div><div class="solve-x-steps"><div class="solve-x-step"><b>STEP 1 · START WITH THE EQUATION</b>2 + x = 4</div><div class="solve-x-step"><b>STEP 2 · ISOLATE THE VARIABLE</b>Subtract 2 from both sides: x = 4 − 2</div><div class="solve-x-step"><b>STEP 3 · SIMPLIFY</b>x = 2</div></div></article>
  </div>
@@ -1417,26 +1498,48 @@ body[data-view="solver"] main,body[data-view="solver"] .home-screen,body[data-vi
  $('addNote').onclick=()=>{$('noteText').value='';$('noteModal').classList.add('show')};$('cancelNote').onclick=()=> $('noteModal').classList.remove('show');
  $('saveNote').onclick=()=>{const value=$('noteText').value.trim();if(value){expressions.push({id:nextId++,value,note:true});renderExpressions()}$('noteModal').classList.remove('show')};
 
- // Solve for X: a small linear-equation parser that supports implicit multiplication (7x), parentheses, and one variable.
+ // Solve for any variable: supports any single-letter unknown, implicit multiplication (7x), and parentheses.
  function solveLinearSide(source){
-  const tokens=source.replace(/\s+/g,'').match(/(?:\d*\.\d+|\d+\.?\d*|[xX]|[()+\-*/])/g);
-  if(!tokens||tokens.join('')!==source.replace(/\s+/g,''))throw Error('Use numbers, x, +, −, ×, ÷, and parentheses.');
-  const t=[];for(let i=0;i<tokens.length;i++){t.push(tokens[i]);if(i<tokens.length-1){const a=tokens[i],b=tokens[i+1];if((/^(?:\d*\.\d+|\d+\.?\d*|[xX]|\))$/.test(a))&&(/^(?:[xX]|\()$/.test(b)))t.push('*');}}
+  const tokens=source.replace(/\s+/g,'').match(/(?:\d*\.\d+|\d+\.?\d*|[a-zA-Z]|[()+\-*/])/g);
+  if(!tokens||tokens.join('')!==source.replace(/\s+/g,''))throw Error('Use numbers, one variable letter, +, −, ×, ÷, and parentheses.');
+  const t=[];for(let i=0;i<tokens.length;i++){t.push(tokens[i]);if(i<tokens.length-1){const a=tokens[i],b=tokens[i+1];if((/^(?:\d*\.\d+|\d+\.?\d*|[a-zA-Z]|\))$/.test(a))&&(/^(?:[a-zA-Z]|\()$/.test(b)))t.push('*');}}
   let i=0;const peek=()=>t[i],take=()=>t[i++];
-  function primary(){let q=peek();if(q==='+'||q==='-'){take();let v=primary();return q==='-'?[-v[0],-v[1]]:v;}if(q==='('){take();let v=expr();if(take()!==')')throw Error('Check your parentheses.');return v;}if(/^x$/i.test(q||'')){take();return [1,0];}if(q&&/^\d/.test(q)){take();return [0,Number(q)];}throw Error('I could not read that part of the equation.');}
+  function primary(){let q=peek();if(q==='+'||q==='-'){take();let v=primary();return q==='-'?[-v[0],-v[1]]:v;}if(q==='('){take();let v=expr();if(take()!==')')throw Error('Check your parentheses.');return v;}if(/^[a-z]$/i.test(q||'')){take();return [1,0];}if(q&&/^\d/.test(q)){take();return [0,Number(q)];}throw Error('I could not read that part of the equation.');}
   function term(){let v=primary();while(peek()==='*'||peek()==='/'){let op=take(),w=primary();if(op==='*'){if(v[0]!==0&&w[0]!==0)throw Error('This solver currently supports linear equations, not x multiplied by x.');v=[v[0]*w[1]+w[0]*v[1],v[1]*w[1]];}else{if(w[0]!==0||w[1]===0)throw Error('You cannot divide by a variable or by zero here.');v=[v[0]/w[1],v[1]/w[1]];}}return v;}
   function expr(){let v=term();while(peek()==='+'||peek()==='-'){let op=take(),w=term();v=[v[0]+(op==='+'?w[0]:-w[0]),v[1]+(op==='+'?w[1]:-w[1])];}return v;}
   const result=expr();if(i!==t.length)throw Error('There is something extra in the equation.');return result;
  }
  function niceNum(n){if(Math.abs(n)<1e-10)n=0;return Number(n.toPrecision(10)).toString();}
- function solveForX(equation){const parts=equation.split('=');if(parts.length!==2||!parts[0].trim()||!parts[1].trim())throw Error('Enter one equation with exactly one equals sign, like 2 + x = 4.');const L=solveLinearSide(parts[0]),R=solveLinearSide(parts[1]);const a=L[0]-R[0],b=R[1]-L[1];if(Math.abs(a)<1e-10){if(Math.abs(b)<1e-10)return {all:true};return {none:true};}return {x:b/a,a,b,left:L,right:R};}
- function renderSolveX(){const equation=$('solveXEquation').value.trim(),box=$('solveXResult');try{const r=solveForX(equation);if(r.all){box.innerHTML='<div class="eyebrow">SOLUTION</div><h2>Every value of x works.</h2><p class="solve-x-message">Both sides simplify to the same expression, so this equation is true for all real values of x.</p>';return;}if(r.none){box.innerHTML='<div class="eyebrow">NO SOLUTION</div><h2>This equation has no value of x that works.</h2><p class="solve-x-message">The variable terms cancel, but the remaining numbers are different.</p>';return;}const a=niceNum(r.a),b=niceNum(r.b),x=niceNum(r.x);let steps=[];if(Math.abs(r.left[0]-r.right[0])>1e-10){steps.push(['STEP 1 · MOVE THE VARIABLE TERMS','Subtract '+niceNum(r.right[0])+'x from both sides.']);}steps.push(['STEP '+(steps.length+1)+' · MOVE THE NUMBER TERMS','Subtract '+niceNum(r.left[1])+' from both sides.']);steps.push(['STEP '+(steps.length+1)+' · SIMPLIFY',''+a+'x = '+b]);if(Math.abs(r.a-1)>1e-10)steps.push(['STEP '+(steps.length+1)+' · DIVIDE TO GET X ALONE','Divide both sides by '+a+'.']);steps.push(['FINAL ANSWER','x = '+x]);box.innerHTML='<div class="eyebrow">SOLUTION</div><div class="solve-x-answer">x = '+x+'</div><div class="solve-x-steps">'+steps.map(s=>'<div class="solve-x-step"><b>'+s[0]+'</b>'+s[1]+'</div>').join('')+'</div><p class="solve-x-message">Check: substitute '+x+' for x in the original equation to verify both sides are equal.</p>';
- }catch(e){box.innerHTML='<div class="eyebrow">CHECK YOUR EQUATION</div><h2>Could not solve that yet.</h2><p class="solve-x-message">'+e.message+'</p>';}}
+ function solveForVariable(equation){
+  const letters=[...new Set((equation.match(/[a-z]/gi)||[]).map(v=>v.toLowerCase()))];
+  if(letters.length!==1)throw Error(letters.length===0?'Add a variable letter, such as x, y, or a.':'Use only one unknown variable letter in each equation.');
+  const variable=letters[0],parts=equation.split('=');
+  if(parts.length!==2||!parts[0].trim()||!parts[1].trim())throw Error('Enter one equation with exactly one equals sign, like 2 + y = 4.');
+  const L=solveLinearSide(parts[0]),R=solveLinearSide(parts[1]),a=L[0]-R[0],b=R[1]-L[1];
+  if(Math.abs(a)<1e-10){if(Math.abs(b)<1e-10)return {all:true,variable};return {none:true,variable};}
+  return {x:b/a,a,b,left:L,right:R,variable};
+ }
+ function renderSolveX(){const equation=$('solveXEquation').value.trim(),box=$('solveXResult');try{const r=solveForVariable(equation),v=r.variable;if(r.all){box.innerHTML='<div class="eyebrow">SOLUTION</div><h2>Every value of '+v+' works.</h2><p class="solve-x-message">Both sides simplify to the same expression, so this equation is true for all real values of '+v+'.</p>';return;}if(r.none){box.innerHTML='<div class="eyebrow">NO SOLUTION</div><h2>No value of '+v+' makes this equation true.</h2><p class="solve-x-message">The variable terms cancel, but the remaining numbers are different.</p>';return;}const a=niceNum(r.a),b=niceNum(r.b),answer=niceNum(r.x);let steps=[];const addStep=(heading,detail)=>steps.push(['STEP '+(steps.length+1)+' · '+heading,detail]);
+   // Only move a variable term when one actually exists on the right side.
+   if(Math.abs(r.right[0])>1e-10){const d=r.right[0],amount=niceNum(Math.abs(d))+v;addStep('MOVE THE VARIABLE TERMS',(d>0?'Subtract ':'Add ')+amount+' from both sides.');}
+   // Only move the left-side constant when it is nonzero; handle negatives as addition.
+   if(Math.abs(r.left[1])>1e-10){const c=r.left[1],amount=niceNum(Math.abs(c));addStep('MOVE THE NUMBER TERMS',(c>0?'Subtract ':'Add ')+amount+' from both sides.');}
+   addStep('SIMPLIFY',a+v+' = '+b);
+   if(Math.abs(r.a-1)>1e-10) addStep('DIVIDE TO GET '+v.toUpperCase()+' ALONE','Divide both sides by '+a+'.');
+   steps.push(['FINAL ANSWER',v+' = '+answer]);box.innerHTML='<div class="eyebrow">SOLUTION</div><div class="solve-x-answer">'+v+' = '+answer+'</div><div class="solve-x-steps">'+steps.map(s=>'<div class="solve-x-step"><b>'+s[0]+'</b>'+s[1]+'</div>').join('')+'</div><p class="solve-x-message">Check: substitute '+answer+' for '+v+' in the original equation to verify both sides are equal.</p>';
+  }catch(e){box.innerHTML='<div class="eyebrow">CHECK YOUR EQUATION</div><h2>Could not solve that yet.</h2><p class="solve-x-message">'+e.message+'</p>';}}
  $('solveXForm').addEventListener('submit',e=>{e.preventDefault();renderSolveX()});document.querySelectorAll('[data-solve-example]').forEach(b=>b.addEventListener('click',()=>{$('solveXEquation').value=b.dataset.solveExample;renderSolveX()}));
 
  // Home screen and the workspace tabs
- function switchView(view){
+ let testingEntryConfirmed=false;
+ function switchView(view,confirmedEntry=false){
   if(window.__limitlessTestLocked && view!=='testcenter'){setStatus('Finish and submit your test before leaving the Test Center.');return;}
+  if(view==='testing' && !confirmedEntry){
+   const gate=$('testingModeConfirm');
+   if(gate){gate.classList.add('show');$('confirmEnterTesting').focus();}
+   return;
+  }
+  if(view==='testing' && confirmedEntry){testingEntryConfirmed=true;}
   const testing=view==='testing';
   document.body.classList.toggle('testing-mode',testing);
   document.body.dataset.view=testing?'calculator':view;
@@ -1447,6 +1550,17 @@ body[data-view="solver"] main,body[data-view="solver"] .home-screen,body[data-vi
   else if(view==='graphing'){setStatus('Graphing workspace');setTimeout(()=>{if(window.Plotly)Plotly.Plots.resize('plot')},80)}
  }
  document.querySelectorAll('.view-switch [data-view]').forEach(btn=>btn.addEventListener('click',()=>switchView(btn.dataset.view)));
+ $('confirmEnterTesting').addEventListener('click',()=>{$('testingModeConfirm').classList.remove('show');switchView('testing',true);});
+ $('cancelEnterTesting').addEventListener('click',()=>{$('testingModeConfirm').classList.remove('show');const prior=document.querySelector('.view-switch [data-view].active');if(prior)prior.focus();});
+ $('testingModeConfirm').addEventListener('click',e=>{if(e.target===$('testingModeConfirm'))$('cancelEnterTesting').click();});
+ $('exitTestingMode').addEventListener('click',()=>{$('exitTestingModeConfirm').classList.add('show');$('confirmLeaveTesting').focus();});
+ $('cancelLeaveTesting').addEventListener('click',()=>{$('exitTestingModeConfirm').classList.remove('show');$('exitTestingMode').focus();});
+ $('confirmLeaveTesting').addEventListener('click',()=>{$('exitTestingModeConfirm').classList.remove('show');if(document.body.classList.contains('vertical-calc-mode'))$('toggleVerticalCalc').click();switchView('home');});
+ $('exitTestingModeConfirm').addEventListener('click',e=>{if(e.target===$('exitTestingModeConfirm'))$('cancelLeaveTesting').click();});
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && $('testingModeConfirm').classList.contains('show'))$('cancelEnterTesting').click();
+  if(e.key==='Escape' && $('exitTestingModeConfirm').classList.contains('show'))$('cancelLeaveTesting').click();
+ });
 
 
  // Narrated tutorial player: on-screen captions plus browser text-to-speech.
@@ -1542,7 +1656,7 @@ body[data-view="solver"] main,body[data-view="solver"] .home-screen,body[data-vi
  $('testLayoutToggle').onclick=()=>{$('toggleVerticalCalc').click();$('testLayoutToggle').textContent=document.body.classList.contains('vertical-calc-mode')?'↔ Horizontal':'↕ Vertical'};
  $('testThemeToggle').onclick=()=>{$('themeToggle').click();$('testThemeToggle').textContent=document.body.dataset.theme==='light'?'🌙 Dark':'☀️ Light'};
  $('testAngleToggle').onclick=()=>{$('angleModeBtn').click();$('testAngleToggle').textContent=$('angleModeBtn').textContent};
- $('exitTestingMode').onclick=()=>{if(document.body.classList.contains('vertical-calc-mode'))$('toggleVerticalCalc').click();switchView('home')};
+ // Exit is handled by the two-step confirmation dialog above.
  document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('vertical-calc-mode')){document.body.classList.remove('vertical-calc-mode');$('toggleVerticalCalc').textContent='↕ Vertical fullscreen'}});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('vertical-calc-mode')){$('toggleVerticalCalc').click()}});
  // v0.3 parameter slider and animation
@@ -1745,7 +1859,7 @@ body[data-view="solver"] main,body[data-view="solver"] .home-screen,body[data-vi
  function raceRenderCars(){racePositions.forEach((v,i)=>{const el=$('raceCar'+i);if(el)el.style.left=`calc(${Math.min(96,v)}% - 4px)`})}
  function raceShowQuestion(){const q=raceQuestions[raceIndex];$('raceProgress').textContent=`QUESTION ${raceIndex+1} OF ${raceQuestions.length}`;$('raceSkill').textContent=(skillNames[q.skill]||'MATH').toUpperCase();$('racePrompt').textContent=q.question;$('raceAnswer').value='';$('raceFeedback').className='answer-feedback';$('raceFeedback').textContent='Get it right to move your car forward!';$('raceCorrectCount').textContent=`${Math.round(racePositions[0])}% complete`;$('raceAnswer').focus()}
  function finishRace(winner){if(raceFinished)return;raceFinished=true;clearInterval(raceClock);$('raceAnswer').disabled=true;$('raceResult').hidden=false;const elapsed=Math.round(performance.now()-raceStartAt);$('raceResultTitle').textContent=winner===0?'🏆 You won the race!':`${raceNames[winner]} wins!`;$('raceResultText').textContent=winner===0?`You reached the finish line in ${formatRaceMs(elapsed)}. Nice driving!`:( $('raceDifficulty').value==='nightmare' ? '☠ Nightmare mode lives up to its name. The CPUs are unbelievably fast — you need lightning-fast, perfect answers to win!' : 'The computer got to the finish line first. Try another race or change the CPU difficulty.');nightmarePendingTime=elapsed;$('nightmareWinnerEntry').hidden=!(winner===0&&$('raceDifficulty').value==='nightmare');$('nightmareSubmitStatus').textContent='';$('nightmarePlayerName').value='';if(winner===0&&$('raceDifficulty').value==='nightmare'&&leaderboardConfigured())$('nightmarePlayerName').focus()}
- function startRace(){const amount=$('gameQuestionAmount');if(!amount.reportValidity())return;const count=selectedQuestionCount(),diff=$('raceDifficulty').value;raceQuestions=Array.from({length:count},()=>makeGameQuestion(selectedSkill()));raceIndex=0;racePositions=[0,0,0,0];raceFinished=false;$('raceAnswer').disabled=false;$('raceResult').hidden=true;$('raceScreen').hidden=false;document.querySelector('.game-layout').style.display='none';$('gamePlay').hidden=true;$('gameResults').hidden=true;const raceDifficultySpeeds={beginner:0.9,easy:1.3,normal:1.8,hard:2.3,expert:2.8,champion:3.35,nightmare:13.5};const base=raceDifficultySpeeds[diff]||1.8;raceCpuSpeeds=[base*.91,base*1.04,base*.98];raceStartAt=performance.now();raceRenderCars();raceShowQuestion();clearInterval(raceClock);raceClock=setInterval(()=>{if(raceFinished)return;const elapsed=(performance.now()-raceStartAt)/1000;$('raceTimer').textContent=gameFormatTime(elapsed*1000);racePositions[1]+=raceCpuSpeeds[0]*.1;racePositions[2]+=raceCpuSpeeds[1]*.1;racePositions[3]+=raceCpuSpeeds[2]*.1;raceRenderCars();const cpuWinner=racePositions.findIndex((v,i)=>i>0&&v>=100);if(cpuWinner>0)finishRace(cpuWinner)},100)}
+ function startRace(){const amount=$('gameQuestionAmount');if(!amount.reportValidity())return;const diff=$('raceDifficulty').value;const requestedCount=selectedQuestionCount();const count=diff==='nightmare'?Math.max(10,requestedCount):requestedCount;raceQuestions=Array.from({length:count},()=>makeGameQuestion(selectedSkill()));raceIndex=0;racePositions=[0,0,0,0];raceFinished=false;$('raceAnswer').disabled=false;$('raceResult').hidden=true;$('raceScreen').hidden=false;document.querySelector('.game-layout').style.display='none';$('gamePlay').hidden=true;$('gameResults').hidden=true;const raceDifficultySpeeds={beginner:1.15,easy:1.65,normal:2.25,hard:2.95,expert:3.8,champion:4.9,nightmare:16.0};const base=raceDifficultySpeeds[diff]||1.8;raceCpuSpeeds=[base*.91,base*1.04,base*.98];raceStartAt=performance.now();raceRenderCars();raceShowQuestion();clearInterval(raceClock);raceClock=setInterval(()=>{if(raceFinished)return;const elapsed=(performance.now()-raceStartAt)/1000;$('raceTimer').textContent=gameFormatTime(elapsed*1000);racePositions[1]+=raceCpuSpeeds[0]*.1;racePositions[2]+=raceCpuSpeeds[1]*.1;racePositions[3]+=raceCpuSpeeds[2]*.1;raceRenderCars();const cpuWinner=racePositions.findIndex((v,i)=>i>0&&v>=100);if(cpuWinner>0)finishRace(cpuWinner)},100)}
  $('raceAnswerForm').addEventListener('submit',e=>{e.preventDefault();if(raceFinished||$('raceScreen').hidden)return;const raw=$('raceAnswer').value.trim(),q=raceQuestions[raceIndex],correct=raw!==''&&Number.isFinite(Number(raw))&&Math.abs(Number(raw)-Number(q.answer))<1e-9;if(correct){racePositions[0]=Math.min(100,racePositions[0]+100/raceQuestions.length);$('raceFeedback').className='answer-feedback good';$('raceFeedback').textContent='✓ Correct! Your car speeds forward!';$('raceCorrectCount').textContent=`${Math.min(100,Math.round(racePositions[0]))}% complete`;raceRenderCars();if(racePositions[0]>=100){finishRace(0);return}}else{$('raceFeedback').className='answer-feedback bad';$('raceFeedback').textContent='Not quite! Your car stays where it is — keep racing.'}raceIndex++;if(raceIndex>=raceQuestions.length)raceIndex=0;setTimeout(()=>{if(!raceFinished)raceShowQuestion()},350)});
  $('startRace').addEventListener('click',startRace);$('raceAgain').addEventListener('click',startRace);$('leaveRace').addEventListener('click',()=>{clearInterval(raceClock);raceFinished=true;$('raceScreen').hidden=true;document.querySelector('.game-layout').style.display='grid'});$('raceHome').addEventListener('click',()=>{clearInterval(raceClock);raceFinished=true;$('raceScreen').hidden=true;document.querySelector('.game-layout').style.display='grid'});
  $('gameAnswerForm').addEventListener('submit',e=>{e.preventDefault();if($('gamePlay').hidden)return;const q=gameRound[gameIndex],raw=$('gameAnswer').value.trim(),elapsed=performance.now()-questionStartedAt;const st=gameStats[q.skill]||(gameStats[q.skill]={wrong:0,slow:0,seen:0});if(!questionCounted){st.seen++;questionCounted=true}let correct=false;if(q.skill==='fractions'){const norm=v=>{if(v==='1')return 1;const m=v.match(/^(-?\d+)\s*\/\s*(\d+)$/);if(!m)return null;return Number(m[1])/Number(m[2])};correct=norm(raw)!==null&&Math.abs(norm(raw)-norm(q.answer))<1e-9}else correct=raw!==''&&Number.isFinite(Number(raw))&&Math.abs(Number(raw)-Number(q.answer))<1e-9;if(correct){gameCorrect++;gameCompleted++;if(elapsed>8500)st.slow++;$('answerFeedback').className='answer-feedback good';$('answerFeedback').textContent='✓ Correct! Progress unlocked.';gameSaveStats();gameIndex++;setTimeout(()=>{if(gameIndex>=gameRound.length||gameCompleted>=gameRound.length)finishGameRound();else showGameQuestion()},260)}else{st.wrong++;gameSaveStats();$('answerFeedback').className='answer-feedback bad';if(gameIndex===gameRound.length-1){gamePenaltyMs+=3000;gameCompleted++;$('answerFeedback').textContent='Not quite — final-question penalty: +3 seconds. Moving on!';}else if(!q.retried){q.retried=true;gameRound.splice(gameIndex,1);gameRound.push(q);$('answerFeedback').textContent='Not quite — we’ll come back to this one later. Next question!';}else{gamePenaltyMs+=3000;gameCompleted++;$('answerFeedback').textContent='Still tricky — +3 seconds penalty. Moving on!';}renderGameInsights();setTimeout(()=>{gameIndex++;if(gameIndex>=gameRound.length||gameCompleted>=gameRound.length)finishGameRound();else showGameQuestion()},650)}});
@@ -1973,15 +2087,95 @@ body[data-view="solver"] main,body[data-view="solver"] .home-screen,body[data-vi
  const write=tests=>localStorage.setItem(KEY,JSON.stringify(tests));
  function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
  function addEditorQuestion(){editor.push({text:'',answer:'',calculator:false,type:'short',choices:['','','',''],correctChoice:0});renderEditor(true)}
- function renderEditor(focusNew=false){const host=$('tcQuestionEditor');host.innerHTML='';editor.forEach((q,i)=>{const card=document.createElement('div');card.className='tc-question-editor-card';card.innerHTML=`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><strong style="flex:1">Question ${i+1}</strong><select class="tc-question-type" aria-label="Question ${i+1} type"><option value="short" ${q.type!=='multiple'?'selected':''}>Short answer</option><option value="multiple" ${q.type==='multiple'?'selected':''}>Multiple choice</option></select><label class="tc-muted"><input class="tc-calc-toggle" type="checkbox" ${q.calculator?'checked':''}> Calculator allowed</label><button type="button" class="tc-remove">×</button></div><div class="tc-field"><input class="tc-question-text" placeholder="Write the question" value="${esc(q.text)}" aria-label="Question ${i+1} text"></div><div class="tc-short-fields" ${q.type==='multiple'?'hidden':''}><input class="tc-short-answer" placeholder="Correct answer" value="${esc(q.answer)}" aria-label="Correct answer"></div><div class="tc-multiple-fields" ${q.type!=='multiple'?'hidden':''}><div class="tc-choice-list">${[0,1,2,3].map(n=>`<input data-choice="${n}" placeholder="Choice ${String.fromCharCode(65+n)}" value="${esc(q.choices?.[n]||'')}" aria-label="Choice ${String.fromCharCode(65+n)}">`).join('')}</div><div class="tc-field"><label>Correct choice</label><select class="tc-correct-choice">${[0,1,2,3].map(n=>`<option value="${n}" ${Number(q.correctChoice)===n?'selected':''}>${String.fromCharCode(65+n)}</option>`).join('')}</select></div></div>`;
+ // Description-based test builder. This runs locally in the browser; no API key or account is needed.
+ function buildTestFromDescription(raw){
+  const prompt=String(raw||'').trim(),lower=prompt.toLowerCase();
+  if(!prompt) throw new Error('Describe the test first.');
+  const countMatch=lower.match(/\b(\d{1,2})\s*[- ]?\s*(?:questions?|problems?)\b/)||lower.match(/\b(?:questions?|problems?)\s*(?:count|number)?\s*(?:of\s*)?(\d{1,2})\b/);
+  const count=Math.max(1,Math.min(30,countMatch?Number(countMatch[1]):10));
+  const sentences=lower.split(/[.!?;\n]+/).map(x=>x.trim()).filter(Boolean);
+  const rangesFor=(kind)=>{
+   const found=[];
+   for(const sentence of sentences){
+    if(!kind.test(sentence)) continue;
+    let m=sentence.match(/questions?\s*(\d+)\s*(?:[-–—]|to|through)\s*(\d+)/);
+    if(!m) m=sentence.match(/(?:first|last)\s*(\d+)\s*questions?/);
+    if(m){if(m[0].toLowerCase().startsWith('first'))found.push([1,Number(m[1])]);else if(m[0].toLowerCase().startsWith('last'))found.push([Math.max(1,count-Number(m[1])+1),count]);else found.push([Number(m[1]),Number(m[2])]);}
+    else {const list=sentence.match(/questions?\s*((?:\d+\s*(?:,|and|&)\s*)*\d+)/);if(list){list[1].match(/\d+/g).forEach(n=>found.push([Number(n),Number(n)]));}else{const one=sentence.match(/question\s*(\d+)/);if(one)found.push([Number(one[1]),Number(one[1])]);}}
+   }
+   return found;
+  };
+  const mcRanges=rangesFor(/multiple[ -]?choice|\bmcq\b/);
+  const calcRanges=rangesFor(/calculator|calculators/);
+  const mcExplicit=mcRanges.length>0;
+  const multipleAll=!mcExplicit&&/all (?:the )?questions?[^.!?]{0,35}multiple[ -]?choice|make (?:it|the test|every question) multiple[ -]?choice|multiple[ -]?choice (?:for|on) all/.test(lower);
+  const calculatorNone=/no calculators?|without (?:a )?calculator|calculator (?:is )?not allowed/.test(lower);
+  const calcAll=!calculatorNone&&/calculator(?:s)? (?:allowed|permitted)|allow (?:a )?calculator|with (?:a )?calculator/.test(lower);
+  const bonusMatch=lower.match(/\b(one|two|three|four|five|\d{1,2})\s+(?:\d+\s*[- ]?point(?:s)?\s+)?bonus\s+questions?\b|\bbonus\s+questions?\s+(\d{1,2})\b|\bbonus\s+question\b/);
+  const bonusWords={one:1,two:2,three:3,four:4,five:5};
+  const bonusRaw=bonusMatch?(bonusMatch[1]||bonusMatch[2]||'1'):0;
+  const bonusCount=Math.max(0,Math.min(5,Number(bonusWords[bonusRaw]||bonusRaw)||0));
+  const bonusPointsMatch=lower.match(/\b(\d+)\s*[- ]?point(?:s)?\s*bonus|bonus[^.!?]{0,30}?(?:worth|for)\s+(\d+)\s+points?/);
+  const bonusPoints=bonusPointsMatch?Math.max(1,Math.min(100,Number(bonusPointsMatch[1]||bonusPointsMatch[2]))):1;
+  let topic='mixed arithmetic';
+  if(/variable|algebra|equation|solve for [a-z]/.test(lower)) topic='algebra';
+  else if(/fraction/.test(lower)) topic='fractions';
+  else if(/percent/.test(lower)) topic='percentages';
+  else if(/decimal/.test(lower)) topic='decimals';
+  else if(/exponent|power|squared|cubed/.test(lower)) topic='exponents';
+  else if(/order of operations|pemdas|bodmas/.test(lower)) topic='order of operations';
+  else if(/division|divide/.test(lower)) topic='division';
+  else if(/multiplication|multiply|times tables/.test(lower)) topic='multiplication';
+  else if(/subtraction|subtract/.test(lower)) topic='subtraction';
+  else if(/addition|add\b/.test(lower)) topic='addition';
+  const grade=(lower.match(/\b(?:grade\s*(\d{1,2})|(\d{1,2})(?:st|nd|rd|th)\s*grade)\b/)||[]).slice(1).find(Boolean);
+  const titleMatch=prompt.match(/(?:called|titled|named)\s+["“]?([^"”.,\n]+)/i)||prompt.match(/(?:test )?name\s*(?:is|[:=])\s*["“]?([^"”.,\n]+)/i)||prompt.match(/name the test\s+["“]?([^"”.,\n]+)/i);
+  const title=titleMatch?titleMatch[1].trim():`${grade?`Grade ${grade} `:''}${topic.replace(/^./,c=>c.toUpperCase())} Test`;
+  const rand=(min,max)=>Math.floor(Math.random()*(max-min+1))+min;
+  const pick=a=>a[rand(0,a.length-1)];
+  const makeMC=(answer)=>{const a=Number(answer);let opts;if(!Number.isFinite(a)){opts=[String(answer),'0/1','1/2','1/1'];while(new Set(opts).size<4)opts.push(`${rand(1,8)}/${rand(2,9)}`);opts=[...new Set(opts)].slice(0,4)}else{opts=[String(answer)];while(new Set(opts).size<4)opts.push(String(a+pick([-10,-5,-3,-2,-1,1,2,3,5,10])));opts=[...new Set(opts)].slice(0,4)}const choices=opts.sort(()=>Math.random()-.5);return {choices,correctChoice:choices.indexOf(String(answer))}};
+  const qs=[];
+  for(let i=0;i<count+bonusCount;i++){
+   const isBonus=i>=count,questionNumber=i+1;let text='',answer='';
+   if(topic==='algebra'){
+    const x=rand(2,15),a=rand(2,8),b=rand(1,12),d=rand(1,Math.max(2,a-1)),total=a*x+b;
+    if(/both sides|variables on both sides/.test(lower)){text=`Solve for x: ${a}x + ${b} = ${d}x + ${(a-d)*x+b}`;answer=String(x)}
+    else if(/two.step|multi.step|multi step/.test(lower)||i%2===1){text=`Solve for x: ${a}x + ${b} = ${total}`;answer=String(x)}
+    else {text=`Solve for x: x + ${b} = ${x+b}`;answer=String(x)}
+   }else if(topic==='fractions'){
+    const den=pick([2,3,4,5,6,8,10]),n=rand(1,den-1),m=rand(1,den-1);text=`Calculate: ${n}/${den} + ${m}/${den}`;const sum=n+m,g=(a,b)=>b?g(b,a%b):a,gg=g(sum,den);answer=`${sum/gg}/${den/gg}`;
+   }else if(topic==='percentages'){
+    const pct=pick([10,15,20,25,30,40,50,75]),base=pick([40,60,80,100,120,160,200]);text=`What is ${pct}% of ${base}?`;answer=String(pct*base/100);
+   }else if(topic==='decimals'){
+    const a=rand(10,99)/10,b=rand(10,99)/10;text=`Calculate: ${a.toFixed(1)} ${i%2?'×':'+'} ${b.toFixed(1)}`;answer=(i%2?a*b:a+b).toFixed(2).replace(/0+$/,'').replace(/\.$/,'');
+   }else if(topic==='exponents'){
+    const base=rand(2,9),power=pick([2,3]);text=`Evaluate: ${base}${power===2?'²':'³'}`;answer=String(base**power);
+   }else if(topic==='order of operations'){
+    const a=rand(2,9),b=rand(2,9),c=rand(2,9);text=`Evaluate: ${a} + ${b} × ${c}`;answer=String(a+b*c);
+   }else{
+    const a=rand(12,99),b=rand(2,12);let op=topic==='addition'?'+':topic==='subtraction'?'−':topic==='multiplication'?'×':topic==='division'?'÷':pick(['+','−','×']);
+    if(op==='÷'){const q=rand(2,12);text=`Calculate: ${q*b} ÷ ${b}`;answer=String(q)}else{text=`Calculate: ${a} ${op} ${b}`;answer=String(op==='+'?a+b:op==='−'?a-b:a*b)}
+   }
+   const inRanges=(n,ranges)=>ranges.some(([a,b])=>n>=Math.min(a,b)&&n<=Math.max(a,b));
+   const type=mcExplicit?(inRanges(questionNumber,mcRanges)?'multiple':'short'):(multipleAll?'multiple':'short');
+   const calculator=!calculatorNone&&(calcAll||inRanges(questionNumber,calcRanges));
+   const q={text,answer,calculator,type,choices:['','','',''],correctChoice:0,isBonus,points:isBonus?bonusPoints:1};
+   if(type==='multiple'){const mc=makeMC(answer);q.choices=mc.choices;q.correctChoice=mc.correctChoice;q.answer=String(mc.correctChoice)}
+   qs.push(q);
+  }
+  return {title,instructions:'Generated from your description. Review or edit the questions and answers before saving.',questions:qs};
+ }
+ $('tcGenerateTest').addEventListener('click',()=>{try{const generated=buildTestFromDescription($('tcTestPrompt').value);editor=generated.questions;$('tcTestTitle').value=generated.title;$('tcTestInstructions').value=generated.instructions;renderEditor();$('tcGenerateStatus').textContent=`Created ${editor.length} ${topicLabel($('tcTestPrompt').value)} questions. Review or edit them below, then click SAVE TEST.`;document.getElementById('tcQuestionEditor').scrollIntoView({behavior:'smooth',block:'start'});}catch(err){$('tcGenerateStatus').textContent=err.message||'Could not generate the test. Try describing the topic and number of questions.'}});
+ function topicLabel(p){const s=p.toLowerCase();return /variable|algebra|equation/.test(s)?'algebra':/fraction/.test(s)?'fraction':/percent/.test(s)?'percentage':/decimal/.test(s)?'decimal':/exponent/.test(s)?'exponent':/order of operations|pemdas/.test(s)?'order-of-operations':'practice'}
+ function renderEditor(focusNew=false){const host=$('tcQuestionEditor');host.innerHTML='';editor.forEach((q,i)=>{const card=document.createElement('div');card.className='tc-question-editor-card';card.innerHTML=`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><strong style="flex:1">${q.isBonus?`⭐ BONUS QUESTION · ${Number(q.points)||1} pts`:`Question ${i+1}`}</strong><select class="tc-question-type" aria-label="Question ${i+1} type"><option value="short" ${q.type!=='multiple'?'selected':''}>Short answer</option><option value="multiple" ${q.type==='multiple'?'selected':''}>Multiple choice</option></select><label class="tc-muted"><input class="tc-calc-toggle" type="checkbox" ${q.calculator?'checked':''}> Calculator allowed</label><button type="button" class="tc-remove">×</button></div><div class="tc-field"><input class="tc-question-text" placeholder="Write the question" value="${esc(q.text)}" aria-label="Question ${i+1} text"></div><div class="tc-short-fields" ${q.type==='multiple'?'hidden':''}><input class="tc-short-answer" placeholder="Correct answer" value="${esc(q.answer)}" aria-label="Correct answer"></div><div class="tc-multiple-fields" ${q.type!=='multiple'?'hidden':''}><div class="tc-choice-list">${[0,1,2,3].map(n=>`<input data-choice="${n}" placeholder="Choice ${String.fromCharCode(65+n)}" value="${esc(q.choices?.[n]||'')}" aria-label="Choice ${String.fromCharCode(65+n)}">`).join('')}</div><div class="tc-field"><label>Correct choice</label><select class="tc-correct-choice">${[0,1,2,3].map(n=>`<option value="${n}" ${Number(q.correctChoice)===n?'selected':''}>${String.fromCharCode(65+n)}</option>`).join('')}</select></div></div>`;
  card.querySelector('.tc-question-text').addEventListener('input',e=>q.text=e.target.value);card.querySelector('.tc-question-type').addEventListener('change',e=>{q.type=e.target.value;renderEditor()});card.querySelector('.tc-calc-toggle').addEventListener('change',e=>q.calculator=e.target.checked);card.querySelector('.tc-short-answer').addEventListener('input',e=>q.answer=e.target.value);card.querySelectorAll('[data-choice]').forEach(inp=>inp.addEventListener('input',e=>q.choices[Number(e.target.dataset.choice)]=e.target.value));card.querySelector('.tc-correct-choice').addEventListener('change',e=>q.correctChoice=Number(e.target.value));card.querySelector('.tc-remove').addEventListener('click',()=>{editor.splice(i,1);renderEditor()});host.appendChild(card)});if(focusNew&&host.lastElementChild){const newest=host.lastElementChild;requestAnimationFrame(()=>{newest.scrollIntoView({behavior:'smooth',block:'center'});const field=newest.querySelector('.tc-question-text');if(field)field.focus({preventScroll:true})})}}
  function renderTCAvailableTests(){const box=$('tcAvailableTests'),tests=read();box.innerHTML='';if(!tests.length){box.innerHTML='<p class="tc-muted">No tests created yet. Ask your teacher or parent to create one.</p>';return}tests.forEach(t=>{const row=document.createElement('div');row.className='tc-test-item';const info=document.createElement('div');const lockLabel=t.lockMode===false?'Lock mode off':'🔒 Lock mode on';info.innerHTML=`<strong>${esc(t.title)}</strong><small>${t.questions.length} questions · ${t.questions.filter(q=>q.calculator).length} allow calculator · ${t.questions.filter(q=>q.type==='multiple').length} multiple choice · ${lockLabel}</small>`;const actions=document.createElement('div');actions.className='tc-actions';const start=document.createElement('button');start.className='primary';start.textContent='TAKE TEST';start.onclick=()=>startTest(t.id);const del=document.createElement('button');del.textContent='Delete';del.onclick=()=>{if(confirm('Delete this test from this device?')){write(read().filter(x=>x.id!==t.id));renderTCAvailableTests()}};actions.append(start,del);row.append(info,actions);box.appendChild(row)})}
  $('tcAddQuestion').onclick=addEditorQuestion;
  $('tcSaveTest').onclick=()=>{const title=$('tcTestTitle').value.trim();const qs=editor.map(q=>({...q,text:q.text.trim(),answer:q.type==='multiple'?String(q.correctChoice):q.answer.trim(),choices:q.choices.map(x=>x.trim())}));if(!title){$('tcAuthorStatus').textContent='Please enter a test name.';return}if(qs.length<1||qs.some(q=>!q.text||(q.type==='multiple'?(q.choices.length!==4||q.choices.some(c=>!c)||!q.choices[Number(q.answer)]):!q.answer))){$('tcAuthorStatus').textContent='Every question needs its question and a correct answer. Multiple-choice questions need all four choices and a correct choice.';return}const tests=read();tests.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),title,instructions:$('tcTestInstructions').value.trim(),lockMode:$('tcLockMode').checked,questions:qs});write(tests);$('tcAuthorStatus').textContent='Test saved on this device!';$('tcTestTitle').value='';$('tcTestInstructions').value='';$('tcLockMode').checked=true;editor=[];addEditorQuestion();renderTCAvailableTests()};
  function startTest(id){activeTest=read().find(t=>t.id===id);if(!activeTest)return;const lockEnabled=activeTest.lockMode!==false;window.__limitlessTestLocked=lockEnabled;document.body.classList.toggle('tc-locked',lockEnabled);document.body.classList.add('tc-test-screen');$('tcExitTest').hidden=lockEnabled;$('tcExitTest').style.display=lockEnabled?'none':'';$('tcLockNotice').classList.toggle('off',!lockEnabled);$('tcLockNotice').textContent=lockEnabled?'🔒 LOCKED MODE IS ON — Stay on this test until you submit it.':'🔓 LOCKED MODE IS OFF — You can leave the test and return while it is in progress.';questionIndex=0;answers=[];$('tcResultsPanel').hidden=true;$('tcTakingPanel').hidden=false;$('tcTestInstructionsView').textContent=activeTest.instructions;showQuestion();window.scrollTo(0,0)}
- function showQuestion(){const q=activeTest.questions[questionIndex];$('tcQuestionCounter').textContent=`QUESTION ${questionIndex+1} OF ${activeTest.questions.length}`;$('tcProgressBar').style.width=(questionIndex/activeTest.questions.length*100)+'%';$('tcQuestionText').textContent=q.text;$('tcCalculatorArea').hidden=!q.calculator;$('tcCalcDisplay').value='';const area=$('tcStudentAnswerArea');if(q.type==='multiple'&&Array.isArray(q.choices)){area.innerHTML=q.choices.map((choice,i)=>`<label class="tc-mc-option"><input type="radio" name="tcMcAnswer" value="${i}" required><strong>${String.fromCharCode(65+i)}.</strong> ${esc(choice)}</label>`).join('')}else{area.innerHTML='<input class="tc-answer" id="tcStudentAnswer" autocomplete="off" placeholder="Type your answer" required>';$('tcStudentAnswer').focus()}$('tcTestFeedback').textContent=q.calculator?'Calculator is allowed for this question.':'Calculator is not allowed for this question.'}
+ function showQuestion(){const q=activeTest.questions[questionIndex];$('tcQuestionCounter').textContent=q.isBonus?`⭐ BONUS QUESTION · ${Number(q.points)||1} POINT${Number(q.points)===1?'':'S'}`:`QUESTION ${questionIndex+1} OF ${activeTest.questions.length}`;$('tcProgressBar').style.width=(questionIndex/activeTest.questions.length*100)+'%';$('tcQuestionText').textContent=q.text;$('tcCalculatorArea').hidden=!q.calculator;$('tcCalcDisplay').value='';const area=$('tcStudentAnswerArea');if(q.type==='multiple'&&Array.isArray(q.choices)){area.innerHTML=q.choices.map((choice,i)=>`<label class="tc-mc-option"><input type="radio" name="tcMcAnswer" value="${i}" required><strong>${String.fromCharCode(65+i)}.</strong> ${esc(choice)}</label>`).join('')}else{area.innerHTML='<input class="tc-answer" id="tcStudentAnswer" autocomplete="off" placeholder="Type your answer" required>';$('tcStudentAnswer').focus()}$('tcTestFeedback').textContent=q.calculator?'Calculator is allowed for this question.':'Calculator is not allowed for this question.'}
  $('tcAnswerForm').addEventListener('submit',e=>{e.preventDefault();const q=activeTest.questions[questionIndex],given=q.type==='multiple'?document.querySelector('input[name="tcMcAnswer"]:checked')?.value:$('tcStudentAnswer')?.value.trim();if(given===undefined||given===''){return}const correct=q.type==='multiple'?Number(given)===Number(q.answer):String(given).trim().toLowerCase()===String(q.answer).trim().toLowerCase();answers.push({given:q.type==='multiple'?`${String.fromCharCode(65+Number(given))}. ${q.choices[Number(given)]}`:given,correct});if(questionIndex<activeTest.questions.length-1){questionIndex++;showQuestion()}else finishTest()});
- function finishTest(){window.__limitlessTestLocked=false;document.body.classList.remove('tc-locked');$('tcTakingPanel').hidden=true;$('tcResultsPanel').hidden=false;const score=answers.filter(a=>a.correct).length;$('tcProgressBar').style.width='100%';$('tcFinalScore').textContent=`You scored ${score} / ${answers.length}`;$('tcResultDetails').innerHTML=answers.map((a,i)=>{const q=activeTest.questions[i],correctAnswer=q.type==='multiple'?`${String.fromCharCode(65+Number(q.answer))}. ${q.choices[Number(q.answer)]}`:q.answer;return `<p>${i+1}. ${a.correct?'✓ Correct':'✗ Incorrect'} — Your answer: ${esc(a.given)} · Correct answer: ${esc(correctAnswer)}</p>`}).join('');$('tcResultsPanel').scrollIntoView({behavior:'smooth',block:'start'})}
+ function finishTest(){window.__limitlessTestLocked=false;document.body.classList.remove('tc-locked');$('tcTakingPanel').hidden=true;$('tcResultsPanel').hidden=false;const score=answers.reduce((sum,a,i)=>sum+(a.correct?(Number(activeTest.questions[i].points)||1):0),0),max=activeTest.questions.reduce((sum,q)=>sum+(Number(q.points)||1),0);$('tcProgressBar').style.width='100%';$('tcFinalScore').textContent=`You scored ${score} / ${max} points`;$('tcResultDetails').innerHTML=answers.map((a,i)=>{const q=activeTest.questions[i],correctAnswer=q.type==='multiple'?`${String.fromCharCode(65+Number(q.answer))}. ${q.choices[Number(q.answer)]}`:q.answer;return `<p>${q.isBonus?'⭐ BONUS · ':''}${i+1}. ${a.correct?'✓ Correct':'✗ Incorrect'}${q.isBonus?` (${Number(q.points)||1} pts)`:''} — Your answer: ${esc(a.given)} · Correct answer: ${esc(correctAnswer)}</p>`}).join('');$('tcResultsPanel').scrollIntoView({behavior:'smooth',block:'start'})}
  $('tcExitTest').onclick=()=>{
   // This control is only available when the test was created with lock mode disabled.
   if(!activeTest || activeTest.lockMode!==false || window.__limitlessTestLocked) return;
