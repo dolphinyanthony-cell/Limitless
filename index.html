@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Limitless v2.3.4 — Solve for Any Variable</title>
+<title>Limitless v2.3.5 — Mathematics, Without Limits</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/mathjs@13.2.0/lib/browser/math.js"></script>
 <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
@@ -611,12 +611,6 @@ body[data-view="games"] .games-footnote{display:none}
 #cancelEnterTesting{border:1px solid #526781;background:#1b2b42;color:#f4f7ff}
 @media(max-width:520px){.testing-confirm-actions{flex-direction:column}.testing-confirm-actions button{width:100%}}
 
-/* v2.5.4 — confirmation before leaving Testing Mode */
-#exitTestingModeConfirm{position:fixed;inset:0;z-index:5100;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(5,12,24,.9);backdrop-filter:blur(8px)}
-#exitTestingModeConfirm.show{display:flex!important}
-#confirmLeaveTesting{border:0;background:#e0a34b;color:#241605}
-#cancelLeaveTesting{border:1px solid #526781;background:#1b2b42;color:#f4f7ff}
-
 /* Limitless Testing Mode: calculator-only, with no learning explanations. */
 .testing-mode-bar{display:none}
 body.testing-mode header,body.testing-mode .mode-bar{display:none!important}
@@ -1020,6 +1014,20 @@ body[data-view="practice"] main,body[data-view="practice"] .home-screen,body[dat
 @media(max-width:760px){.practice-hero{align-items:flex-start;flex-direction:column}.practice-progress{width:100%;display:flex;align-items:center;justify-content:center;gap:10px}.practice-progress strong{font-size:23px}.practice-lessons,.practice-lab{grid-template-columns:1fr}.practice-screen{padding:16px 12px 30px}}
 
 
+
+/* Limitless Percentages Converter */
+.percent-screen{display:none;min-height:calc(100vh - 108px);padding:clamp(18px,3vw,34px);background:radial-gradient(ellipse at 15% 0%,#17385a66,transparent 50%);overflow:auto;color:var(--text)}
+body[data-view="percentages"]{height:auto;min-height:100vh;overflow-x:hidden;overflow-y:auto}
+body[data-view="percentages"] .percent-screen{display:block}
+body[data-view="percentages"] main,body[data-view="percentages"] .home-screen,body[data-view="percentages"] .games-screen,body[data-view="percentages"] .practice-screen,body[data-view="percentages"] .solve-x-screen,body[data-view="percentages"] .test-center,body[data-view="percentages"] .help-finder-screen,body[data-view="percentages"] .detective-screen,body[data-view="percentages"] #testingModeBar{display:none!important}
+.percent-inner{max-width:900px;margin:0 auto}.percent-hero{padding:clamp(22px,4vw,36px);border:1px solid var(--line);border-radius:20px;background:linear-gradient(130deg,#142b46,#101a2b);box-shadow:var(--shadow)}
+.percent-hero h1{font-size:clamp(30px,5vw,44px);margin:8px 0}.percent-hero p{max-width:680px;color:var(--muted);line-height:1.6;margin:0}
+.percent-card{margin-top:18px;padding:clamp(18px,3vw,28px);border:1px solid var(--line);border-radius:18px;background:var(--panel,#111d30)}.percent-card label{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--muted);margin-bottom:8px}
+.percent-controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}.percent-controls select,.percent-input{width:100%;min-width:0;padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:var(--input-bg,#091321);color:var(--text);font:inherit}
+.percent-input{font-size:22px;font-weight:750;margin:16px 0}.percent-result{padding:18px;border:1px solid #2d6070;border-radius:13px;background:rgba(31,177,197,.08);margin-top:12px}.percent-result small{display:block;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.12em}.percent-result output{display:block;font-size:clamp(27px,5vw,40px);font-weight:900;color:var(--cyan);overflow-wrap:anywhere;margin-top:5px}.percent-explain{color:var(--muted);font-size:13px;line-height:1.6;margin:13px 0 0}.percent-examples{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.percent-examples button{border:1px solid var(--line);border-radius:9px;padding:8px 11px;background:transparent;color:var(--text);cursor:pointer}.percent-examples button:hover{border-color:var(--cyan)}
+body[data-theme="light"] .percent-hero{background:linear-gradient(130deg,#fff,#edf4fb)}body[data-theme="light"] .percent-card{background:#fff}body[data-theme="light"] .percent-controls select,body[data-theme="light"] .percent-input{background:#f7faff;color:#182338}
+@media(max-width:600px){.percent-controls{grid-template-columns:1fr}.percent-screen{padding:15px 12px 32px}}
+
 /* Solve for Variable: give the explanation a real, generous scroll area */
 .solve-x-screen{display:none;min-height:calc(100vh - 108px);height:auto;padding:clamp(18px,3vw,34px);overflow:visible;background:var(--bg)}
 .solve-x-inner{width:100%;height:auto;min-height:0;max-width:1050px;margin:0 auto;display:flex;flex-direction:column;gap:0}
@@ -1061,6 +1069,109 @@ body[data-view="testcenter"] .tc-card{overflow:visible}
 body[data-view="testcenter"] #tcTestPrompt{min-height:110px;resize:vertical}
 @media(max-width:850px){body[data-view="testcenter"] .test-center{top:calc(60px + 82px)!important;padding:14px 12px 48px!important}}
 @media(max-width:480px){body[data-view="testcenter"] .test-center{top:calc(60px + 96px)!important;padding:10px 9px 42px!important}}
+
+/* Math Detective scrolling fix: let the full investigation and report scroll */
+html:has(body[data-view="detective"]){height:auto;min-height:100%;overflow-y:auto;overflow-x:hidden}
+body[data-view="detective"]{height:auto;min-height:100vh;overflow-y:auto!important;overflow-x:hidden!important}
+body[data-view="detective"] .detective-screen{height:auto;min-height:calc(100vh - 108px);overflow:visible!important;padding-bottom:64px}
+body[data-view="detective"] .detective-inner{padding-bottom:24px}
+body[data-view="detective"] .detective-results{scroll-margin-top:18px}
+
+</style>
+
+<style id="studentPracticeQuizStyles">
+.spq-hub{margin:18px 0!important}.spq-heading{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}.spq-heading h2{margin:5px 0}.spq-tag{white-space:nowrap;border:1px solid #2d806f;color:#86e5c7;background:#10352f;padding:7px 10px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:1px}.spq-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:16px}.spq-panel{min-width:0;border:1px solid var(--line,#29394e);border-radius:12px;background:#0d1726;padding:16px}.spq-panel h3{margin:0 0 10px}.spq-panel h4{margin:12px 0}.spq-panel input:not([type=checkbox]),.spq-panel textarea,.spq-panel select,.spq-taking input{width:100%;background:#081321;color:var(--text,#edf4ff);border:1px solid var(--line,#29394e);border-radius:8px;padding:10px;margin:3px 0}.spq-panel textarea{resize:vertical}.spq-divider{height:1px;background:var(--line,#29394e);margin:14px 0}.spq-settings{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0;color:var(--muted,#9aaac1);font-size:12px}.spq-settings label{display:flex;align-items:center;gap:7px}.spq-settings input{accent-color:var(--cyan,#62dff2)}.spq-draft-list{display:grid;gap:7px;margin:12px 0}.spq-draft-item,.spq-library-item{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line,#29394e);border-radius:9px;padding:10px;background:#101d2e}.spq-draft-item small,.spq-library-item small{display:block;color:var(--muted,#9aaac1);margin-top:4px}.spq-library-item{margin:8px 0}.spq-library-actions{display:flex;gap:6px;flex-wrap:wrap}.spq-library-actions button{font-size:11px}.spq-panel #spqShareCode{width:100%;background:#081321;color:var(--text,#edf4ff);border:1px solid var(--line,#29394e);border-radius:8px;padding:10px;resize:vertical}.spq-taking{margin:18px 0!important;padding:clamp(18px,4vw,34px)!important}.spq-taking h2{font-size:clamp(24px,4vw,36px);margin:16px 0}.spq-answer-choice{display:flex;gap:10px;align-items:center;padding:12px;border:1px solid var(--line,#29394e);border-radius:9px;margin:8px 0;background:#0d1726}.spq-answer-choice input{width:auto!important}.spq-calculator{margin:16px 0;padding:12px;border:1px solid var(--line,#29394e);border-radius:10px}.spq-calculator label{font-size:10px;color:var(--muted,#9aaac1);letter-spacing:1px}.spq-calc-row{display:flex;gap:8px}.spq-calc-row input{flex:1;min-width:0}.spq-calc-row button{white-space:nowrap}.spq-feedback-good{color:#6ee7b7!important}.spq-feedback-bad{color:#fb7185!important}@media(max-width:850px){.spq-grid{grid-template-columns:1fr}.spq-heading{flex-direction:column}.spq-tag{align-self:flex-start}}
+</style>
+<style id="limitless-help-coach-styles">
+.help-coach{margin-top:22px;text-align:left;border-top:1px solid var(--line);padding-top:20px}.help-coach-heading{display:flex;align-items:center;gap:10px;margin-bottom:12px}.help-coach-avatar{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#087f9b,#5541a7);font-size:19px}.help-coach-heading strong{display:block;font-size:15px}.help-coach-heading small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.help-chat-log{display:flex;flex-direction:column;gap:10px;max-height:360px;overflow:auto;padding:3px 2px 12px;scroll-behavior:smooth}.help-chat-message{max-width:92%;padding:12px 14px;border:1px solid var(--line);border-radius:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}.help-chat-message.coach{align-self:flex-start;background:rgba(66,232,255,.07);border-top-left-radius:4px}.help-chat-message.student{align-self:flex-end;background:rgba(167,139,250,.12);border-color:#6652a0;border-top-right-radius:4px}.help-chat-label{font-size:9px;letter-spacing:1px;font-weight:850;color:var(--cyan);margin-bottom:5px}.help-chat-message.student .help-chat-label{color:#c4b5fd}.help-chat-suggestions{display:flex;gap:7px;flex-wrap:wrap;margin:7px 0 12px}.help-chat-suggestions button{font-size:11px;padding:8px 10px;border-radius:20px;background:rgba(100,130,170,.08)}.help-chat-compose{display:flex;gap:8px;align-items:flex-end}.help-chat-compose textarea{flex:1;min-width:0;min-height:48px;max-height:120px;resize:vertical;padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--input-bg,#091321);color:var(--text);font:inherit}.help-chat-compose button{min-height:46px}.help-coach-disclaimer{color:var(--muted);font-size:10px;line-height:1.5;margin:10px 0 0}.help-chat-typing{color:var(--muted);font-size:11px;padding:4px 2px}
+body[data-theme="light"] .help-chat-message.coach{background:#eefaff}body[data-theme="light"] .help-chat-message.student{background:#f3efff}
+@media(max-width:600px){.help-chat-compose{align-items:stretch}.help-chat-compose button{padding:9px}.help-chat-message{max-width:98%}}
+</style>
+
+<style id="limitlessHelpFinderStyles">
+.help-finder-screen{display:none;min-height:calc(100vh - 108px);padding:24px 18px 48px;background:radial-gradient(ellipse at 50% 0%,#17385a66,transparent 55%);color:var(--text)}
+body[data-view="help"]{height:auto!important;min-height:100vh;overflow-x:hidden;overflow-y:auto}
+body[data-view="help"] .help-finder-screen{display:block;min-height:calc(100vh - 108px)}
+body[data-view="help"] main,body[data-view="help"] .home-screen,body[data-view="help"] .games-screen,body[data-view="help"] .practice-screen,body[data-view="help"] .solve-x-screen,body[data-view="help"] .test-center,body[data-view="help"] #testingModeBar{display:none!important}
+.help-finder-inner{width:min(100%,850px);margin:0 auto}.help-finder-top{display:flex;align-items:center;gap:16px;margin-bottom:24px}.help-back,.help-back-step,.help-secondary{border:1px solid var(--line);background:transparent;color:var(--text);border-radius:9px;padding:10px 14px;cursor:pointer}.help-finder-hero{text-align:center;margin:0 auto 24px;max-width:650px}.help-finder-icon{font-size:34px;margin-bottom:8px}.help-finder-hero h1{font-size:clamp(30px,5vw,45px);margin:6px 0 10px;letter-spacing:-1.5px}.help-finder-hero p{color:var(--muted);line-height:1.6;margin:0}.help-finder-card,.help-finder-result{max-width:720px;margin:0 auto;padding:clamp(18px,4vw,30px);border:1px solid var(--line);border-radius:18px;background:var(--panel, #101c2c);box-shadow:var(--shadow)}.help-step-top{display:flex;justify-content:space-between;gap:10px;color:var(--cyan);font-size:10px;font-weight:850;letter-spacing:1.4px}.help-progress{height:6px;background:#26364d;border-radius:99px;overflow:hidden;margin:12px 0 24px}.help-progress span{height:100%;width:33%;display:block;background:linear-gradient(90deg,var(--cyan),var(--purple));transition:width .2s}.help-finder-card h2{font-size:clamp(21px,3vw,28px);margin:0 0 8px}.help-question-hint{color:var(--muted);line-height:1.5;margin:0 0 20px}.help-suggestions-label,.help-custom-label{display:block;font-size:10px;letter-spacing:1.2px;font-weight:850;color:var(--muted);margin:15px 0 9px}.help-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.help-choice{padding:13px;text-align:left;border:1px solid var(--line);border-radius:11px;background:rgba(100,130,170,.07);color:var(--text);cursor:pointer;min-height:54px;font:inherit;transition:.15s}.help-choice:hover{border-color:var(--cyan)}.help-choice.selected{border-color:var(--cyan);background:rgba(66,232,255,.12);box-shadow:inset 0 0 0 1px var(--cyan)}.help-finder-card textarea{width:100%;resize:vertical;min-height:68px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--input-bg,#091321);color:var(--text);font:inherit}.help-finder-actions,.help-result-actions{display:flex;justify-content:space-between;gap:10px;margin-top:18px}.help-finder-actions button{min-width:120px}.help-finder-actions button:disabled{opacity:.4;cursor:not-allowed}.help-finder-note{text-align:center;color:var(--muted);font-size:10px;margin:18px 0 0}.help-finder-result{text-align:center}.help-result-icon{width:52px;height:52px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:#123c36;color:#78e5bd;font-size:25px}.help-finder-result h2{font-size:30px;margin:8px 0}.help-finder-result>p{color:var(--muted);line-height:1.6}.help-result-details{margin:18px 0;text-align:left;display:grid;gap:10px}.help-result-item{padding:14px;border:1px solid var(--line);border-radius:11px;background:rgba(100,130,170,.07)}.help-result-item b{display:block;color:var(--cyan);font-size:11px;letter-spacing:1px;margin-bottom:5px}.help-result-item p{margin:0;color:var(--text);line-height:1.55}.help-result-actions{justify-content:center;flex-wrap:wrap}
+body[data-theme="light"] .help-finder-card,body[data-theme="light"] .help-finder-result{background:#fff}body[data-theme="light"] .help-choice{background:#f4f7fb}body[data-theme="light"] .help-choice.selected{background:#e4f8fc}body[data-theme="light"] .help-finder-card textarea{background:#fff;color:#182338}
+@media(max-width:600px){.help-choice-grid{grid-template-columns:1fr}.help-finder-top{margin-bottom:16px}.help-finder-screen{padding:15px 12px 35px}.help-finder-actions button{flex:1}.help-finder-actions,.help-result-actions{flex-direction:column}.help-finder-actions button,.help-result-actions button{width:100%}}
+</style>
+
+
+<style id="limitlessMathDetectiveStyles">
+.detective-screen{display:none;min-height:calc(100vh - 108px);padding:22px 18px 48px;background:radial-gradient(ellipse at 50% 0%,#20385b66,transparent 56%);color:var(--text);overflow:auto}
+body[data-view="detective"] .detective-screen{display:block;min-height:calc(100vh - 108px)}
+body[data-view="detective"] main,body[data-view="detective"] .home-screen,body[data-view="detective"] .games-screen,body[data-view="detective"] .practice-screen,body[data-view="detective"] .test-center,body[data-view="detective"] .help-finder-screen,body[data-view="detective"] #testingModeBar{display:none!important}
+.detective-inner{width:min(100%,1050px);margin:0 auto}.detective-top{display:flex;align-items:center;gap:15px;margin-bottom:20px}.detective-back{border:1px solid var(--line);background:transparent;color:var(--text);border-radius:9px;padding:10px 14px}.detective-hero{text-align:center;max-width:680px;margin:0 auto 26px}.detective-badge{width:58px;height:58px;border-radius:18px;margin:0 auto 12px;display:grid;place-items:center;font-size:30px;background:linear-gradient(135deg,#153c51,#34265d);border:1px solid #42617d;box-shadow:0 10px 35px #0004}.detective-hero h1{font-size:clamp(34px,5vw,48px);letter-spacing:-1.5px;margin:7px 0}.detective-hero p{color:var(--muted);line-height:1.6;margin:0}.detective-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:15px}.detective-card,.detective-results{border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#131f32ee,#0c1524ee);padding:clamp(17px,3vw,25px);box-shadow:var(--shadow)}.detective-card-kicker{font-size:10px;font-weight:900;letter-spacing:1.5px;color:var(--cyan)}.detective-card h2,.detective-results h2{font-size:22px;margin:7px 0}.detective-muted{color:var(--muted);line-height:1.6;font-size:13px}.detective-input-card label{display:block;font-size:10px;font-weight:850;letter-spacing:1.2px;color:#a9bad2;margin:17px 0 7px}.detective-input-card input,.detective-input-card textarea{display:block;width:100%;padding:12px;border:1px solid #344761;border-radius:10px;background:#091321;color:var(--text);font:inherit;outline:none}.detective-input-card textarea{resize:vertical;min-height:155px;line-height:1.7;font-family:ui-monospace,SFMono-Regular,monospace}.detective-input-card input:focus,.detective-input-card textarea:focus{border-color:var(--cyan)}.detective-example-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}.detective-example{padding:7px 10px;font-size:11px;background:transparent}.detective-example-row span,.detective-disclaimer{font-size:10px;color:var(--muted)}.detective-investigate{width:100%;margin-top:16px;padding:13px 16px}.detective-investigate span{float:right;font-size:18px}.detective-disclaimer{text-align:center;margin:11px 0 0}.detective-guide{display:flex;gap:13px;margin:20px 0;align-items:flex-start}.detective-guide>span{width:32px;height:32px;flex:0 0 32px;display:grid;place-items:center;border-radius:10px;background:#17374a;color:var(--cyan);font-weight:900;font-size:11px}.detective-guide b{font-size:13px}.detective-guide p{font-size:12px;line-height:1.55;color:var(--muted);margin:4px 0 0}.detective-guide-note,.detective-next-clue{padding:13px;border:1px dashed #3a506b;border-radius:11px;color:var(--muted);font-size:11px;line-height:1.6;margin-top:18px}.detective-results{margin-top:16px}.detective-result-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.detective-result-stamp{font-size:9px;letter-spacing:1px;color:var(--green);border:1px solid #28644f;border-radius:99px;padding:7px 10px}.detective-step-results{display:grid;gap:8px;margin-top:15px}.detective-step{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:11px;background:#0a1422}.detective-step-number{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:#1a2b40;color:#a9bdd8;font-size:11px;font-weight:900}.detective-step code{font-size:13px;color:var(--text);overflow-wrap:anywhere;white-space:pre-wrap}.detective-step-status{font-size:10px;font-weight:850;color:var(--green)}.detective-step.issue{border-color:#a75b48;background:#2a191b}.detective-step.issue .detective-step-number{background:#63302d;color:#ffd3c9}.detective-step.issue .detective-step-status{color:#ff9e8d}.detective-next-clue{border-style:solid;border-color:#35516f;background:#102238;color:#dce9f8}.detective-next-clue b{color:var(--cyan)}.detective-result-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.detective-results[hidden]{display:none!important}body[data-theme="light"] .detective-card,body[data-theme="light"] .detective-results{background:#fff}body[data-theme="light"] .detective-input-card input,body[data-theme="light"] .detective-input-card textarea,body[data-theme="light"] .detective-step{background:#f5f8fc;color:#182338}body[data-theme="light"] .detective-step code{color:#182338}
+@media(max-width:720px){.detective-screen{padding:14px 12px 32px}.detective-grid{grid-template-columns:1fr}.detective-guide-card{order:2}.detective-result-head{align-items:flex-start;flex-direction:column}.detective-step{grid-template-columns:30px minmax(0,1fr)}.detective-step-status{grid-column:2}.detective-result-actions{flex-direction:column}.detective-result-actions button{width:100%}}
+</style>
+
+<style>
+/* LIMITLESS 2.3.5 — visual polish, responsive refinements, and accessibility details */
+:root{--brand-a:#18c8df;--brand-b:#8b6cf6;--surface-glass:rgba(17,27,45,.84);--focus-ring:0 0 0 3px rgba(66,232,255,.22)}
+html{scroll-behavior:smooth}
+body{letter-spacing:.005em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+header{background:linear-gradient(100deg,rgba(8,14,26,.97),rgba(12,20,36,.91));border-bottom-color:rgba(116,151,192,.2)}
+.brand{letter-spacing:.055em}.brand .logo{width:36px;height:36px;border-radius:12px;box-shadow:0 5px 20px rgba(66,232,255,.2),inset 0 1px 0 rgba(255,255,255,.35)}
+.mode-bar{background:rgba(10,19,34,.96);border-bottom-color:rgba(116,151,192,.2);backdrop-filter:blur(18px);gap:13px}
+.mode-bar .view-switch{background:rgba(21,34,55,.72);border:1px solid rgba(112,139,175,.19);border-radius:13px;padding:4px;gap:3px}
+.mode-bar .view-switch button{border:1px solid transparent;border-radius:9px;min-width:0;padding:9px 13px;color:#a9bad2;font-size:11px;font-weight:700;white-space:nowrap}
+.mode-bar .view-switch button:hover{background:rgba(83,117,160,.17);color:#fff;transform:translateY(-1px)}
+.mode-bar .view-switch button.active{background:linear-gradient(120deg,rgba(24,200,223,.19),rgba(139,108,246,.2));border-color:rgba(99,187,225,.35);color:#f4fbff;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.profile-picker{border-color:rgba(112,139,175,.24);background:rgba(18,31,51,.8);border-radius:11px}
+button{border-radius:11px;font-weight:650;transition:transform .16s ease,border-color .16s ease,background .16s ease,box-shadow .16s ease}
+button.primary{box-shadow:0 6px 18px rgba(20,133,171,.16),inset 0 1px 0 rgba(255,255,255,.15)}
+button.primary:hover{box-shadow:0 9px 24px rgba(20,133,171,.25),inset 0 1px 0 rgba(255,255,255,.18)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:0;box-shadow:var(--focus-ring)!important}
+input,select,textarea{accent-color:#18bfd5}
+.sidebar,.workspace{border-color:rgba(112,139,175,.22);box-shadow:0 18px 55px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.025)}
+.side-head{background:linear-gradient(130deg,rgba(25,43,67,.48),transparent)}
+.expr,.calc-output-box,.result,.hint{border-radius:13px}
+.expr{transition:border-color .16s ease,background .16s ease,transform .16s ease}
+.expr:hover{border-color:rgba(66,190,220,.48)}
+.toolbar{background:rgba(15,25,42,.72)}
+.plot-wrap{background-image:radial-gradient(ellipse at 50% 50%,rgba(25,49,79,.15),transparent 70%)}
+.home-screen{background-image:radial-gradient(ellipse at 18% 12%,rgba(24,200,223,.09),transparent 35%),radial-gradient(ellipse at 85% 65%,rgba(139,108,246,.11),transparent 38%)}
+.home-platform{border-color:rgba(104,145,191,.28);box-shadow:0 22px 65px rgba(0,0,0,.23),inset 0 1px 0 rgba(255,255,255,.04)}
+.home-destination{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.home-destination:hover{transform:translateY(-3px);border-color:rgba(66,210,230,.48);box-shadow:0 14px 35px rgba(0,0,0,.2)}
+.help-finder-card,.detective-card,.detective-results,.game-card,.tc-card,.practice-lesson,.practice-video,.solve-x-card{border-radius:18px}
+.help-finder-card,.game-card,.tc-card,.practice-lesson{box-shadow:0 14px 42px rgba(0,0,0,.13),inset 0 1px 0 rgba(255,255,255,.025)}
+.help-choice-grid button,.detective-example{border-radius:11px}
+.detective-input-card input,.detective-input-card textarea{border-radius:12px}
+.detective-step{border-radius:12px}
+/* Keep all long-form areas readable and scrollable on narrow screens. */
+@media(max-width:850px){
+ .mode-bar{gap:8px;padding:7px 10px;scrollbar-width:thin}
+ .mode-bar .view-switch{max-width:100%;overflow-x:auto;scrollbar-width:thin}
+ .mode-bar .view-switch button{padding:9px 11px}
+ .profile-picker{flex:0 0 auto}
+ header{backdrop-filter:blur(14px)}
+}
+@media(max-width:520px){
+ .brand{font-size:14px;gap:8px}
+ .brand .logo{width:32px;height:32px}
+ .brand small{font-size:8px;letter-spacing:1.4px}
+ .mode-bar-label{display:none}
+ .mode-bar .view-switch{width:100%;}
+ .mode-bar .view-switch button{font-size:10px;min-height:36px;padding:8px 10px}
+ .profile-picker{width:100%;justify-content:space-between}
+ .profile-picker select{flex:1;max-width:none}
+ .header-actions{gap:5px}
+ .home-platform{border-radius:17px}
+}
+body[data-theme="light"] header{background:rgba(255,255,255,.94)}
+body[data-theme="light"] .mode-bar{background:rgba(246,249,253,.97);border-color:#d7e1ec}
+body[data-theme="light"] .mode-bar .view-switch{background:#eaf0f7;border-color:#d7e1ec}
+body[data-theme="light"] .mode-bar .view-switch button{color:#52657e}
+body[data-theme="light"] .mode-bar .view-switch button.active{background:linear-gradient(120deg,#d8f4f7,#e9e2fb);border-color:#b5d3e2;color:#17374b}
+body[data-theme="light"] .profile-picker{background:#f4f7fb;border-color:#d7e1ec}
+body[data-theme="light"] .sidebar,body[data-theme="light"] .workspace{box-shadow:0 14px 42px rgba(42,66,95,.09)}
+body[data-theme="light"] .toolbar{background:#f8fafd}
+body[data-theme="light"] .home-platform{box-shadow:0 20px 55px rgba(42,66,95,.1)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body data-view="home">
@@ -1078,10 +1189,10 @@ body[data-view="testcenter"] #tcTestPrompt{min-height:110px;resize:vertical}
 </div>
 <header>
  <div class="brand"><div class="logo">L</div><div>LIMITLESS<small>MATHEMATICS, WITHOUT LIMITS</small></div></div>
- <div class="header-actions"><span class="status">● ENGINE READY</span><span class="status">v2.3.3</span><button class="ghost optional" id="examplesBtn">Examples</button><button class="ghost optional" id="helpBtn">Help</button><button class="primary" id="saveBtn">Export graph</button></div>
+ <div class="header-actions"><span class="status">● ENGINE READY</span><span class="status">v2.3.5</span><button class="ghost optional" id="examplesBtn">Examples</button><button class="ghost optional" id="helpBtn">Help</button><button class="primary" id="saveBtn">Export graph</button></div>
  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch theme">☀️ Light mode</button>
 </header>
-<nav class="mode-bar" aria-label="Limitless modes"><div class="mode-bar-label">MODES</div><div class="view-switch"><button data-view="home">Home</button><button data-view="calculator">Calculator</button><button data-view="solver">Solve for Variable</button><button data-view="graphing" class="active">Graphing</button><button data-view="games">Games</button><button data-view="practice">Practice</button><button data-view="testing">Testing Mode</button><button data-view="testcenter">Test Center</button></div><div class="profile-picker"><label for="learningProfile">MY LEVEL</label><select id="learningProfile" aria-label="Choose your learning level" title="Choose your learning level"><option value="k">Kindergarten</option><option value="g1">Grade 1</option><option value="g2">Grade 2</option><option value="g3">Grade 3</option><option value="g4">Grade 4</option><option value="g5">Grade 5</option><option value="g6">Grade 6</option><option value="g7">Grade 7</option><option value="g8">Grade 8</option><option value="g9">Grade 9</option><option value="g10">Grade 10</option><option value="g11">Grade 11</option><option value="g12">Grade 12</option><option value="college">College</option><option value="beyond">Beyond College</option><option value="casual">Casual</option></select></div><div class="mode-bar-note">Your level changes examples and explanations</div></nav>
+<nav class="mode-bar" aria-label="Limitless modes"><div class="mode-bar-label">MODES</div><div class="view-switch"><button data-view="home" class="active" aria-current="page">Home</button><button data-view="calculator">Calculator</button><button data-view="percentages">Percentages</button><button data-view="solver">Solve for Variable</button><button data-view="graphing">Graphing</button><button data-view="games">Games</button><button data-view="practice">Practice</button><button data-view="help">Get Help</button><button data-view="detective">Math Detective</button><button data-view="testing">Testing Mode</button><button data-view="testcenter">Test Center</button></div><div class="profile-picker"><label for="learningProfile">MY LEVEL</label><select id="learningProfile" aria-label="Choose your learning level" title="Choose your learning level"><option value="k">Kindergarten</option><option value="g1">Grade 1</option><option value="g2">Grade 2</option><option value="g3">Grade 3</option><option value="g4">Grade 4</option><option value="g5">Grade 5</option><option value="g6">Grade 6</option><option value="g7">Grade 7</option><option value="g8">Grade 8</option><option value="g9">Grade 9</option><option value="g10">Grade 10</option><option value="g11">Grade 11</option><option value="g12">Grade 12</option><option value="college">College</option><option value="beyond">Beyond College</option><option value="casual">Casual</option></select></div><div class="mode-bar-note">Your level changes examples and explanations</div></nav>
 <section id="testingModeConfirm" role="dialog" aria-modal="true" aria-labelledby="testingConfirmTitle" aria-describedby="testingConfirmDescription">
  <div class="testing-confirm-card">
   <div class="testing-confirm-icon" aria-hidden="true">📝</div>
@@ -1092,19 +1203,6 @@ body[data-view="testcenter"] #tcTestPrompt{min-height:110px;resize:vertical}
   <div class="testing-confirm-actions">
    <button type="button" id="confirmEnterTesting">Continue to Testing Mode</button>
    <button type="button" id="cancelEnterTesting">Go Back</button>
-  </div>
- </div>
-</section>
-<section id="exitTestingModeConfirm" role="dialog" aria-modal="true" aria-labelledby="exitTestingConfirmTitle" aria-describedby="exitTestingConfirmDescription">
- <div class="testing-confirm-card">
-  <div class="testing-confirm-icon" aria-hidden="true">⚠️</div>
-  <div class="eyebrow">LIMITLESS · TESTING MODE</div>
-  <h1 id="exitTestingConfirmTitle">Are you sure you want to leave Testing Mode?</h1>
-  <p id="exitTestingConfirmDescription">Your teacher will be notified.</p>
-  <p class="testing-confirm-warning"><strong>Important:</strong> Teacher notifications are not active yet. This is a preview of the warning that will appear when that feature is added.</p>
-  <div class="testing-confirm-actions">
-   <button type="button" id="confirmLeaveTesting">Yes, Leave Testing Mode</button>
-   <button type="button" id="cancelLeaveTesting">Stay in Testing Mode</button>
   </div>
  </div>
 </section>
@@ -1142,13 +1240,88 @@ body[data-view="testcenter"] #tcTestPrompt{min-height:110px;resize:vertical}
     <button class="home-destination" data-home-target="analysis"><span class="dest-icon">∫</span><strong>Analysis</strong><small>Derivatives, integrals, and roots</small></button>
     <button class="home-destination" data-home-target="tools"><span class="dest-icon">⚙</span><strong>Tools</strong><small>Explore the built-in math tools</small></button>
     <button class="home-destination" data-home-target="calculator"><span class="dest-icon">⌗</span><strong>Calculator</strong><small>Scientific calculations in fullscreen</small></button>
+    <button class="home-destination" data-home-target="percentages"><span class="dest-icon">％</span><strong>Percentages</strong><small>Convert percentages, decimals, and fractions</small></button>
     <button class="home-destination" data-home-target="solver"><span class="dest-icon">x = ?</span><strong>Solve for Any Variable</strong><small>Find unknown values and see every step</small></button>
     <button class="home-destination" data-home-target="games"><span class="dest-icon">⚡</span><strong>Games</strong><small>Beat the clock with smart math challenges</small></button>
     <button class="home-destination" data-home-target="testing"><span class="dest-icon">⌗</span><strong>Testing Mode</strong><small>A clean calculator with no explanations</small></button>
     <button class="home-destination" data-home-target="testcenter"><span class="dest-icon">📝</span><strong>Test Center</strong><small>Teacher- and parent-created tests</small></button>
+    <button class="home-destination" data-home-target="help"><span class="dest-icon">💡</span><strong>What Do You Need Help With?</strong><small>Answer a few questions to find the right kind of math help</small></button>
+   <button class="home-destination" data-home-target="detective"><span class="dest-icon">🔎</span><strong>Math Detective</strong><small>Investigate your work and find the step where things went wrong</small></button>
    </div>
   </div>
   <div class="home-footer" id="homeProfileNote">YOUR LEARNING LEVEL · CASUAL</div><div class="home-footer">FREE TO USE · NO ACCOUNT REQUIRED · LIMITLESS</div>
+ </div>
+</section>
+<section class="percent-screen" id="percentScreen" aria-label="Percentages and number conversions">
+ <div class="percent-inner">
+  <div class="eyebrow">LIMITLESS · NUMBER CONVERTER</div>
+  <div class="percent-hero"><div class="eyebrow">PERCENTAGES · DECIMALS · FRACTIONS</div><h1>Convert with confidence.</h1><p>Switch between percentages, decimals, and fractions. Limitless calculates the conversion and shows the rule behind it.</p></div>
+  <div class="percent-card">
+   <div class="percent-controls"><div><label for="percentFrom">CONVERT FROM</label><select id="percentFrom"><option value="percent">Percentage</option><option value="decimal">Decimal</option><option value="fraction">Fraction</option></select></div><div><label for="percentTo">CONVERT TO</label><select id="percentTo"><option value="decimal">Decimal</option><option value="fraction">Fraction</option><option value="percent">Percentage</option></select></div></div>
+   <label for="percentValue" style="margin-top:18px">YOUR VALUE</label><input class="percent-input" id="percentValue" type="text" inputmode="decimal" placeholder="Example: 37.5 or 3/8" autocomplete="off">
+   <div class="percent-result"><small>YOUR CONVERSION</small><output id="percentOutput" aria-live="polite">Your answer will appear here.</output></div>
+   <p class="percent-explain" id="percentExplanation">Choose a conversion, enter a value, and Limitless will explain how it changed.</p>
+   <div class="percent-examples"><button type="button" data-percent-example="25">Try 25%</button><button type="button" data-percent-example="0.375">Try 0.375</button><button type="button" data-percent-example="3/8">Try 3/8</button></div>
+  </div>
+ </div>
+</section>
+<section class="help-finder-screen" id="helpFinderScreen" aria-label="Find the math help you need">
+ <div class="help-finder-inner">
+  <div class="help-finder-top"><button class="help-back" id="helpBackHome">← Back</button><span class="eyebrow">LIMITLESS LEARNING SUPPORT</span></div>
+  <div class="help-finder-hero"><div class="help-finder-icon">💡</div><h1>What do you need help with?</h1><p>Answer a few quick questions. Your choices will guide you to the kind of math support you need.</p></div>
+  <div class="help-finder-card" id="helpFinderCard">
+   <div class="help-step-top"><span id="helpStepLabel">QUESTION 1</span><span id="helpStepCount">1 of 3</span></div>
+   <div class="help-progress"><span id="helpProgressFill"></span></div>
+   <h2 id="helpQuestionTitle">What would you like help with?</h2>
+   <p class="help-question-hint" id="helpQuestionHint">Choose the option that sounds closest. You can also type your own answer.</p>
+   <div class="help-suggestions-label">SUGGESTIONS</div>
+   <div class="help-choice-grid" id="helpChoiceGrid"></div>
+   <label class="help-custom-label" for="helpCustomAnswer">Or tell us in your own words</label>
+   <textarea id="helpCustomAnswer" rows="2" placeholder="Type anything you need help with..."></textarea>
+   <div class="help-finder-actions"><button class="help-back-step" id="helpPreviousQuestion" disabled>Back</button><button class="primary" id="helpNextQuestion" disabled>Continue →</button></div>
+   <p class="help-finder-note">FREE BUILT-IN COACH · NO ACCOUNT OR API KEY</p>
+  </div>
+  <div class="help-finder-result" id="helpFinderResult" hidden>
+   <div class="help-result-icon">✓</div><div class="eyebrow">YOUR HELP PLAN</div><h2>Here's where to start</h2><p id="helpResultSummary"></p>
+   <div class="help-result-details" id="helpResultDetails"></div>
+   <div class="help-coach" id="helpCoach" hidden>
+    <div class="help-coach-heading"><div class="help-coach-avatar">✦</div><div><strong>Limitless Learning Coach</strong><small>Your interactive math helper · Built into Limitless</small></div></div>
+    <div class="help-chat-log" id="helpChatLog" aria-live="polite"></div>
+    <div class="help-chat-suggestions" id="helpChatSuggestions"></div>
+    <div class="help-chat-compose"><textarea id="helpChatInput" rows="2" placeholder="Ask a follow-up or tell me what is confusing..."></textarea><button class="primary" id="helpChatSend" type="button">Send ↑</button></div>
+    <p class="help-coach-disclaimer">This free helper uses built-in teaching rules and examples, not a connected AI model. It can guide common math topics, but double-check important answers.</p>
+   </div>
+   <div class="help-result-actions"><button class="primary" id="helpStartOver">Start over</button><button class="help-secondary" id="helpReturnHome">Back to Limitless</button></div>
+  </div>
+ </div>
+</section>
+<section class="detective-screen" id="detectiveScreen" aria-label="Limitless Math Detective">
+ <div class="detective-inner">
+  <div class="detective-top"><button class="detective-back" id="detectiveBack">← Back</button><span class="eyebrow">LIMITLESS · MATH INVESTIGATION</span></div>
+  <div class="detective-hero"><div class="detective-badge">🔎</div><div class="eyebrow">DON'T JUST FIX IT. UNDERSTAND IT.</div><h1>Math Detective</h1><p>Show your work, investigate each step, and discover where your solution first went off track.</p></div>
+  <div class="detective-grid">
+   <div class="detective-card detective-input-card">
+    <div class="detective-card-kicker">CASE FILE 001</div><h2>Open an investigation</h2><p class="detective-muted">Enter the original problem, then put each line of your work on a separate line. When you are finished, click Analyze My Work to see which step may need fixing.</p>
+    <label for="detectiveProblem">THE ORIGINAL PROBLEM</label><input id="detectiveProblem" placeholder="Example: Solve 2(x + 3) = 14" autocomplete="off">
+    <label for="detectiveWork">YOUR WORK · ONE STEP PER LINE</label><textarea id="detectiveWork" rows="7" placeholder="2(x + 3) = 14&#10;2x + 6 = 14&#10;2x = 8&#10;x = 4"></textarea>
+    <div class="detective-example-row"><button type="button" class="detective-example" id="detectiveExample">Load example</button><span>Tip: include the first equation in your steps.</span></div>
+    <button class="primary detective-investigate" id="detectiveInvestigate" aria-label="Analyze my work and show where a math step may have gone wrong">Analyze My Work <span>→</span></button>
+    <p class="detective-disclaimer">Built-in math checking · No AI · Your work stays in this page</p>
+   </div>
+   <div class="detective-card detective-guide-card">
+    <div class="detective-card-kicker">HOW IT WORKS</div><h2>Every step leaves a clue.</h2>
+    <div class="detective-guide"><span>01</span><div><b>Set the scene</b><p>Tell Math Detective what you were trying to solve.</p></div></div>
+    <div class="detective-guide"><span>02</span><div><b>Follow the evidence</b><p>It compares each line with the one before it to check whether the math stayed equivalent.</p></div></div>
+    <div class="detective-guide"><span>03</span><div><b>Find the turning point</b><p>If a step changes the math, it highlights the first place to review.</p></div></div>
+    <div class="detective-guide-note">Math Detective checks common numeric and algebraic expressions. It may not understand every kind of problem or every valid transformation.</div>
+   </div>
+  </div>
+  <div class="detective-results" id="detectiveResults" hidden aria-live="polite">
+   <div class="detective-result-head"><div><div class="detective-card-kicker">INVESTIGATION REPORT</div><h2 id="detectiveResultTitle">Your results</h2></div><span class="detective-result-stamp">CASE REVIEWED</span></div>
+   <p id="detectiveResultSummary" class="detective-muted"></p><div id="detectiveStepResults" class="detective-step-results"></div>
+   <div class="detective-next-clue" id="detectiveNextClue"></div>
+   <div class="detective-result-actions"><button id="detectiveTryAgain" class="primary">Investigate another problem</button><button id="detectiveBackToHome" class="detective-back">Back to Limitless</button></div>
+  </div>
  </div>
 </section>
 <section class="games-screen" id="gamesScreen" aria-label="Limitless Games">
@@ -1216,6 +1389,45 @@ body[data-view="testcenter"] #tcTestPrompt{min-height:110px;resize:vertical}
    <article class="tc-card"><h2 style="margin-top:0">🎓 Student</h2><p class="tc-muted">Choose a test your teacher or parent has prepared on this device.</p><div id="tcAvailableTests"><p class="tc-muted">No tests created yet. Ask your teacher or parent to create one.</p></div>
    </article>
   </div>
+  <section class="tc-card spq-hub" id="studentPracticeHub" aria-label="Student practice quizzes">
+   <div class="spq-heading"><div><div class="eyebrow">STUDENT-OWNED · NOT OFFICIAL</div><h2>📚 Student Practice Quizzes</h2><p class="tc-muted">Make your own practice quizzes, take them, and share them with a code. These never become teacher tests or affect teacher results.</p></div><span class="spq-tag">PRACTICE ONLY</span></div>
+   <div class="spq-grid">
+    <article class="spq-panel">
+     <h3>Create a practice quiz</h3>
+     <div class="tc-field"><label for="spqTitle">QUIZ NAME</label><input id="spqTitle" maxlength="90" placeholder="e.g. Solving Equations Practice"></div>
+     <div class="tc-field"><label for="spqInstructions">INSTRUCTIONS (OPTIONAL)</label><textarea id="spqInstructions" rows="2" placeholder="Practice at your own pace..."></textarea></div>
+     <div class="spq-divider"></div><h4 id="spqQuestionHeading">Question 1</h4>
+     <div class="tc-field"><label for="spqQuestion">QUESTION</label><textarea id="spqQuestion" rows="3" placeholder="Write your question..."></textarea></div>
+     <div class="tc-field"><label for="spqType">ANSWER TYPE</label><select id="spqType"><option value="written">Written answer</option><option value="multiple">Multiple choice</option></select></div>
+     <div id="spqChoicesBox" hidden>
+      <div class="tc-field"><label>FOUR ANSWER CHOICES</label><input id="spqChoice0" placeholder="Choice A"><input id="spqChoice1" placeholder="Choice B"><input id="spqChoice2" placeholder="Choice C"><input id="spqChoice3" placeholder="Choice D"></div>
+      <div class="tc-field"><label for="spqCorrectChoice">CORRECT CHOICE</label><select id="spqCorrectChoice"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></div>
+     </div>
+     <div id="spqWrittenBox" class="tc-field"><label for="spqAnswer">CORRECT ANSWER</label><input id="spqAnswer" placeholder="Enter the answer"></div>
+     <div class="spq-settings"><label><input id="spqCalculator" type="checkbox"> Calculator allowed</label><label><input id="spqBonus" type="checkbox"> Bonus question</label></div>
+     <div class="tc-actions"><button type="button" id="spqAddQuestion">＋ Add question to quiz</button><button type="button" id="spqResetQuestion" class="ghost">Clear question</button></div>
+     <div id="spqDraftList" class="spq-draft-list"><p class="tc-muted">No questions added yet.</p></div>
+     <div class="tc-actions"><button type="button" class="primary" id="spqSaveQuiz">SAVE PRACTICE QUIZ</button></div><div id="spqBuilderStatus" class="tc-muted" aria-live="polite"></div>
+    </article>
+    <article class="spq-panel">
+     <h3>Your practice library</h3><p class="tc-muted">Quizzes saved here are separate from the teacher's official test list.</p>
+     <div id="spqLibrary"><p class="tc-muted">You haven't made a practice quiz yet.</p></div>
+     <div class="spq-divider"></div><h3>Share or import a quiz</h3>
+     <p class="tc-muted">Share creates a code you can send to a friend. They paste it below to add a copy to their own practice library.</p>
+     <textarea id="spqShareCode" rows="4" placeholder="A shared quiz code will appear here, or paste a code you received..."></textarea>
+     <div class="tc-actions"><button type="button" id="spqCopyCode">COPY CODE</button><button type="button" class="primary" id="spqImportCode">IMPORT QUIZ</button></div><div id="spqShareStatus" class="tc-muted" aria-live="polite"></div>
+    </article>
+   </div>
+  </section>
+  <section class="tc-card spq-taking" id="spqTakingPanel" hidden>
+   <div class="eyebrow">STUDENT PRACTICE · NO OFFICIAL SCORE</div><div class="tc-muted" id="spqTakeInstructions"></div>
+   <div class="tc-progress"><span id="spqProgressBar"></span></div><div class="tc-muted" id="spqCounter"></div><h2 id="spqPrompt"></h2>
+   <div id="spqTakeAnswer"></div>
+   <div id="spqTakeCalculator" class="spq-calculator" hidden><label for="spqCalcInput">PRACTICE CALCULATOR</label><div class="spq-calc-row"><input id="spqCalcInput" placeholder="e.g. (12*8)+5"><button type="button" id="spqCalcRun">Calculate</button></div><div id="spqCalcResult" class="tc-muted"></div></div>
+   <div id="spqTakeFeedback" class="tc-muted" aria-live="polite"></div>
+   <div class="tc-actions"><button type="button" id="spqCheckAnswer" class="primary">CHECK ANSWER</button><button type="button" id="spqNextQuestion" hidden>NEXT QUESTION →</button><button type="button" id="spqStopPractice">BACK TO PRACTICE LIBRARY</button></div>
+  </section>
+  <section class="tc-card spq-taking" id="spqResultsPanel" hidden><div class="eyebrow">PRACTICE COMPLETE</div><h2 id="spqFinalScore"></h2><p class="tc-muted" id="spqFinalDetails"></p><button type="button" class="primary" id="spqBackToLibrary">BACK TO PRACTICE LIBRARY</button></section>
   <section class="tc-card" id="tcTakingPanel" hidden>
    <div class="tc-lock-notice" id="tcLockNotice" role="status">🔒 LOCKED MODE IS ON — Stay on this test until you submit it.</div><div class="tc-muted" id="tcTestInstructionsView"></div><div class="tc-progress"><span id="tcProgressBar"></span></div>
    <div class="tc-muted" id="tcQuestionCounter">QUESTION 1</div><h2 id="tcQuestionText" style="font-size:clamp(25px,4vw,38px)"></h2>
@@ -1530,6 +1742,16 @@ body[data-view="testcenter"] #tcTestPrompt{min-height:110px;resize:vertical}
   }catch(e){box.innerHTML='<div class="eyebrow">CHECK YOUR EQUATION</div><h2>Could not solve that yet.</h2><p class="solve-x-message">'+e.message+'</p>';}}
  $('solveXForm').addEventListener('submit',e=>{e.preventDefault();renderSolveX()});document.querySelectorAll('[data-solve-example]').forEach(b=>b.addEventListener('click',()=>{$('solveXEquation').value=b.dataset.solveExample;renderSolveX()}));
 
+
+ // Percentages converter: exact fraction reduction and clear conversion explanations.
+ const percentGcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=b;b=a%b;a=t;}return a||1};
+ function percentParse(value,kind){let n;if(kind==='fraction'){const m=value.trim().match(/^([+-]?\d+)\s*\/\s*(\d+)$/);if(!m||Number(m[2])===0)throw Error('Enter a fraction like 3/8. The denominator cannot be zero.');n=Number(m[1])/Number(m[2]);}else{const raw=value.trim().replace(/%$/,'');if(!raw)throw Error('Enter a value to convert.');n=Number(raw);if(!Number.isFinite(n))throw Error('Enter a valid number.');if(kind==='percent')n/=100;}return n;}
+ function percentFraction(n){const den=1000000,num=Math.round(n*den),g=percentGcd(num,den);return (num/g)+'/'+(den/g)}
+ function percentFmt(n){if(Math.abs(n)<1e-12)n=0;return Number(n.toPrecision(12)).toString()}
+ function runPercentConversion(){const from=$('percentFrom').value,to=$('percentTo').value,raw=$('percentValue').value.trim(),out=$('percentOutput'),ex=$('percentExplanation');if(!raw){out.textContent='Your answer will appear here.';ex.textContent='Choose a conversion, enter a value, and Limitless will explain how it changed.';return;}try{const n=percentParse(raw,from);let answer,rule;if(from===to){answer=from==='fraction'?raw:from==='percent'?percentFmt(n*100)+'%':percentFmt(n);rule='The starting and ending formats are the same, so the value stays unchanged.';}else if(to==='decimal'){answer=percentFmt(n);rule=from==='percent'?'Divide the percentage by 100 to change it into a decimal.': 'Divide the numerator by the denominator to change the fraction into a decimal.';}else if(to==='percent'){answer=percentFmt(n*100)+'%';rule=from==='decimal'?'Multiply the decimal by 100 and add the percent sign.':'Divide the numerator by the denominator, then multiply by 100 and add the percent sign.';}else{answer=percentFraction(n);rule=from==='percent'?'Write the percentage over 100, then simplify the fraction.':'Write the decimal as a fraction and simplify it.';}out.textContent=answer;ex.textContent=rule+' The converted value is '+answer+'.';}catch(e){out.textContent='Check your input';ex.textContent=e.message;}}
+ $('percentValue').addEventListener('input',runPercentConversion);$('percentFrom').addEventListener('change',runPercentConversion);$('percentTo').addEventListener('change',runPercentConversion);
+ document.querySelectorAll('[data-percent-example]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.percentExample;if(v.includes('/')){$('percentFrom').value='fraction';$('percentTo').value='percent';}else if(Number(v)<1){$('percentFrom').value='decimal';$('percentTo').value='fraction';}else{$('percentFrom').value='percent';$('percentTo').value='decimal';} $('percentValue').value=v;runPercentConversion();}));
+
  // Home screen and the workspace tabs
  let testingEntryConfirmed=false;
  function switchView(view,confirmedEntry=false){
@@ -1543,7 +1765,7 @@ body[data-view="testcenter"] #tcTestPrompt{min-height:110px;resize:vertical}
   const testing=view==='testing';
   document.body.classList.toggle('testing-mode',testing);
   document.body.dataset.view=testing?'calculator':view;
-  document.querySelectorAll('.view-switch [data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
+  document.querySelectorAll('.view-switch [data-view]').forEach(b=>{const active=b.dataset.view===view;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
   if(view==='testcenter'){setStatus('Test Center');renderTCAvailableTests();}
   if(testing){setStatus('Testing Mode calculator');$('testThemeToggle').textContent=document.body.dataset.theme==='light'?'🌙 Dark':'☀️ Light';$('testLayoutToggle').textContent=document.body.classList.contains('vertical-calc-mode')?'↔ Horizontal':'↕ Vertical';$('testAngleToggle').textContent=$('angleModeBtn').textContent;$('calcDisplayView').focus();}
   else if(view==='calculator')setStatus('Scientific calculator view');
@@ -1553,15 +1775,59 @@ body[data-view="testcenter"] #tcTestPrompt{min-height:110px;resize:vertical}
  $('confirmEnterTesting').addEventListener('click',()=>{$('testingModeConfirm').classList.remove('show');switchView('testing',true);});
  $('cancelEnterTesting').addEventListener('click',()=>{$('testingModeConfirm').classList.remove('show');const prior=document.querySelector('.view-switch [data-view].active');if(prior)prior.focus();});
  $('testingModeConfirm').addEventListener('click',e=>{if(e.target===$('testingModeConfirm'))$('cancelEnterTesting').click();});
- $('exitTestingMode').addEventListener('click',()=>{$('exitTestingModeConfirm').classList.add('show');$('confirmLeaveTesting').focus();});
- $('cancelLeaveTesting').addEventListener('click',()=>{$('exitTestingModeConfirm').classList.remove('show');$('exitTestingMode').focus();});
- $('confirmLeaveTesting').addEventListener('click',()=>{$('exitTestingModeConfirm').classList.remove('show');if(document.body.classList.contains('vertical-calc-mode'))$('toggleVerticalCalc').click();switchView('home');});
- $('exitTestingModeConfirm').addEventListener('click',e=>{if(e.target===$('exitTestingModeConfirm'))$('cancelLeaveTesting').click();});
- document.addEventListener('keydown',e=>{
-  if(e.key==='Escape' && $('testingModeConfirm').classList.contains('show'))$('cancelEnterTesting').click();
-  if(e.key==='Escape' && $('exitTestingModeConfirm').classList.contains('show'))$('cancelLeaveTesting').click();
- });
+ document.addEventListener('keydown',e=>{if(e.key==='Escape' && $('testingModeConfirm').classList.contains('show'))$('cancelEnterTesting').click();});
 
+
+ // Limitless Help Coach: adaptive, rule-based guidance that works without an API key.
+ const helpQuestionSets={
+  topic:{title:'What would you like help with?',hint:'Pick the closest match. You can also describe your situation in your own words.',choices:[['Understand a math topic','I want an explanation of something.'],['Solve a specific problem','I have a question or equation to work out.'],['Homework or classwork','I need help with an assignment.'],['Prepare for a test','I want to review and practice.'],['Use a Limitless tool','I need help using a calculator, graph, or feature.'],['Something else','I will describe what I need.']]},
+  understand:{title:'Which kind of math topic?',hint:'Choose a topic, or type the exact thing you are learning.',choices:[['Addition, subtraction, multiplication, or division','Basic operations'],['Fractions, decimals, or percents','Fractions and number forms'],['Algebra and equations','Variables and equations'],['Geometry and shapes','Angles, area, shapes, and measurement'],['Graphs and functions','Coordinates, lines, and functions'],['Exponents, roots, or advanced math','Powers, roots, and beyond']]},
+  problem:{title:'What does the problem involve?',hint:'Choose the closest type of problem.',choices:[['A word problem','Turning words into math'],['An equation with a variable','Finding the value of a letter'],['A fraction, decimal, or percent','Working with parts and amounts'],['A graph, chart, or table','Reading or creating a graph'],['A geometry problem','Shapes, angles, area, or volume'],['I am not sure','Help me figure out what it is']]},
+  homework:{title:'What part of the assignment is difficult?',hint:'This helps us figure out where you are getting stuck.',choices:[['I do not understand the instructions','What am I supposed to do?'],['I understand the question but not the steps','How do I start solving it?'],['I started but got stuck','Help me continue from here'],['I got an answer but want to check it','Check my work'],['I need an explanation of the topic','Teach me the idea first']]},
+  test:{title:'What are you preparing for?',hint:'Choose the kind of review that would help most.',choices:[['A quiz on one topic','Focused review'],['A chapter or unit test','Review several related skills'],['A final or standardized test','Broader review'],['I want extra practice','Build confidence with questions'],['I am not sure what will be covered','Help me identify what to study']]},
+  tool:{title:'Which Limitless feature do you need help using?',hint:'Choose a feature to get pointed in the right direction.',choices:[['Calculator','Entering and calculating expressions'],['Solve for Variable','Solving equations step by step'],['Graphing','Plotting and exploring equations'],['Practice and quizzes','Practicing skills and checking answers'],['Test Center or Testing Mode','Creating or taking tests']]},
+  level:{title:'What would help you learn best?',hint:'Your coach will use this to choose how to explain things.',choices:[['Explain it step by step','Show each step and why it works'],['Show me an example','Work through a similar problem'],['Give me practice questions','Let me try it myself'],['Help me find my mistake','Look at where I went wrong'],['Start from the basics','Explain it as if I am new to it']]}
+ };
+ let helpStep=0,helpAnswers=[],helpSelected='',helpTopic='general',helpStyle='step',helpSimplerCount=0,helpPracticeAnswer='';
+ const helpKnowledge={
+  fractions:{name:'fractions',intro:'A fraction tells you how many equal parts you have. The top number (numerator) counts the parts you have; the bottom number (denominator) tells how many equal parts make one whole.',example:'For 3/4, the 4 means the whole is split into 4 equal pieces, and the 3 means you have 3 of those pieces.',next:'When adding fractions with the same denominator, add the top numbers and keep the bottom number: 1/4 + 2/4 = 3/4.',question:'Are you working on adding fractions, subtracting them, multiplying them, or simplifying them?'},
+  algebra:{name:'algebra',intro:'A variable is a letter that stands for a number. Solving an equation means finding the number that makes both sides equal.',example:'For x + 3 = 8, we want x by itself. Undo +3 by subtracting 3 from both sides: x = 8 - 3, so x = 5.',next:'The key idea is to do the same operation to both sides so the equation stays balanced.',question:'Are you solving for a variable, simplifying an expression, or learning how to work with negative numbers?'},
+  percentages:{name:'percentages',intro:'Percent means “out of 100.” So 25% means 25 out of every 100, which is the same as 25/100 or 0.25.',example:'To find 20% of 50, change 20% to 0.20 and multiply: 0.20 × 50 = 10.',next:'A useful shortcut: 10% is one tenth of a number. You can use that to build other percentages.',question:'Are you finding a percent of a number, changing a fraction into a percent, or solving a discount/tax problem?'},
+  decimals:{name:'decimals',intro:'A decimal is another way to show parts of a whole. The first place after the decimal point is tenths; the second is hundredths.',example:'In 3.47, the 4 means 4 tenths and the 7 means 7 hundredths.',next:'When adding or subtracting decimals, line up the decimal points before calculating.',question:'Are you adding, subtracting, multiplying, dividing, or comparing decimals?'},
+  multiplication:{name:'multiplication',intro:'Multiplication is a fast way to add equal groups. For example, 4 × 3 means 4 groups of 3.',example:'4 × 3 = 3 + 3 + 3 + 3 = 12.',next:'You can break a harder fact into easier ones. For example, 6 × 7 = (5 × 7) + (1 × 7) = 35 + 7 = 42.',question:'Are you learning multiplication facts, multiplying larger numbers, or multiplying decimals/fractions?'},
+  division:{name:'division',intro:'Division splits a number into equal groups or asks how many groups fit.',example:'12 ÷ 3 = 4 because 12 split into 3 equal groups gives 4 in each group. You can check with 4 × 3 = 12.',next:'Multiplication can help you check a division answer: quotient × divisor should equal the dividend.',question:'Are you dividing whole numbers, decimals, fractions, or working with remainders?'},
+  geometry:{name:'geometry',intro:'Geometry is the study of shapes, sizes, angles, and space. The best method depends on which shape and measurement you are working with.',example:'For a rectangle, area = length × width. A rectangle that is 5 units long and 3 units wide has area 5 × 3 = 15 square units.',next:'Always check whether the question asks for perimeter (distance around) or area (space inside).',question:'Is your question about angles, area, perimeter, volume, triangles, or circles?'},
+  graphs:{name:'graphs',intro:'A graph shows how quantities are connected. On a coordinate plane, a point (x, y) tells you how far to move horizontally and vertically.',example:'For the point (2, 3), move 2 units right and 3 units up from the origin.',next:'For a line such as y = 2x + 1, the 1 is where the line crosses the y-axis, and the 2 tells how steep the line is.',question:'Are you plotting points, reading a graph, finding slope, or graphing an equation?'},
+  exponents:{name:'exponents',intro:'An exponent tells you how many times to multiply a number by itself.',example:'2³ means 2 × 2 × 2 = 8. The 2 is the base and the 3 is the exponent.',next:'Remember: 2³ is not 2 × 3. It means three factors of 2.',question:'Are you working with exponent rules, square roots, or powers of negative numbers?'},
+  word:{name:'word problems',intro:'A word problem is a story that describes a math situation. First, figure out what the question is asking you to find. Then identify the numbers and how they relate.',example:'If 3 notebooks cost $6 each, the total cost is 3 × 6 = $18.',next:'Try underlining the question, circling useful numbers, and deciding whether the situation involves adding, subtracting, multiplying, or dividing.',question:'Can you paste the exact word problem? I can help you decide what it is asking before solving it.'}
+ };
+ function helpFlow(){const first=helpAnswers[0]?.key;return [helpQuestionSets.topic,helpQuestionSets[first]||helpQuestionSets.level,helpQuestionSets.level]}
+ function renderHelpQuestion(){const flow=helpFlow(),q=flow[helpStep];helpSelected='';$('helpCustomAnswer').value='';$('helpStepLabel').textContent='QUESTION '+(helpStep+1);$('helpStepCount').textContent=(helpStep+1)+' of '+flow.length;$('helpProgressFill').style.width=((helpStep+1)/flow.length*100)+'%';$('helpQuestionTitle').textContent=q.title;$('helpQuestionHint').textContent=q.hint;$('helpChoiceGrid').innerHTML=q.choices.map((c,i)=>`<button type="button" class="help-choice" data-help-choice="${i}">${c[0]}</button>`).join('');$('helpChoiceGrid').querySelectorAll('[data-help-choice]').forEach(btn=>btn.addEventListener('click',()=>{helpSelected=q.choices[Number(btn.dataset.helpChoice)][0];$('helpChoiceGrid').querySelectorAll('.help-choice').forEach(x=>x.classList.toggle('selected',x===btn));$('helpCustomAnswer').value='';$('helpNextQuestion').disabled=false;}));$('helpPreviousQuestion').disabled=helpStep===0;$('helpNextQuestion').disabled=true;$('helpNextQuestion').textContent=helpStep===flow.length-1?'Meet my coach →':'Continue →';}
+ function startHelpFinder(){helpStep=0;helpAnswers=[];helpSimplerCount=0;helpPracticeAnswer='';$('helpFinderCard').hidden=false;$('helpFinderResult').hidden=true;$('helpCoach').hidden=true;$('helpChatLog').innerHTML='';$('helpChatSuggestions').innerHTML='';renderHelpQuestion();}
+ function detectHelpTopic(text){const t=(text||'').toLowerCase();if(/fraction|numerator|denominator|mixed number|improper/.test(t))return'fractions';if(/percent|percentage|discount|tax|tip/.test(t))return'percentages';if(/decimal|tenths|hundredths/.test(t))return'decimals';if(/algebra|equation|solve for|variable|\bx\b|\by\b/.test(t))return'algebra';if(/multipli|times table|product/.test(t))return'multiplication';if(/divid|quotient|remainder/.test(t))return'division';if(/geometry|area|perimeter|volume|angle|triangle|circle|rectangle/.test(t))return'geometry';if(/graph|slope|coordinate|function|plot/.test(t))return'graphs';if(/exponent|power|square root|radical/.test(t))return'exponents';if(/word problem|story problem/.test(t))return'word';return'general';}
+ function addHelpChatMessage(who,message){const wrap=document.createElement('div');wrap.className='help-chat-message '+(who==='student'?'student':'coach');const label=document.createElement('div');label.className='help-chat-label';label.textContent=who==='student'?'YOU':'LIMITLESS COACH';const body=document.createElement('div');body.textContent=message;wrap.append(label,body);$('helpChatLog').appendChild(wrap);$('helpChatLog').scrollTop=$('helpChatLog').scrollHeight;}
+ function setHelpSuggestions(items){$('helpChatSuggestions').innerHTML='';items.forEach(label=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',()=>sendHelpMessage(label));$('helpChatSuggestions').appendChild(b);});}
+ function helpInitialReply(){const all=helpAnswers.map(a=>a.answer+' '+a.custom).join(' '),topic=detectHelpTopic(all);helpTopic=topic;const style=(helpAnswers[2]?.answer||'').toLowerCase();helpStyle=style.includes('example')?'example':style.includes('practice')?'practice':style.includes('mistake')?'mistake':style.includes('basics')?'simple':'step';const level=$('learningProfile')?.selectedOptions?.[0]?.textContent||'your level';let msg='I can help you work through this. Tell me the exact question or the step that is confusing, and we will take it one piece at a time.';const k=helpKnowledge[topic];if(k){msg=`Let's work on ${k.name}.\n\n${k.intro}\n\nA quick example: ${k.example}\n\n${k.next}\n\n${k.question}`;}else if(helpTopic==='general'){msg=`Thanks for explaining what you need. I will help you narrow it down.\n\nFirst, tell me the exact question or paste the part of your worksheet that is confusing. If you already tried it, include your work too.\n\nWould you like me to explain the idea first, or look at a specific problem?`;}
+ if(helpStyle==='example'&&k)msg+='\n\nYou chose examples, so we can use another similar example after this one.';if(helpStyle==='practice'&&k)msg+='\n\nYou chose practice. Once this idea makes sense, I can give you a question to try.';msg+=`\n\nI will aim the explanation at ${level}. What part should we look at first?`;
+ $('helpResultSummary').textContent='Your answers helped choose a starting point. You can keep chatting with your Learning Coach below.';$('helpResultDetails').innerHTML='';$('helpFinderCard').hidden=true;$('helpFinderResult').hidden=false;$('helpCoach').hidden=false;addHelpChatMessage('coach',msg);setHelpSuggestions(['Explain it more simply','Show another example','Give me a practice question','I am stuck on a step']);}
+ function helpReply(message){const t=message.toLowerCase();const k=helpKnowledge[helpTopic];
+  if(/still|dont understand|do not understand|confus|simpler|too hard|explain again/.test(t)){helpSimplerCount++;if(k){if(helpSimplerCount===1)return`No problem. Let's make it simpler.\n\n${k.intro}\n\nThink of it this way: ${k.example}\n\nWhich word or step is confusing? I can explain just that part.`;return`Let's try a different approach. Instead of doing the whole topic at once, we will focus on one tiny step.\n\n${k.question}\n\nYou can also paste your exact problem and I will start from the beginning.`;}return`That's okay. I can explain it another way. Please paste the exact question or tell me one word that is confusing, and I will start with the basics.`;}
+  if(/practice|quiz|question for me|test me/.test(t)){if(k){helpPracticeAnswer=({fractions:'3/4',algebra:'5',percentages:'10',decimals:'3.5',multiplication:'42',division:'4',geometry:'15',graphs:'(2, 3)',exponents:'8',word:'18'})[helpTopic]||'';const qs={fractions:'Try this: 1/4 + 2/4 = ?',algebra:'Try this: x + 3 = 8. What is x?',percentages:'Try this: What is 20% of 50?',decimals:'Try this: 1.2 + 2.3 = ?',multiplication:'Try this: 6 × 7 = ?',division:'Try this: 20 ÷ 5 = ?',geometry:'A rectangle is 5 units long and 3 units wide. What is its area?',graphs:'What point is 2 units right and 3 units up from (0, 0)?',exponents:'Try this: 2³ = ?',word:'Three notebooks cost $6 each. What is the total cost?'};return`${qs[helpTopic]}\n\nSend your answer and I will check it. You can also ask for a hint.`;}return'Absolutely. Tell me which topic or grade-level skill you want to practice, and I will make a question for it.';}
+  if(/hint/.test(t))return k?`Here is a hint: ${k.next}\n\nTry the question again. What would you do first?`:'A good first hint is to identify what the question is asking you to find. What information does it give you?';
+  if(/answer is|i got|my answer|^\s*[-+]?\d/.test(t)&&helpPracticeAnswer){const cleaned=t.replace(/[^a-z0-9./$()-]/g,'');const expected=helpPracticeAnswer.toLowerCase().replace(/\s/g,'');if(cleaned.includes(expected))return`That's right! The answer is ${helpPracticeAnswer}. Nice work. Want to try a harder one or see why it works?`;return`Good try. Let's check it together. The answer I was looking for is ${helpPracticeAnswer}. Tell me the steps you used, and I will help find where they differ.`;}
+  if(/wrong|mistake|incorrect|got marked|my teacher/.test(t))return`We can investigate that. Please send three things:\n1. The original question\n2. The answer you wrote\n3. The steps you took\n\nI will help you look for the first step that may have gone wrong, rather than just giving you a replacement answer.`;
+  if(/example|another way|show me/.test(t)&&k)return`Here is another way to think about ${k.name}:\n\n${k.example}\n\nThe important idea is: ${k.next}\n\nWould you like to try one yourself?`;
+  if(/why/.test(t)&&k)return`Great question. The reason is that ${k.next}\n\nLet's connect that to this example: ${k.example}\n\nWhich part of that reasoning should I unpack?`;
+  const detected=detectHelpTopic(message);if(detected!=='general'&&helpKnowledge[detected]){helpTopic=detected;const nk=helpKnowledge[detected];return`It sounds like you're asking about ${nk.name}.\n\n${nk.intro}\n\nFor example: ${nk.example}\n\n${nk.question}`;}
+  if(/calculator|graphing|solve for variable|practice tab|test center/.test(t))return`I can help with that Limitless feature. Tell me what you clicked and what you expected to happen. I can then walk you through the next step.`;
+  return`I want to make sure I help with the right thing. Could you share the exact math question, an example, or the step where you got stuck?\n\nYou can also choose one of these: ask for a simpler explanation, request an example, or try a practice question.`;
+ }
+ function sendHelpMessage(textOverride){const input=$('helpChatInput'),message=(textOverride??input.value).trim();if(!message)return;addHelpChatMessage('student',message);input.value='';const reply=helpReply(message);addHelpChatMessage('coach',reply);setHelpSuggestions(['Explain it more simply','Show another example','Give me a practice question','I am still stuck']);}
+ $('helpNextQuestion').addEventListener('click',()=>{const flow=helpFlow(),custom=$('helpCustomAnswer').value.trim(),answer=custom||helpSelected;if(!answer)return;const key=helpStep===0?({'Understand a math topic':'understand','Solve a specific problem':'problem','Homework or classwork':'homework','Prepare for a test':'test','Use a Limitless tool':'tool'}[answer]||'level'):null;helpAnswers[helpStep]={key,answer,custom};if(helpStep<flow.length-1){helpStep++;renderHelpQuestion()}else helpInitialReply();});
+ $('helpPreviousQuestion').addEventListener('click',()=>{if(helpStep>0){helpStep--;helpAnswers=helpAnswers.slice(0,helpStep);renderHelpQuestion()}});
+ $('helpCustomAnswer').addEventListener('input',()=>{$('helpNextQuestion').disabled=!$('helpCustomAnswer').value.trim()&&!helpSelected;if($('helpCustomAnswer').value.trim()){$('helpChoiceGrid').querySelectorAll('.help-choice').forEach(x=>x.classList.remove('selected'));helpSelected='';}});
+ $('helpChatSend').addEventListener('click',()=>sendHelpMessage());$('helpChatInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendHelpMessage();}});
+ $('helpStartOver').addEventListener('click',startHelpFinder);$('helpReturnHome').addEventListener('click',()=>switchView('home'));$('helpBackHome').addEventListener('click',()=>switchView('home'));startHelpFinder();
 
  // Narrated tutorial player: on-screen captions plus browser text-to-speech.
  const practiceVideoLessons={
@@ -1602,7 +1868,7 @@ body[data-view="testcenter"] #tcTestPrompt{min-height:110px;resize:vertical}
 
  $('enterLimitless').onclick=()=>switchView('graphing');
  function openHomeDestination(target){
-  if(target==='calculator'||target==='games'||target==='testing'||target==='testcenter'){switchView(target);return;}
+  if(target==='calculator'||target==='games'||target==='testing'||target==='testcenter'||target==='help'||target==='detective'){switchView(target);return;}
   switchView('graphing');
   if(target==='expressions'||target==='analysis'||target==='tools'){const tab=document.querySelector('.tab[data-tab=\"'+target+'\"]');if(tab)tab.click();}
  }
@@ -1656,7 +1922,7 @@ body[data-view="testcenter"] #tcTestPrompt{min-height:110px;resize:vertical}
  $('testLayoutToggle').onclick=()=>{$('toggleVerticalCalc').click();$('testLayoutToggle').textContent=document.body.classList.contains('vertical-calc-mode')?'↔ Horizontal':'↕ Vertical'};
  $('testThemeToggle').onclick=()=>{$('themeToggle').click();$('testThemeToggle').textContent=document.body.dataset.theme==='light'?'🌙 Dark':'☀️ Light'};
  $('testAngleToggle').onclick=()=>{$('angleModeBtn').click();$('testAngleToggle').textContent=$('angleModeBtn').textContent};
- // Exit is handled by the two-step confirmation dialog above.
+ $('exitTestingMode').onclick=()=>{if(document.body.classList.contains('vertical-calc-mode'))$('toggleVerticalCalc').click();switchView('home')};
  document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('vertical-calc-mode')){document.body.classList.remove('vertical-calc-mode');$('toggleVerticalCalc').textContent='↕ Vertical fullscreen'}});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('vertical-calc-mode')){$('toggleVerticalCalc').click()}});
  // v0.3 parameter slider and animation
@@ -1864,6 +2130,51 @@ body[data-view="testcenter"] #tcTestPrompt{min-height:110px;resize:vertical}
  $('startRace').addEventListener('click',startRace);$('raceAgain').addEventListener('click',startRace);$('leaveRace').addEventListener('click',()=>{clearInterval(raceClock);raceFinished=true;$('raceScreen').hidden=true;document.querySelector('.game-layout').style.display='grid'});$('raceHome').addEventListener('click',()=>{clearInterval(raceClock);raceFinished=true;$('raceScreen').hidden=true;document.querySelector('.game-layout').style.display='grid'});
  $('gameAnswerForm').addEventListener('submit',e=>{e.preventDefault();if($('gamePlay').hidden)return;const q=gameRound[gameIndex],raw=$('gameAnswer').value.trim(),elapsed=performance.now()-questionStartedAt;const st=gameStats[q.skill]||(gameStats[q.skill]={wrong:0,slow:0,seen:0});if(!questionCounted){st.seen++;questionCounted=true}let correct=false;if(q.skill==='fractions'){const norm=v=>{if(v==='1')return 1;const m=v.match(/^(-?\d+)\s*\/\s*(\d+)$/);if(!m)return null;return Number(m[1])/Number(m[2])};correct=norm(raw)!==null&&Math.abs(norm(raw)-norm(q.answer))<1e-9}else correct=raw!==''&&Number.isFinite(Number(raw))&&Math.abs(Number(raw)-Number(q.answer))<1e-9;if(correct){gameCorrect++;gameCompleted++;if(elapsed>8500)st.slow++;$('answerFeedback').className='answer-feedback good';$('answerFeedback').textContent='✓ Correct! Progress unlocked.';gameSaveStats();gameIndex++;setTimeout(()=>{if(gameIndex>=gameRound.length||gameCompleted>=gameRound.length)finishGameRound();else showGameQuestion()},260)}else{st.wrong++;gameSaveStats();$('answerFeedback').className='answer-feedback bad';if(gameIndex===gameRound.length-1){gamePenaltyMs+=3000;gameCompleted++;$('answerFeedback').textContent='Not quite — final-question penalty: +3 seconds. Moving on!';}else if(!q.retried){q.retried=true;gameRound.splice(gameIndex,1);gameRound.push(q);$('answerFeedback').textContent='Not quite — we’ll come back to this one later. Next question!';}else{gamePenaltyMs+=3000;gameCompleted++;$('answerFeedback').textContent='Still tricky — +3 seconds penalty. Moving on!';}renderGameInsights();setTimeout(()=>{gameIndex++;if(gameIndex>=gameRound.length||gameCompleted>=gameRound.length)finishGameRound();else showGameQuestion()},650)}});
  $('gameQuestionAmount').addEventListener('input',refreshGameSettings);$('gameQuestionAmount').addEventListener('change',refreshGameSettings);$('gameMode').addEventListener('change',refreshGameSettings);$('startQuickFire').addEventListener('click',startGameRound);$('playAgain').addEventListener('click',startGameRound);$('backToGames').addEventListener('click',()=>{switchView('games');$('gameResults').hidden=true;document.querySelector('.game-layout').style.display='grid'});$('quitGame').addEventListener('click',()=>{clearInterval(gameClock);$('gamePlay').hidden=true;document.querySelector('.game-layout').style.display='grid';switchView('games')});renderGameInsights();refreshGameSettings();
+
+
+ // Limitless Math Detective — checks equivalence between consecutive lines.
+ const detectiveEsc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function detectiveRelation(line){
+  const t=String(line||'').trim(); if(!t)return null;
+  const parts=t.split('=');
+  if(parts.length===2 && parts.every(x=>x.trim())) return {kind:'equation',value:`(${parts[0]})-(${parts[1]})`};
+  if(parts.length>2) throw Error('Use one equals sign per line.');
+  return {kind:'expression',value:t};
+ }
+ function detectiveEquivalent(a,b){
+  const A=detectiveRelation(a),B=detectiveRelation(b); if(!A||!B)return false;
+  if(A.kind!==B.kind)return false;
+  const diff=A.kind==='equation'?`(${A.value})-(${B.value})`:`(${A.value})-(${B.value})`;
+  try{return math.simplify(diff).toString()==='0';}catch(e){return false;}
+ }
+ function runDetective(){
+  const problem=$('detectiveProblem').value.trim(),lines=$('detectiveWork').value.split(/\n/).map(x=>x.trim()).filter(Boolean);
+  if(!problem){alert('Enter the original problem first.');return;}
+  if(lines.length<2){alert('Add at least two lines of work so Math Detective can compare your steps.');return;}
+  let firstIssue=-1,parseIssue=-1;
+  for(let i=0;i<lines.length;i++){try{detectiveRelation(lines[i]);}catch(e){parseIssue=i;break;}}
+  if(parseIssue<0){for(let i=1;i<lines.length;i++){if(!detectiveEquivalent(lines[i-1],lines[i])){firstIssue=i;break;}}}
+  const list=$('detectiveStepResults');list.innerHTML='';
+  lines.forEach((line,i)=>{const row=document.createElement('div');row.className='detective-step'+(i===firstIssue||i===parseIssue?' issue':'');const num=document.createElement('span');num.className='detective-step-number';num.textContent=String(i+1).padStart(2,'0');const code=document.createElement('code');code.textContent=line;const status=document.createElement('span');status.className='detective-step-status';status.textContent=i===parseIssue?'CHECK FORMAT':i===firstIssue?'REVIEW THIS STEP':i===0?'STARTING LINE':(firstIssue<0?'✓ CONSISTENT':'✓ CHECKED');row.append(num,code,status);list.append(row);});
+  if(parseIssue>=0){$('detectiveResultTitle').textContent='A line needs a format check';$('detectiveResultSummary').textContent='The investigation paused because line '+(parseIssue+1)+' could not be read as a simple expression or one equation.';$('detectiveNextClue').innerHTML='<b>Step-by-step fix</b><ol><li>Look at the highlighted line.</li><li>Make sure it has a math expression or exactly one equals sign.</li><li>Put parentheses around grouped operations, then analyze again.</li></ol>';}
+  else if(firstIssue>=0){
+   const prev=lines[firstIssue-1],bad=lines[firstIssue];let diagnosis='The two lines do not appear equivalent to the checker. Recheck the operation you performed and make sure you applied it to both sides of the equation.';let fix='';
+   const norm=x=>x.replace(/\s+/g,'').replace(/[−–]/g,'-');const pm=norm(prev).match(/^(.+)=(-?\d+(?:\.\d+)?)$/),bm=norm(bad).match(/^(.+)=(-?\d+(?:\.\d+)?)$/);
+   if(pm&&bm&&pm[2]===bm[2]){const left=pm[1],next=bm[1];const add=left.match(/^(.+?)([+](-?\d+(?:\.\d+)?))$/);const sub=left.match(/^(.+?)-(-?\d+(?:\.\d+)?)$/);
+    if(add&&next===add[1]){const c=Number(add[3]),rhs=Number(pm[2])-c;diagnosis='You removed '+c+' from the left side, but kept the right side unchanged. An equation stays balanced only when you do the same operation to both sides.';fix=add[1]+' = '+pm[2]+' − '+c+' = '+rhs;}
+    else if(sub&&next===sub[1]){const c=Number(sub[2]),rhs=Number(pm[2])+c;diagnosis='You removed '+c+' from the left side, but did not add '+c+' to the right side. Whatever you do to one side, you must also do to the other.';fix=add[1]+' = '+pm[2]+' + '+c+' = '+rhs;}
+   }
+   if(!fix){const coeff=norm(prev).match(/^([+-]?\d+(?:\.\d+)?)\*?([a-z])=(-?\d+(?:\.\d+)?)$/i);if(coeff&&norm(bad)===coeff[2]+'='+coeff[3]){const a=Number(coeff[1]),b=Number(coeff[3]);diagnosis='The variable is multiplied by '+a+'. To get the variable by itself, divide BOTH sides by '+a+'.';fix=coeff[2]+' = '+coeff[3]+' ÷ '+a+' = '+(b/a);}}
+   $('detectiveResultTitle').textContent='We found a step to fix';$('detectiveResultSummary').textContent='The first step the checker could not verify is line '+(firstIssue+1)+'. Here is what to review:';
+   $('detectiveNextClue').innerHTML='<b>Step-by-step explanation</b><ol><li><b>Your previous step:</b> <code>'+detectiveEsc(prev)+'</code></li><li><b>Your next step:</b> <code>'+detectiveEsc(bad)+'</code></li><li><b>What went wrong:</b> '+detectiveEsc(diagnosis)+'</li>'+(fix?'<li><b>One correct next step:</b> <code>'+detectiveEsc(fix)+'</code></li>':'<li><b>How to fix it:</b> Check the operation, redo it on both sides, and compare the result with the previous line.</li>')+'<li><b>Keep going:</b> Enter the corrected line and the remaining steps, then click Analyze My Work again.</li></ol>';
+  }
+  else{$('detectiveResultTitle').textContent='No broken step found';$('detectiveResultSummary').textContent='Every pair of consecutive lines passed this checker’s equivalence test. Nice work! This checks the steps you entered, not whether the original problem was copied correctly.';$('detectiveNextClue').innerHTML='<b>Step-by-step final check</b><ol><li>Read the final line as your answer.</li><li>Substitute that answer into the original problem.</li><li>Simplify both sides to make sure they match.</li></ol>';} 
+  $('detectiveResults').hidden=false;$('detectiveResults').scrollIntoView({behavior:'smooth',block:'start'});
+ }
+ $('detectiveInvestigate').addEventListener('click',runDetective);
+ $('detectiveExample').addEventListener('click',()=>{$('detectiveProblem').value='Solve 2(x + 3) = 14';$('detectiveWork').value='2(x + 3) = 14\n2x + 6 = 14\n2x = 14\nx = 7';$('detectiveResults').hidden=true;});
+ function resetDetective(){$('detectiveProblem').value='';$('detectiveWork').value='';$('detectiveResults').hidden=true;$('detectiveProblem').focus();}
+ $('detectiveTryAgain').addEventListener('click',resetDetective);$('detectiveBackToHome').addEventListener('click',()=>switchView('home'));$('detectiveBack').addEventListener('click',()=>switchView('home'));
 
 })();
 
@@ -2189,6 +2500,43 @@ body[data-view="testcenter"] #tcTestPrompt{min-height:110px;resize:vertical}
  $('tcReturnTests').onclick=()=>{$('tcResultsPanel').hidden=true;activeTest=null;window.__limitlessTestLocked=false;document.body.classList.remove('tc-locked','tc-test-screen');renderTCAvailableTests()};
  const keys=['7','8','9','÷','4','5','6','×','1','2','3','−','0','.','⌫','+','C','=',''];$('tcCalcButtons').innerHTML=keys.filter(Boolean).map(k=>`<button type="button" data-key="${k}">${k}</button>`).join('');$('tcCalcButtons').addEventListener('click',e=>{const k=e.target.dataset.key;if(!k)return;let d=$('tcCalcDisplay');if(k==='C')d.value='';else if(k==='⌫')d.value=d.value.slice(0,-1);else if(k==='='){try{const expr=d.value.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-');if(!/^[0-9+\-*/(). ]+$/.test(expr))throw 0;d.value=String(Function('return ('+expr+')')())}catch(e){d.value='Error'}}else d.value+=k});
  addEditorQuestion();renderTCAvailableTests();
+})();
+</script>
+
+
+<script id="studentPracticeQuizLogic">
+(()=>{
+ const KEY='limitless_student_practice_quizzes_v1';
+ const $=id=>document.getElementById(id);
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ let draft=[],taking=null,index=0,score=0,answered=false;
+ const read=()=>{try{const x=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(x)?x:[]}catch{return []}};
+ const write=x=>localStorage.setItem(KEY,JSON.stringify(x));
+ function status(id,msg,good=false){const el=$(id);if(el){el.textContent=msg;el.className='tc-muted'+(good?' spq-feedback-good':'')}}
+ function renderDraft(){const box=$('spqDraftList');if(!draft.length){box.innerHTML='<p class="tc-muted">No questions added yet.</p>';return}box.innerHTML=draft.map((q,i)=>`<div class="spq-draft-item"><div><strong>${i+1}. ${esc(q.text)}</strong><small>${q.type==='multiple'?'Multiple choice':'Written'} · ${q.calculator?'Calculator allowed':'No calculator'} · ${q.bonus?'Bonus · '+q.points+' pts':'1 point'}</small></div><button type="button" data-spq-remove="${i}">Remove</button></div>`).join('');box.querySelectorAll('[data-spq-remove]').forEach(b=>b.onclick=()=>{draft.splice(Number(b.dataset.spqRemove),1);renderDraft();$('spqQuestionHeading').textContent='Question '+(draft.length+1)})}
+ function resetQuestion(){['spqQuestion','spqAnswer','spqChoice0','spqChoice1','spqChoice2','spqChoice3'].forEach(id=>$(id).value='');$('spqType').value='written';$('spqCalculator').checked=false;$('spqBonus').checked=false;$('spqCorrectChoice').value='0';syncType();$('spqQuestionHeading').textContent='Question '+(draft.length+1)}
+ function syncType(){const mc=$('spqType').value==='multiple';$('spqChoicesBox').hidden=!mc;$('spqWrittenBox').hidden=mc}
+ $('spqType').addEventListener('change',syncType);
+ $('spqResetQuestion').onclick=resetQuestion;
+ $('spqAddQuestion').onclick=()=>{const text=$('spqQuestion').value.trim(),type=$('spqType').value,calculator=$('spqCalculator').checked,bonus=$('spqBonus').checked; if(!text){status('spqBuilderStatus','Write the question first.');return}let q={text,type,calculator,bonus,points:bonus?5:1};if(type==='multiple'){q.choices=[0,1,2,3].map(i=>$('spqChoice'+i).value.trim());q.answer=Number($('spqCorrectChoice').value);if(q.choices.some(x=>!x)){status('spqBuilderStatus','Fill in all four multiple-choice options.');return}}else{q.answer=$('spqAnswer').value.trim();if(!q.answer){status('spqBuilderStatus','Enter the correct answer.');return}}draft.push(q);renderDraft();resetQuestion();status('spqBuilderStatus','Question added to your draft.',true)};
+ $('spqSaveQuiz').onclick=()=>{const title=$('spqTitle').value.trim();if(!title){status('spqBuilderStatus','Give your practice quiz a name.');return}if(!draft.length){status('spqBuilderStatus','Add at least one question first.');return}const quiz={id:'p_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7),title,instructions:$('spqInstructions').value.trim(),questions:draft.map(q=>({...q,choices:q.choices?[...q.choices]:undefined})),createdAt:new Date().toISOString(),kind:'student-practice'};const all=read();all.unshift(quiz);write(all);draft=[];renderDraft();$('spqTitle').value='';$('spqInstructions').value='';resetQuestion();status('spqBuilderStatus','Practice quiz saved in your student practice library.',true);renderLibrary()};
+ function renderLibrary(){const box=$('spqLibrary'),all=read();if(!all.length){box.innerHTML='<p class="tc-muted">You haven\'t made a practice quiz yet.</p>';return}box.innerHTML=all.map(q=>`<div class="spq-library-item"><div><strong>${esc(q.title)}</strong><small>${q.questions.length} questions · ${q.questions.filter(x=>x.calculator).length} calculator allowed · Practice only</small></div><div class="spq-library-actions"><button type="button" data-spq-take="${esc(q.id)}" class="primary">TAKE</button><button type="button" data-spq-share="${esc(q.id)}">SHARE</button><button type="button" data-spq-delete="${esc(q.id)}">DELETE</button></div></div>`).join('');box.querySelectorAll('[data-spq-take]').forEach(b=>b.onclick=()=>start(read().find(q=>q.id===b.dataset.spqTake)));box.querySelectorAll('[data-spq-share]').forEach(b=>b.onclick=()=>share(read().find(q=>q.id===b.dataset.spqShare)));box.querySelectorAll('[data-spq-delete]').forEach(b=>b.onclick=()=>{if(confirm('Delete this practice quiz?')){write(read().filter(q=>q.id!==b.dataset.spqDelete));renderLibrary()}})}
+ function encode(obj){const bytes=new TextEncoder().encode(JSON.stringify(obj));let bin='';bytes.forEach(b=>bin+=String.fromCharCode(b));return btoa(bin)}
+ function decode(code){const bin=atob(code.trim()),bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));return JSON.parse(new TextDecoder().decode(bytes))}
+ function share(q){if(!q)return;const payload={format:'limitless-student-practice-v1',title:q.title,instructions:q.instructions||'',questions:q.questions};$('spqShareCode').value=encode(payload);status('spqShareStatus','Share code created. Copy it and send it to another student.',true)}
+ $('spqCopyCode').onclick=async()=>{const code=$('spqShareCode').value.trim();if(!code){status('spqShareStatus','Create or paste a quiz code first.');return}try{await navigator.clipboard.writeText(code);status('spqShareStatus','Copied! Send the code to your friend.',true)}catch{ $('spqShareCode').focus();$('spqShareCode').select();status('spqShareStatus','The code is selected. Press ⌘C (Mac) or Ctrl+C (Windows) to copy it.')}};
+ $('spqImportCode').onclick=()=>{try{const obj=decode($('spqShareCode').value);if(obj.format!=='limitless-student-practice-v1'||!obj.title||!Array.isArray(obj.questions)||!obj.questions.length)throw Error();if(obj.questions.some(q=>!q.text||!q.answer&&q.answer!==0))throw Error();const all=read();all.unshift({id:'p_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7),title:String(obj.title).slice(0,90),instructions:String(obj.instructions||''),questions:obj.questions,createdAt:new Date().toISOString(),kind:'student-practice',imported:true});write(all);renderLibrary();status('spqShareStatus','Quiz imported into your practice library!',true)}catch{status('spqShareStatus','That code does not look like a valid Limitless practice quiz. Check that you copied the whole code.')}};
+ function start(q){if(!q)return;taking=q;index=0;score=0;$('spqTakingPanel').hidden=false;$('spqResultsPanel').hidden=true;$('studentPracticeHub').hidden=true;$('tcTakingPanel').hidden=true;$('tcResultsPanel').hidden=true;$('spqTakeInstructions').textContent=q.instructions||'Take your time. This is independent practice.';showQuestion();$('spqTakingPanel').scrollIntoView({behavior:'smooth',block:'start'})}
+ function showQuestion(){const q=taking.questions[index];answered=false;$('spqCounter').textContent=(q.bonus?'⭐ BONUS QUESTION · '+(q.points||5)+' POINTS':'QUESTION '+(index+1)+' OF '+taking.questions.length);$('spqProgressBar').style.width=(index/taking.questions.length*100)+'%';$('spqPrompt').textContent=q.text;$('spqTakeCalculator').hidden=!q.calculator;$('spqCalcInput').value='';$('spqCalcResult').textContent='';$('spqTakeFeedback').textContent=q.calculator?'Calculator is available for this question.':'Calculator is not available for this question.';$('spqNextQuestion').hidden=true;$('spqCheckAnswer').hidden=false;$('spqTakeAnswer').innerHTML=q.type==='multiple'?q.choices.map((c,i)=>`<label class="spq-answer-choice"><input type="radio" name="spqAnswer" value="${i}"><span><b>${String.fromCharCode(65+i)}.</b> ${esc(c)}</span></label>`).join(''):'<input id="spqWrittenResponse" autocomplete="off" placeholder="Type your answer">'}
+ function check(){if(answered)return;const q=taking.questions[index];let value;if(q.type==='multiple'){const chosen=document.querySelector('input[name="spqAnswer"]:checked');if(!chosen){status('spqTakeFeedback','Choose an answer first.');return}value=Number(chosen.value)}else{value=$('spqWrittenResponse').value.trim();if(!value){status('spqTakeFeedback','Type an answer first.');return}}const correct=q.type==='multiple'?value===Number(q.answer):String(value).trim().toLowerCase()===String(q.answer).trim().toLowerCase();if(correct)score+=Number(q.points)||(q.bonus?5:1);answered=true;status('spqTakeFeedback',correct?'✓ Correct! Nice work.':`Not quite. The correct answer is ${q.type==='multiple'?q.choices[Number(q.answer)]:q.answer}.`,correct);$('spqCheckAnswer').hidden=true;$('spqNextQuestion').hidden=false;$('spqNextQuestion').textContent=index===taking.questions.length-1?'FINISH PRACTICE':'NEXT QUESTION →'}
+ $('spqCheckAnswer').onclick=check;$('spqNextQuestion').onclick=()=>{if(index<taking.questions.length-1){index++;showQuestion()}else finish()};
+ function finish(){const max=taking.questions.reduce((n,q)=>n+(Number(q.points)||(q.bonus?5:1)),0);$('spqTakingPanel').hidden=true;$('spqResultsPanel').hidden=false;$('spqFinalScore').textContent=`You earned ${score} out of ${max} points`; $('spqFinalDetails').textContent=`You finished “${taking.title}”. This is practice-only and is not sent to a teacher or added to an official test score.`;$('spqProgressBar').style.width='100%';$('spqResultsPanel').scrollIntoView({behavior:'smooth',block:'start'})}
+ function back(){taking=null;$('spqTakingPanel').hidden=true;$('spqResultsPanel').hidden=true;$('studentPracticeHub').hidden=false;renderLibrary();$('studentPracticeHub').scrollIntoView({behavior:'smooth',block:'start'})}
+ $('spqStopPractice').onclick=back;$('spqBackToLibrary').onclick=back;
+ $('spqCalcRun').onclick=()=>{try{const raw=$('spqCalcInput').value.trim();if(!raw)throw Error();const val=math.evaluate(raw);$('spqCalcResult').textContent='Result: '+math.format(val,{precision:12})}catch{$('spqCalcResult').textContent='Enter a valid calculation.'}};
+ // Keep the student-practice panels separate from the official teacher test panels.
+ const officialNote=document.querySelector('#testCenterScreen .test-center-inner > p.tc-muted:last-child');if(officialNote)officialNote.textContent='Official teacher tests and student practice quizzes are separate. Practice quizzes are stored on this device for now; Firebase will enable online sharing across devices later.';
+ renderLibrary();renderDraft();syncType();
 })();
 </script>
 
